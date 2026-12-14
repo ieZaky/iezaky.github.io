@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Islam Zaky · Senior QA Automation Engineer (SDET)</title>
+  <meta name="description" content="Islam Zaky, Senior QA Automation Engineer (SDET) in Riyadh. Six years automating web, API and mobile testing with Java, Selenium, REST Assured, Playwright and Cypress." />
+  <meta name="theme-color" content="#2b3cff" />
+  <link rel="canonical" href="https://iezaky.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Islam Zaky · Senior QA Automation Engineer" />
+  <meta property="og:description" content="I break things on purpose, so your users never do. Test automation for web, API and mobile." />
+  <meta property="og:url" content="https://iezaky.github.io/" />
+  <meta property="og:image" content="https://iezaky.github.io/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
+</head>
+<body>
+  <!-- loader: a tiny smoke test before the page shows -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__cmd"><span class="pr">$</span> run smoke --site</div>
+      <ul class="loader__list">
+        <li data-i="0"><span class="tick">·</span> fonts load</li>
+        <li data-i="1"><span class="tick">·</span> layout renders</li>
+        <li data-i="2"><span class="tick">·</span> no bugs in prod</li>
+      </ul>
+      <div class="loader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="inspector" aria-hidden="true"><span class="inspector__label"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-loc="getByRole('link', { name: 'Home' })" aria-label="Home">
+      <span class="mono">IZ</span><span class="nav__status"><i></i>all tests passing</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work" data-loc="getByRole('link', { name: 'Work' })">Work</a>
+      <a href="#experience" data-loc="getByRole('link', { name: 'Experience' })">Experience</a>
+      <a href="#stack" data-loc="getByRole('link', { name: 'Stack' })">Stack</a>
+      <a href="#services" data-loc="getByRole('link', { name: 'Services' })">Services</a>
+      <a href="#play" data-loc="getByRole('link', { name: 'Play' })">Play</a>
+    </nav>
+    <div class="nav__right">
+      <button class="nav__bugs" id="bugCounter" type="button" title="Hidden bugs on this page" data-loc="getByTestId('bug-counter')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bug"/></svg><span id="bugCount">0</span>/<span id="bugTotal">5</span>
+      </button>
+      <button class="nav__inspect" id="inspectToggle" type="button" aria-pressed="false" data-loc="getByRole('button', { name: 'Inspect' })">Inspect</button>
+      <a href="#book" class="btn btn--small" data-loc="getByRole('link', { name: 'Book a call' })">Book a call</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal-up">Senior QA Automation Engineer · SDET · Riyadh</p>
+          <h1 class="hero__title" data-loc="getByRole('heading', { level: 1 })">
+            <span class="line"><span class="word split">I</span> <span class="word split glitch" data-text="break">break</span></span>
+            <span class="line"><span class="word split">things</span></span>
+            <span class="line"><em class="serif word split">on purpose.</em></span>
+          </h1>
+          <p class="hero__lead reveal-up">So your users never do. I'm <strong>Islam Zaky</strong>, and for six years I've built test automation for government, telecom, mobility and banking products: web, API and mobile.</p>
+          <div class="hero__ctas reveal-up">
+            <a href="#work" class="btn magnetic" data-loc="getByRole('link', { name: 'See my work' })">See my work <span class="arrow">↘</span></a>
+            <a href="#play" class="btn btn--ghost magnetic" data-loc="getByRole('link', { name: 'Play Bug Hunt' })">Play Bug Hunt <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#bug"/></svg></a>
+          </div>
+        </div>
+
+        <div class="hero__panel">
+          <canvas class="hero__grid" id="dotgrid" aria-hidden="true"></canvas>
+          <div class="runner reveal-up" id="runner" data-loc="getByTestId('test-runner')">
+          <div class="runner__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mono runner__file">islam.spec.ts</span>
+            <button class="runner__rerun mono" id="rerun" type="button">↻ re-run</button>
+          </div>
+          <div class="runner__body mono" id="runnerBody" aria-live="polite"></div>
+          <div class="runner__progress"><span id="runnerProgress"></span></div>
+          </div>
+          <p class="hero__caption mono">npx playwright test · every build</p>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll mono" aria-label="Scroll down"><span>scroll</span><i></i></a>
+      <span class="hidden-bug hidden-bug--light" data-bug="1" style="right:7%;bottom:18%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="Tools I use">
+      <div class="marquee__track">
+        <span>Playwright</span><b>●</b><span>Selenium</span><b>●</b><span>REST Assured</span><b>●</b><span>Cypress</span><b>●</b><span>SHAFT</span><b>●</b><span>TestNG</span><b>●</b><span>Postman</span><b>●</b><span>JMeter</span><b>●</b><span>GitHub Actions</span><b>●</b><span>TypeScript</span><b>●</b><span>Java</span><b>●</b><span>Appium</span><b>●</b>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT / NUMBERS ============ -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="about__grid">
+          <h2 class="section__title split-lines" data-loc="getByRole('heading', { name: 'About' })">Slow manual regression in,<br /><em class="serif">fast, trusted releases</em> out.</h2>
+          <div class="about__text reveal-up">
+            <p>I'm a Senior QA Automation Engineer (SDET). I build Java and TypeScript automation frameworks with Selenium, Playwright, Cypress and REST Assured, wire them into CI/CD, and turn release day from a gamble into a green checkmark.</p>
+            <p>Today I own API and UI quality for National Housing Company (NHC) digital products under Saudi Vision 2030, and I use AI-assisted testing to design tests and triage failures faster, always with a human review.</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat" data-loc="getByText('years of SDET work')">
+            <div class="stat__num"><span class="count" data-to="6">0</span></div>
+            <div class="stat__label">years in QA and automation</div>
+          </div>
+          <div class="stat" data-loc="getByText('faster regression')">
+            <div class="stat__num">~<span class="count" data-to="60">0</span>%</div>
+            <div class="stat__label">shorter regression cycle at NHC</div>
+          </div>
+          <div class="stat" data-loc="getByText('minute feedback')">
+            <div class="stat__num">~<span class="count" data-to="20">0</span><small>min</small></div>
+            <div class="stat__label">release-readiness feedback after each build</div>
+          </div>
+          <div class="stat" data-loc="getByText('automated tests')">
+            <div class="stat__num"><span class="count" data-to="200">0</span>+</div>
+            <div class="stat__label">automated tests owned at _VOIS</div>
+          </div>
+        </div>
+      </div>
+      <span class="hidden-bug" data-bug="2" style="left:4%;top:30%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work section" id="work">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Selected work</p>
+          <h2 class="section__title split-lines">Products I keep <em class="serif">green.</em></h2>
+        </div>
+
+        <div class="cards">
+          <article class="card tilt" data-loc="getByRole('article', { name: 'Amer' })" aria-label="Amer">
+            <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">Nov 2024 – now</span></div>
+            <h3 class="card__title">Amer</h3>
+            <p class="card__kind mono">NHC · employee self-service &amp; HR app</p>
+            <p>End-to-end testing of NHC's employee self-service and HR mobile app: core employee journeys, backend API integrations and regression across releases.</p>
+            <ul class="tags"><li>Mobile</li><li>API</li><li>Regression</li></ul>
+            <div class="card__glow" aria-hidden="true"></div>
+          </article>
+          <article class="card tilt" data-loc="getByRole('article', { name: 'NHC website' })" aria-label="NHC corporate website">
+            <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">Jul 2024 – now</span></div>
+            <h3 class="card__title">NHC website &amp; property discovery</h3>
+            <p class="card__kind mono">NHC · bilingual web platform</p>
+            <p>Web UI and API testing of NHC's Arabic/English corporate website and real estate discovery platform: content, search journeys and integrations.</p>
+            <ul class="tags"><li>Web</li><li>AR / EN</li><li>API</li></ul>
+            <div class="card__glow" aria-hidden="true"></div>
+          </article>
+          <article class="card tilt" data-loc="getByRole('article', { name: 'Ahal' })" aria-label="Ahal">
+            <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">Jul 2024 – now</span></div>
+            <h3 class="card__title">Ahal</h3>
+            <p class="card__kind mono">NHC · residential community app</p>
+            <p>Mobile and API testing of NHC's residential community and services app: resident service journeys, backend integrations and release regression.</p>
+            <ul class="tags"><li>Mobile</li><li>API</li><li>Release</li></ul>
+            <div class="card__glow" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <div class="side">
+          <p class="eyebrow">After hours</p>
+          <div class="side__list">
+            <a class="side__item" href="https://github.com/ieZaky/Jarvis" target="_blank" rel="noopener" data-loc="getByRole('link', { name: 'Jarvis' })">
+              <span class="side__name">Jarvis</span>
+              <span class="side__desc">A local Windows assistant with a browser UI, English/Arabic voice input, memory, tasks and reminders.</span>
+              <span class="side__meta mono">Python · open source <span class="arrow">↗</span></span>
+            </a>
+            <div class="side__item" data-loc="getByText('TILT')">
+              <span class="side__name">TILT</span>
+              <span class="side__desc">A browser strategy board game: build on a floating island, and every building's weight tips the world.</span>
+              <span class="side__meta mono">Browser game · in development</span>
+            </div>
+            <div class="side__item" data-loc="getByText('Deepcrown')">
+              <span class="side__name">Deepcrown</span>
+              <span class="side__desc">An underwater co-op adventure: defend your kingdom from rival raids and sea monsters with friends.</span>
+              <span class="side__meta mono">Browser game · in development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="hidden-bug hidden-bug--light" data-bug="3" style="right:3%;top:12%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="exp section" id="experience">
+      <div class="container exp__grid">
+        <div class="exp__aside">
+          <p class="eyebrow">Experience</p>
+          <h2 class="section__title split-lines">Where I've been <em class="serif">catching bugs.</em></h2>
+          <p class="exp__note">Six years across government, telecom, mobility and core banking.</p>
+        </div>
+        <ol class="timeline" id="timeline">
+          <li class="timeline__line" aria-hidden="true"><span></span></li>
+          <li class="job" data-loc="getByRole('listitem', { name: 'Adree / NHC' })">
+            <div class="job__when mono">Jul 2024 — Present</div>
+            <h3 class="job__role">Senior QA Automation Engineer · SDET</h3>
+            <p class="job__org">Adree, a Master Works company · client: National Housing Company (NHC) · Riyadh</p>
+            <ul class="job__points">
+              <li>Own end-to-end test strategy across NHC's web apps, mobile apps and APIs, turning Arabic BRDs into traceable test suites.</li>
+              <li>Built a Java framework (REST Assured, Selenium, TestNG, SHAFT) that automates ~70% of regression scope and cut cycle time by ~60%.</li>
+              <li>Driving a Playwright and Cypress (TypeScript) proof of concept to modernize web automation.</li>
+              <li>Regression runs in CI/CD with release-readiness feedback in ~20 minutes instead of next-day manual checks.</li>
+              <li>AI-assisted test design and failure triage (ChatGPT, Claude) cut test-design time by ~30%.</li>
+            </ul>
+          </li>
+          <li class="job" data-loc="getByRole('listitem', { name: '_VOIS' })">
+            <div class="job__when mono">Apr 2023 — Jul 2024</div>
+            <h3 class="job__role">Senior Software Test Automation Engineer · SDET</h3>
+            <p class="job__org">_VOIS (Vodafone Intelligent Solutions) · Cairo</p>
+            <ul class="job__points">
+              <li>Led a Selenium (Java) suite on SHAFT with 200+ tests across critical journeys, cutting regression time by ~50%.</li>
+              <li>REST Assured and Postman tests for 40+ microservice endpoints.</li>
+              <li>Tests on every commit in GitHub Actions: feedback went from days to under 30 minutes.</li>
+              <li>Member of the _VOIS Automation Committee.</li>
+            </ul>
+          </li>
+          <li class="job" data-loc="getByRole('listitem', { name: 'Nacita' })">
+            <div class="job__when mono">May 2022 — Apr 2023</div>
+            <h3 class="job__role">Software Test Automation Engineer · SDET</h3>
+            <p class="job__org">Nacita Mobility Solutions · Giza</p>
+            <ul class="job__points">
+              <li>Java and Selenium end-to-end automation cut manual regression effort by ~40% per release.</li>
+              <li>Led performance testing with JMeter and Lighthouse; fixes improved load and response times by ~25%.</li>
+            </ul>
+          </li>
+          <li class="job" data-loc="getByRole('listitem', { name: 'ADCB' })">
+            <div class="job__when mono">Jan 2021 — May 2022</div>
+            <h3 class="job__role">Software Engineer · Automation &amp; Development</h3>
+            <p class="job__org">Abu Dhabi Commercial Bank (ADCB) · Egypt</p>
+            <ul class="job__points">
+              <li>Automation scripts for core banking workflows reduced manual processing time by ~30%.</li>
+              <li>Delivered 15+ Temenos T24 customizations with structured regression testing.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <span class="hidden-bug" data-bug="4" style="left:2.5%;bottom:8%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+    </section>
+
+    <!-- ============ PROCESS (pinned horizontal) ============ -->
+    <section class="process" id="process">
+      <div class="process__pin">
+        <div class="process__head container">
+          <p class="eyebrow">How a release gets to green</p>
+          <h2 class="section__title">My <em class="serif">pipeline.</em></h2>
+        </div>
+        <div class="process__track" id="processTrack">
+          <article class="step"><span class="step__n mono">step 1</span><h3>Read the requirement</h3><p>Turn BRDs (Arabic or English) into traceable test cases, with boundaries, negative paths and roles mapped up front.</p><code class="mono">trace(BRD) → TC-001, TC-002, …</code></article>
+          <article class="step step--hl"><span class="step__n mono">step 2</span><h3>Design with AI, review as a human</h3><p>Generate draft cases and test data with ChatGPT or Claude, then cut, fix and own every one.</p><code class="mono">ai.draft() → human.review()</code></article>
+          <article class="step"><span class="step__n mono">step 3</span><h3>Automate the boring part</h3><p>Data-driven Java and TypeScript suites: REST Assured for APIs, Selenium, Playwright or Cypress for the UI.</p><code class="mono">expect(res).toMatchSchema(user)</code></article>
+          <article class="step"><span class="step__n mono">step 4</span><h3>Run it on every build</h3><p>Regression in the CI/CD pipeline, so a build gets a verdict in minutes, not the next morning.</p><code class="mono">on: push → regression ✓ 20m</code></article>
+          <article class="step"><span class="step__n mono">step 5</span><h3>Report what matters</h3><p>Clear defects with steps, evidence and root cause, so developers fix fast and nothing slips into production.</p><code class="mono">status: release approved</code></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="stack section" id="stack">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Toolbox</p>
+          <h2 class="section__title split-lines">What's in my <em class="serif">toolbox.</em></h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Skill groups" id="stackTabs"></div>
+        <div class="chips" id="stackChips" aria-live="polite"></div>
+        <p class="stack__langs mono">Arabic (native) · English (fluent) · French (basic) &nbsp;/&nbsp; B.Sc. Computer Science, Cairo University</p>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section__head services__head">
+          <p class="eyebrow">Services · freelance and contract</p>
+          <h2 class="section__title split-lines">Need a tester who <em class="serif">ships?</em></h2>
+          <p class="services__lead reveal-up">I take on freelance and contract QA work alongside full-time roles. Bring me a product that keeps breaking, a release you're nervous about, or a team that wants automation it can actually maintain.</p>
+        </div>
+        <div class="svc">
+          <article class="svc__item spot" data-loc="getByRole('article', { name: 'Test automation from scratch' })">
+            <span class="svc__num mono">01</span>
+            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H4z M8 20h8 M12 16v4"/><path d="m9 10 2 2 4-4"/></svg></span>
+            <h3>Test automation from scratch</h3>
+            <p>A Java or TypeScript framework with Playwright, Selenium or Cypress, clean page objects and readable reports that your team can keep growing.</p>
+          </article>
+          <article class="svc__item spot" data-loc="getByRole('article', { name: 'API test suites' })">
+            <span class="svc__num mono">02</span>
+            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+            <h3>API test suites</h3>
+            <p>REST Assured and Postman checks for contracts, auth, edge cases and data, running on every build instead of once before release.</p>
+          </article>
+          <article class="svc__item spot" data-loc="getByRole('article', { name: 'CI quality gates' })">
+            <span class="svc__num mono">03</span>
+            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.3 7.2c4 .6 6.6 2 7.7 3.6M8.3 16.8c4-.6 6.6-2 7.7-3.6"/></svg></span>
+            <h3>CI quality gates</h3>
+            <p>Tests wired into GitHub Actions or your pipeline, so a red build stops a bad release before your users ever see it.</p>
+          </article>
+          <article class="svc__item spot" data-loc="getByRole('article', { name: 'QA audit and test strategy' })">
+            <span class="svc__num mono">04</span>
+            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.5 11l1.8 1.8 3.4-3.6"/></svg></span>
+            <h3>QA audit and test strategy</h3>
+            <p>A clear look at how you test today, where the real risk sits, and a plan for what to automate first and what to leave manual.</p>
+          </article>
+          <article class="svc__item spot" data-loc="getByRole('article', { name: 'Mobile and cross-browser checks' })">
+            <span class="svc__num mono">05</span>
+            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+            <h3>Mobile and cross-browser checks</h3>
+            <p>Smoke and regression runs across browsers and devices, so “works on my machine” stops being the release rule.</p>
+          </article>
+          <article class="svc__item spot" data-loc="getByRole('article', { name: 'Load and speed checks' })">
+            <span class="svc__num mono">06</span>
+            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4.5-6"/><path d="M4 21h16"/></svg></span>
+            <h3>Load and speed checks</h3>
+            <p>JMeter and Lighthouse runs that show how your product holds up under traffic, with the slow spots called out in plain words.</p>
+          </article>
+        </div>
+        <div class="hire spot reveal-up" data-loc="getByTestId('freelance')">
+          <div class="hire__copy">
+            <p class="hire__kicker mono">how we'd work</p>
+            <ol class="hire__steps">
+              <li><b>A free 30-minute call.</b> You tell me what's breaking and what a good release looks like.</li>
+              <li><b>A short written plan.</b> Scope, tools and a timeline, before any work starts.</li>
+              <li><b>Weekly progress you can see.</b> Then a handover your team can own.</li>
+            </ol>
+          </div>
+          <div class="hire__cta">
+            <h3>Have a project in mind?</h3>
+            <a class="btn btn--glow" href="mailto:McEslam58@gmail.com?subject=Freelance%20project%3A%20&amp;body=Hi%20Islam%2C%0A%0AProduct%3A%20%0AStack%3A%20%0AWhat%20we%20need%20tested%3A%20%0ATimeline%3A%20%0A" data-loc="getByRole('link', { name: 'Start a project' })">Start a project <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="hire__alt" href="#book">or book a free call first</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAME ============ -->
+    <section class="play section" id="play">
+      <div class="container">
+        <div class="section__head play__head">
+          <div>
+            <p class="eyebrow">Take a break</p>
+            <h2 class="section__title split-lines">Bug hunt in the glade. <em class="serif">Catch a bug, learn a fact.</em></h2>
+          </div>
+          <p class="play__rules">Guide a little wizard through a twilight glade and net the bugs. Every catch unlocks a fact about me: tech, work or games. Leave the <b>butterflies</b> alone, they're features. <b>Golden bugs</b> fly high, so jump twice and take the broom.</p>
+        </div>
+
+        <div class="hunt glade" id="game" data-loc="getByTestId('bug-hunt')">
+          <div class="hunt__hud mono">
+            <span class="hunt__stat">score <b id="gScore">0</b></span>
+            <span class="hunt__stat">in the jar <b id="gJar">0</b></span>
+            <span class="hunt__stat">facts <b id="gFacts">0</b>/<b id="gFactsTotal">0</b></span>
+            <span class="hunt__combo" id="gCombo" aria-live="polite"></span>
+            <button class="hunt__stat hunt__sound" id="gSound" type="button" aria-pressed="true">sound on</button>
+            <button class="hunt__stat hunt__sound hunt__music" id="gMusic" type="button" aria-pressed="true">music on</button>
+            <span class="hunt__stat hunt__time"><b id="gTime">90</b>s</span>
+          </div>
+          <div class="hunt__field" id="gField" tabindex="-1">
+            <canvas class="glade__canvas" id="gCanvas" aria-label="A 3D glade where a little wizard catches bugs"></canvas>
+            <div class="glade__labels" id="gLabels" aria-hidden="true"></div>
+            <canvas class="glade__radar" id="gRadar" width="200" height="200" aria-hidden="true"></canvas>
+            <div class="glade__mana" id="gMana" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21l9-9M12 12l2.5-2.5M14.5 9.5l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 10l6 1-2 3-5-1zM14 10l-1-6 3 2 1 5z" fill="currentColor" opacity=".55"/></svg><span class="glade__manabar"><i></i></span><b class="mono">broom</b></div>
+            <p class="glade__hint mono" id="gHint"><span class="k-desk"><kbd>W A S D</kbd> run · <kbd>Space</kbd> twice to fly, hold to rise · <kbd>Shift</kbd> dive · <kbd>J</kbd> or click to swing</span><span class="k-touch">left thumb to run · jump twice to fly, hold to rise</span></p>
+            <div class="glade__touch" aria-hidden="true">
+              <div class="glade__stick" id="gStick"><span class="glade__knob" id="gKnob"></span></div>
+              <button class="glade__btn glade__btn--jump" id="gBtnJump" type="button" tabindex="-1">jump<small>×2 fly</small></button>
+              <button class="glade__btn glade__btn--swing" id="gBtnSwing" type="button" tabindex="-1">net</button>
+            </div>
+            <div class="fact" id="gFact" aria-live="polite" hidden>
+              <span class="fact__tag mono" id="gFactTag">fact</span>
+              <p class="fact__text" id="gFactText"></p>
+            </div>
+
+            <div class="game__overlay" id="gStart">
+              <p class="hunt__kicker mono">90 seconds · one net · a glade full of bugs</p>
+              <h3>Into the glade.</h3>
+              <p>Every bug you catch unlocks a fact about me.</p>
+              <ul class="cast" id="gCast"></ul>
+              <p class="glade__keys mono"><span class="k-desk"><kbd>W A S D</kbd> or arrows to run · <kbd>Space</kbd> to jump, again in the air to fly · <kbd>J</kbd>, <kbd>Enter</kbd> or click to swing</span><span class="k-touch">left thumb to run · jump twice to fly · net to swing</span></p>
+              <button class="btn" id="gPlay" type="button" disabled>Growing the glade…</button>
+              <p class="glade__status mono" id="gStatus"></p>
+              <button class="hunt__skip" id="gSkip" type="button">Skip the game, show me the facts</button>
+              <p class="mono hunt__best">best score: <b id="gBest">0</b></p>
+            </div>
+
+            <div class="game__overlay hidden" id="gEnd">
+              <p class="hunt__stamp mono" id="gVerdict">FIELD REPORT</p>
+              <h3 id="gEndTitle">Nice hunting.</h3>
+              <ul class="notes" id="gNotes"></ul>
+              <p class="hunt__rank" id="gQuip"></p>
+              <div class="hunt__endbtns">
+                <button class="btn" id="gAgain" type="button">Hunt again</button>
+                <button class="hunt__skip" id="gAll" type="button">See every fact</button>
+              </div>
+            </div>
+
+            <div class="game__overlay hidden" id="gList">
+              <h3>Everything about me, no net needed.</h3>
+              <ol class="factlist" id="gFactList"></ol>
+              <button class="btn" id="gBack" type="button">Back to the glade</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOK A CALL ============ -->
+    <section class="book section" id="book">
+      <div class="container book__grid">
+        <div class="book__copy">
+          <p class="eyebrow">Book a call</p>
+          <h2 class="section__title split-lines">Pick a time. <em class="serif">I'll bring the questions.</em></h2>
+          <p class="book__lead reveal-up">A role, a project, or a release that keeps breaking: grab a slot that suits you and we'll talk it through.</p>
+          <a class="book__open" id="bookOpen" href="#book" target="_blank" rel="noopener" hidden>Open my calendar in a new tab ↗</a>
+        </div>
+        <div class="book__card reveal-up" id="bookCard" data-calendly="https://calendly.com/mceslam58/30min" data-loc="getByTestId('calendly')">
+          <div class="book__fallback" id="bookFallback">
+            <p class="mono book__soon">loading the calendar…</p>
+            <a class="btn book__btn" id="bookBtn" href="https://calendly.com/mceslam58/30min" target="_blank" rel="noopener">Open my Calendly ↗</a>
+            <p>Or email me at <a href="mailto:McEslam58@gmail.com">McEslam58@gmail.com</a> and we'll find a time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact section" id="contact">
+      <div class="contact__aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container contact__inner">
+        <p class="eyebrow">Open to full-time roles, freelance work and relocation</p>
+        <h2 class="contact__title split-lines">Let's ship <em class="serif">quality</em><br />together.</h2>
+        <div class="contact__grid">
+          <div class="links" id="contactLinks">
+            <div class="link spot" data-copy="McEslam58@gmail.com" data-key="e" data-what="email address" data-loc="getByTestId('contact-email')">
+              <span class="link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <span class="link__text"><span class="link__label mono">Email</span><span class="link__value">McEslam58@gmail.com</span></span>
+              <span class="link__actions">
+                <button class="link__btn link__copy" type="button" aria-label="Copy email address"><span class="link__copytxt">Copy</span></button>
+                <a class="link__btn link__go" href="mailto:McEslam58@gmail.com" aria-label="Write: Email">Write <span aria-hidden="true">↗</span></a>
+              </span>
+              <kbd class="link__key" title="Press E to copy">E</kbd>
+            </div>
+            <div class="link spot" data-copy="https://www.linkedin.com/in/iezaky/" data-key="l" data-what="LinkedIn link" data-loc="getByTestId('contact-linkedin')">
+              <span class="link__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.3 8.6h3v10.2h-3zM6.8 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.4 8.6h2.9V10h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.7h-3v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.1h-2.9z"/></svg></span>
+              <span class="link__text"><span class="link__label mono">LinkedIn</span><span class="link__value">in/iezaky</span></span>
+              <span class="link__actions">
+                <button class="link__btn link__copy" type="button" aria-label="Copy LinkedIn link"><span class="link__copytxt">Copy</span></button>
+                <a class="link__btn link__go" href="https://www.linkedin.com/in/iezaky/" target="_blank" rel="noopener" aria-label="Open: LinkedIn">Open <span aria-hidden="true">↗</span></a>
+              </span>
+              <kbd class="link__key" title="Press L to copy">L</kbd>
+            </div>
+            <div class="link spot" data-copy="https://github.com/ieZaky" data-key="g" data-what="GitHub link" data-loc="getByTestId('contact-github')">
+              <span class="link__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.6-.2.6-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.8.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.6 0 3.7-2.2 4.5-4.3 4.7.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg></span>
+              <span class="link__text"><span class="link__label mono">GitHub</span><span class="link__value">github.com/ieZaky</span></span>
+              <span class="link__actions">
+                <button class="link__btn link__copy" type="button" aria-label="Copy GitHub link"><span class="link__copytxt">Copy</span></button>
+                <a class="link__btn link__go" href="https://github.com/ieZaky" target="_blank" rel="noopener" aria-label="Open: GitHub">Open <span aria-hidden="true">↗</span></a>
+              </span>
+              <kbd class="link__key" title="Press G to copy">G</kbd>
+            </div>
+            <div class="link spot" data-copy="https://calendly.com/mceslam58/30min" data-key="b" data-what="Calendly link" data-loc="getByTestId('contact-calendly')">
+              <span class="link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 15 1.8 1.8 3.4-3.6"/></svg></span>
+              <span class="link__text"><span class="link__label mono">Calendly</span><span class="link__value">Book a 30-minute call</span></span>
+              <span class="link__actions">
+                <button class="link__btn link__copy" type="button" aria-label="Copy Calendly link"><span class="link__copytxt">Copy</span></button>
+                <a class="link__btn link__go" href="https://calendly.com/mceslam58/30min" target="_blank" rel="noopener" aria-label="Book: Calendly">Book <span aria-hidden="true">↗</span></a>
+              </span>
+              <kbd class="link__key" title="Press B to copy">B</kbd>
+            </div>
+          </div>
+          <aside class="contact__side reveal-up">
+            <p class="contact__note">I usually reply within a day. For freelance work, a line about your product and timeline helps me come back with something useful.</p>
+            <p class="contact__keys mono">Shortcuts: <kbd>E</kbd> email, <kbd>L</kbd> LinkedIn, <kbd>G</kbd> GitHub, <kbd>B</kbd> Calendly. Each one copies the link.</p>
+            <button class="contact__palette" type="button" data-open-palette>Open quick actions <kbd>/</kbd></button>
+          </aside>
+        </div>
+      </div>
+      <span class="hidden-bug hidden-bug--light" data-bug="5" style="right:8%;bottom:14%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row mono">
+      <span>© <span id="year">2026</span> Islam Zaky · Riyadh</span>
+      <span>Built by hand, tested before shipping. Known bugs: <span id="footBugs">5 hiding on this page</span></span>
+      <a href="#top" data-loc="getByRole('link', { name: 'Back to top' })">back to top ↑</a>
+    </div>
+  </footer>
+
+  <button class="dock" id="dock" type="button" data-open-palette aria-label="Quick contact actions" data-loc="getByRole('button', { name: 'Quick contact actions' })"><span class="dock__dot"></span><span class="dock__txt">Contact</span><kbd>/</kbd></button>
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Quick actions" hidden>
+    <div class="palette__scrim" data-close></div>
+    <div class="palette__box">
+      <div class="palette__search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="paletteInput" type="text" placeholder="Copy my email, book a call…" autocomplete="off" spellcheck="false" aria-label="Search quick actions" /><kbd>esc</kbd></div>
+      <ul class="palette__list" id="paletteList" role="listbox" aria-label="Actions"></ul>
+      <p class="palette__foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span class="palette__tip">anywhere on the page: <kbd>E</kbd> <kbd>L</kbd> <kbd>G</kbd> <kbd>B</kbd> copy a link</span></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bug" viewBox="0 0 24 24">
+      <g fill="currentColor">
+        <ellipse cx="12" cy="14" rx="5.2" ry="6.4"/>
+        <circle cx="12" cy="6.6" r="3"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none">
+        <path d="M10.4 4.6 8.6 2.4M13.6 4.6l1.8-2.2"/>
+        <path class="leg" d="M7 11 3.6 9.4M7 14.2H3M7 17.4l-3.4 1.8"/>
+        <path class="leg leg--r" d="M17 11l3.4-1.6M17 14.2h4M17 17.4l3.4 1.8"/>
+      </g>
+      <path d="M12 8.6v11.6" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="feature" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 4c1 0 1.6.8 1.6 1.7L12 9 10.4 5.7C10.4 4.8 11 4 12 4Z"/>
+      <path fill="currentColor" d="M11.4 9.2C8.4 5.6 3 5 2.4 8.4c-.6 3.4 3.4 5 8.2 4.6Zm1.2 0C15.6 5.6 21 5 21.6 8.4c.6 3.4-3.4 5-8.2 4.6ZM11.2 13.6C7.6 14 4.4 16.6 6 19c1.4 2.2 4.6.2 5.4-4.6Zm1.6 0c3.6.4 6.8 3 5.2 5.4-1.4 2.2-4.6.2-5.4-4.6Z"/>
+      <rect x="11.2" y="8" width="1.6" height="10" rx=".8" fill="rgba(0,0,0,.4)"/>
+    </symbol>
+    <symbol id="gear" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/>
+    </symbol>
+  </svg>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/glade.js"></script>
+  <script src="js/book.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
