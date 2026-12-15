@@ -283,8 +283,10 @@
     // inside a control, the control is what a test would use
     const control = target.closest('a[href], button, input, select, textarea, summary, [role="button"], [role="link"], [role="tab"], [role="option"], [role="menuitem"], [role="checkbox"], [role="switch"]');
     if (control) return control;
-    let n = target;
+    // an icon is only worth a locator when it has a name; otherwise use what holds it
+    let n = target.closest('svg') || target;
     while (n && n !== document.body && n !== document.documentElement) {
+      if (n.matches('svg') && !roleOf(n)) { n = n.parentElement; continue; }
       if (n.matches(MEANINGFUL) && (ownText(n) || roleOf(n) || n.matches('img, svg, canvas, iframe, video, [data-testid]') || n.id)) return n;
       n = n.parentElement;
     }

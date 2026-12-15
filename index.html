@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215zh" />
+  <link rel="stylesheet" href="css/style.css?v=20261215zi" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
   <script data-goatcounter="https://iezaky.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -28,9 +28,9 @@
     <div class="loader__inner">
       <div class="loader__cmd"><span class="pr">$</span> run smoke --site</div>
       <ul class="loader__list">
-        <li data-i="0"><span class="tick">·</span> fonts load</li>
-        <li data-i="1"><span class="tick">·</span> layout renders</li>
-        <li data-i="2"><span class="tick">·</span> no bugs in prod</li>
+        <li data-i="0"><span class="tick" data-testid="loader-tick-1">·</span> fonts load</li>
+        <li data-i="1"><span class="tick" data-testid="loader-tick-2">·</span> layout renders</li>
+        <li data-i="2"><span class="tick" data-testid="loader-tick-3">·</span> no bugs in prod</li>
       </ul>
       <div class="loader__bar"><span></span></div>
     </div>
@@ -41,36 +41,36 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
-    <a href="#top" class="nav__logo" data-loc="getByRole('link', { name: 'Home' })" aria-label="Islam Zaky, home">
+    <a href="#top" class="nav__logo" aria-label="Islam Zaky, home">
       <span class="nav__mark mono" aria-hidden="true">IZ</span><span class="nav__name">Islam Zaky</span><span class="nav__status"><i></i>exploring roles &amp; collaborations</span>
     </a>
     <span class="nav__sec mono" aria-hidden="true"></span>
     <nav class="nav__links" aria-label="Main">
       <span class="nav__pill" aria-hidden="true"></span>
-      <a href="#about" data-loc="getByRole('link', { name: 'About' })">About</a>
-      <a href="#work" data-loc="getByRole('link', { name: 'Work' })">Work</a>
-      <a href="#experience" data-loc="getByRole('link', { name: 'Experience' })">Experience</a>
-      <a href="#stack" data-loc="getByRole('link', { name: 'Skills' })">Skills</a>
-      <a href="#services" data-loc="getByRole('link', { name: 'Services' })">Services</a>
-      <a href="#play" data-loc="getByRole('link', { name: 'Game' })">Game</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#play">Game</a>
     </nav>
     <div class="nav__right">
-      <button class="nav__bugs" id="bugCounter" type="button" title="Hidden bugs on this page" data-loc="getByTestId('bug-counter')">
+      <button class="nav__bugs" id="bugCounter" type="button" title="Hidden bugs on this page">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bug"/></svg><span id="bugCount">0</span>/<span id="bugTotal">5</span>
       </button>
-      <button class="nav__inspect" id="inspectToggle" type="button" aria-pressed="false" data-loc="getByRole('button', { name: 'Inspect' })">Inspect</button>
-      <a href="#book" class="btn btn--small" data-loc="getByRole('link', { name: 'Book a call' })">Book a call</a>
+      <button class="nav__inspect" id="inspectToggle" type="button" aria-pressed="false">Inspect</button>
+      <a href="#book" class="btn btn--small">Book a call</a>
     </div>
     <i class="nav__prog" aria-hidden="true"></i>
   </header>
 
   <main id="top">
     <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" data-testid="hero-section">
       <div class="hero__inner">
         <div class="hero__copy">
           <div class="hero__id reveal-up"><span class="hero__ava mono" aria-hidden="true">IZ</span><p class="hero__idtxt"><span class="hero__who">Islam Zaky</span><span class="hero__role">Senior QA Automation Engineer (SDET)<span class="hero__dot" aria-hidden="true"></span>Portfolio</span></p></div>
-          <h1 class="hero__title" data-loc="getByRole('heading', { level: 1 })">
+          <h1 class="hero__title">
             <span class="line"><span class="word split">I</span> <span class="word split glitch" data-text="break">break</span></span>
             <span class="line"><span class="word split">things</span></span>
             <span class="line"><em class="serif word split">on purpose.</em></span>
@@ -84,43 +84,43 @@
             <div class="facts__row"><dt class="mono">open to</dt><dd><span class="facts__live"></span>Full-time roles, freelance work, relocation</dd></div>
           </dl>
           <div class="hero__ctas reveal-up">
-            <a href="#work" class="btn magnetic" data-loc="getByRole('link', { name: 'See my work' })">See my work <span class="arrow">↘</span></a>
-            <a href="#contact" class="btn btn--ghost magnetic" data-loc="getByRole('link', { name: 'Hire me' })">Hire me <span class="arrow">→</span></a>
+            <a href="#work" class="btn magnetic">See my work <span class="arrow">↘</span></a>
+            <a href="#contact" class="btn btn--ghost magnetic">Hire me <span class="arrow">→</span></a>
           </div>
           <p class="hero__game reveal-up"><a href="#play"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#bug"/></svg>Just for fun: a short bug-hunt game about me is further down</a></p>
         </div>
 
         <div class="hero__panel">
-          <canvas class="hero__grid" id="dotgrid" aria-hidden="true"></canvas>
-          <div class="runner reveal-up" id="runner" data-loc="getByTestId('test-runner')">
+          <canvas class="hero__grid" id="dotgrid" data-testid="hero-dot-grid" aria-hidden="true"></canvas>
+          <div class="runner reveal-up" id="runner">
           <div class="runner__bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="mono runner__file">islam.spec.ts</span>
             <button class="runner__rerun mono" id="rerun" type="button">↻ re-run</button>
           </div>
           <div class="runner__body mono" id="runnerBody" aria-live="polite"></div>
-          <div class="runner__progress"><span id="runnerProgress"></span></div>
+          <div class="runner__progress"><span id="runnerProgress" data-testid="hero-runner-progress"></span></div>
           </div>
           <p class="hero__caption mono">npx playwright test · every build</p>
         </div>
       </div>
       <a href="#about" class="hero__scroll mono" aria-label="Scroll down"><span>scroll</span><i></i></a>
-      <span class="hidden-bug hidden-bug--light" data-bug="1" style="right:7%;bottom:18%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+      <span class="hidden-bug hidden-bug--light" data-bug="1" data-testid="hidden-bug-1" style="right:7%;bottom:18%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
     </section>
 
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-label="Tools I use">
       <div class="marquee__track">
-        <span>Playwright</span><b>●</b><span>Selenium</span><b>●</b><span>REST Assured</span><b>●</b><span>Cypress</span><b>●</b><span>SHAFT</span><b>●</b><span>TestNG</span><b>●</b><span>Postman</span><b>●</b><span>JMeter</span><b>●</b><span>GitHub Actions</span><b>●</b><span>TypeScript</span><b>●</b><span>Java</span><b>●</b><span>Appium</span><b>●</b>
+        <span data-testid="tool-playwright">Playwright</span><b>●</b><span data-testid="tool-selenium">Selenium</span><b>●</b><span data-testid="tool-rest-assured">REST Assured</span><b>●</b><span data-testid="tool-cypress">Cypress</span><b>●</b><span data-testid="tool-shaft">SHAFT</span><b>●</b><span data-testid="tool-testng">TestNG</span><b>●</b><span data-testid="tool-postman">Postman</span><b>●</b><span data-testid="tool-jmeter">JMeter</span><b>●</b><span data-testid="tool-github-actions">GitHub Actions</span><b>●</b><span data-testid="tool-typescript">TypeScript</span><b>●</b><span data-testid="tool-java">Java</span><b>●</b><span data-testid="tool-appium">Appium</span><b>●</b>
       </div>
     </div>
 
     <!-- ============ ABOUT / NUMBERS ============ -->
-    <section class="about section" id="about">
+    <section class="about section" id="about" data-testid="about-section">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow__n mono">01</span>About me</p>
+        <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-01">01</span>About me</p>
         <div class="about__grid">
-          <h2 class="section__title split-lines" data-loc="getByRole('heading', { name: 'About' })">Slow manual regression in,<br /><em class="serif">fast, trusted releases</em> out.</h2>
+          <h2 class="section__title split-lines">Slow manual regression in,<br /><em class="serif">fast, trusted releases</em> out.</h2>
           <div class="about__text reveal-up">
             <p>I'm a Senior QA Automation Engineer (SDET). I build Java and TypeScript automation frameworks with Selenium, Playwright, Cypress and REST Assured, wire them into CI/CD, and turn release day from a gamble into a green checkmark.</p>
             <p>Today I own API and UI quality for National Housing Company (NHC) digital products under Saudi Vision 2030, and I use AI-assisted testing to design tests and triage failures faster, always with a human review.</p>
@@ -128,47 +128,47 @@
         </div>
 
         <div class="stats">
-          <div class="stat" data-loc="getByText('years of SDET work')">
-            <div class="stat__num"><span class="count" data-to="6">0</span></div>
+          <div class="stat">
+            <div class="stat__num"><span class="count" data-to="6" data-testid="stat-years">0</span></div>
             <div class="stat__label">years in QA and automation</div>
           </div>
-          <div class="stat" data-loc="getByText('faster regression')">
-            <div class="stat__num">~<span class="count" data-to="60">0</span>%</div>
+          <div class="stat">
+            <div class="stat__num">~<span class="count" data-to="60" data-testid="stat-regression">0</span>%</div>
             <div class="stat__label">shorter regression cycle at NHC</div>
           </div>
-          <div class="stat" data-loc="getByText('minute feedback')">
-            <div class="stat__num">~<span class="count" data-to="20">0</span><small>min</small></div>
+          <div class="stat">
+            <div class="stat__num">~<span class="count" data-to="20" data-testid="stat-feedback-minutes">0</span><small>min</small></div>
             <div class="stat__label">release-readiness feedback after each build</div>
           </div>
-          <div class="stat" data-loc="getByText('automated tests')">
-            <div class="stat__num"><span class="count" data-to="200">0</span>+</div>
+          <div class="stat">
+            <div class="stat__num"><span class="count" data-to="200" data-testid="stat-automated-tests">0</span>+</div>
             <div class="stat__label">automated tests owned at _VOIS</div>
           </div>
         </div>
       </div>
-      <span class="hidden-bug" data-bug="2" style="left:4%;top:30%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+      <span class="hidden-bug" data-bug="2" data-testid="hidden-bug-2" style="left:4%;top:30%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
     </section>
 
     <!-- ============ WORK ============ -->
-    <section class="work section" id="work">
+    <section class="work section" id="work" data-testid="work-section">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow"><span class="eyebrow__n mono">02</span>Selected work</p>
+          <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-02">02</span>Selected work</p>
           <h2 class="section__title split-lines">Products I keep <em class="serif">green.</em></h2>
         </div>
 
-        <div class="pd" id="prodDeck" aria-roledescription="carousel" aria-label="Products I work on">
+        <div class="pd" id="prodDeck" data-testid="product-slides" aria-roledescription="carousel" aria-label="Products I work on">
           <div class="pd__view" tabindex="0" aria-label="Use the left and right arrow keys to move between products">
         <div class="cards pcs pd__rail">
-          <article class="card pc" data-i="0" aria-roledescription="slide" data-loc="getByRole('article', { name: 'Amer' })" aria-label="Amer" style="--tint:#eceeff;--acc:#2b3cff">
+          <article class="card pc" data-i="0" aria-roledescription="slide" aria-label="Amer" style="--tint:#eceeff;--acc:#2b3cff">
             <div class="pc__screen" aria-hidden="true">
               <div class="pm pm--phone">
                 <i class="pm__notch"></i>
                 <div class="am__hi"><i class="am__av"></i><span><b></b><b></b></span></div>
                 <div class="am__tiles"><span>Leave</span><span>Payslip</span><span>Requests</span></div>
-                <div class="pm__row" style="--k:0"><b></b><em>✓</em></div>
-                <div class="pm__row" style="--k:1"><b></b><em>✓</em></div>
-                <div class="pm__row" style="--k:2"><b></b><em>✓</em></div>
+                <div class="pm__row" style="--k:0"><b></b><em data-testid="amer-check-1">✓</em></div>
+                <div class="pm__row" style="--k:1"><b></b><em data-testid="amer-check-2">✓</em></div>
+                <div class="pm__row" style="--k:2"><b></b><em data-testid="amer-check-3">✓</em></div>
               </div>
               <span class="pc__chip mono">✓ journey passed</span>
             </div>
@@ -180,7 +180,7 @@
             </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
-          <article class="card pc" data-i="1" aria-roledescription="slide" data-loc="getByRole('article', { name: 'NHC website' })" aria-label="NHC corporate website" style="--tint:#fff0e8;--acc:#ff4a2b">
+          <article class="card pc" data-i="1" aria-roledescription="slide" aria-label="NHC corporate website" style="--tint:#fff0e8;--acc:#ff4a2b">
             <div class="pc__screen" aria-hidden="true">
               <div class="pm pm--web">
                 <div class="pm__bar"><i></i><i></i><i></i><span class="wb__lang mono"><b>EN</b><b>AR</b><i></i></span></div>
@@ -198,7 +198,7 @@
             </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
-          <article class="card pc" data-i="2" aria-roledescription="slide" data-loc="getByRole('article', { name: 'Ahal' })" aria-label="Ahal" style="--tint:#e4f7ec;--acc:#0b9a52">
+          <article class="card pc" data-i="2" aria-roledescription="slide" aria-label="Ahal" style="--tint:#e4f7ec;--acc:#0b9a52">
             <div class="pc__screen" aria-hidden="true">
               <div class="pm pm--phone">
                 <i class="pm__notch"></i>
@@ -245,13 +245,13 @@
           <p class="eyebrow">Before NHC</p>
           <div class="past__grid">
             <a class="past__item" href="https://www.vodafone.de/" target="_blank" rel="noopener">
-              <span class="past__co mono">_VOIS · 2023 – 2024</span>
+              <span class="past__co mono" data-testid="vodafone-site-company">_VOIS · 2023 – 2024</span>
               <span class="past__name">vodafone.de</span>
               <span class="past__desc">Vodafone Germany's main website: shop, tariff and account journeys, automated with Selenium on SHAFT.</span>
               <span class="past__go mono">visit <span class="arrow">↗</span></span>
             </a>
             <div class="past__item">
-              <span class="past__co mono">_VOIS · 2023 – 2024</span>
+              <span class="past__co mono" data-testid="vodafone-app-company">_VOIS · 2023 – 2024</span>
               <span class="past__name">Vodafone app (Germany)</span>
               <span class="past__desc">The German Vodafone customer app: account, usage and plan journeys, plus the APIs behind them.</span>
               <span class="past__go mono">mobile · API</span>
@@ -273,7 +273,7 @@
 
         <div class="own">
           <p class="eyebrow">Built by me</p>
-          <article class="ag" id="agilora">
+          <article class="ag" id="agilora" data-testid="agilora-card">
             <div class="ag__copy">
               <span class="past__co mono">Side project · design, frontend and backend</span>
               <h3 class="ag__name">Agilora</h3>
@@ -291,9 +291,9 @@
               <div class="ag__win">
                 <div class="ag__bar"><i></i><i></i><i></i><span class="mono">release readiness</span></div>
                 <div class="ag__rows">
-                  <p><span>Test cases run</span><em class="ag__meter"><i style="--w:92%"></i></em></p>
-                  <p><span>Critical defects open</span><em class="ag__meter ag__meter--ok"><i style="--w:6%"></i></em></p>
-                  <p><span>Retests passed</span><em class="ag__meter"><i style="--w:84%"></i></em></p>
+                  <p data-testid="agilora-test-cases-run"><span>Test cases run</span><em class="ag__meter"><i style="--w:92%"></i></em></p>
+                  <p data-testid="agilora-critical-defects-open"><span>Critical defects open</span><em class="ag__meter ag__meter--ok"><i style="--w:6%"></i></em></p>
+                  <p data-testid="agilora-retests-passed"><span>Retests passed</span><em class="ag__meter"><i style="--w:84%"></i></em></p>
                 </div>
                 <div class="ag__verdict"><span class="ag__pill ag__pill--no mono">No-go</span><span class="ag__pill ag__pill--mid mono">Caution</span><span class="ag__pill ag__pill--go mono">Go ✓</span></div>
               </div>
@@ -302,20 +302,20 @@
         </div>
 
       </div>
-      <span class="hidden-bug hidden-bug--light" data-bug="3" style="right:3%;top:12%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+      <span class="hidden-bug hidden-bug--light" data-bug="3" data-testid="hidden-bug-3" style="right:3%;top:12%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
-    <section class="exp section" id="experience">
+    <section class="exp section" id="experience" data-testid="experience-section">
       <div class="container exp__grid">
         <div class="exp__aside">
-          <p class="eyebrow"><span class="eyebrow__n mono">03</span>Experience</p>
+          <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-03">03</span>Experience</p>
           <h2 class="section__title split-lines">Where I've been <em class="serif">catching bugs.</em></h2>
           <p class="exp__note">Six years across government, telecom, mobility and core banking.</p>
         </div>
         <ol class="timeline" id="timeline">
-          <li class="timeline__line" aria-hidden="true"><span></span></li>
-          <li class="job" data-loc="getByRole('listitem', { name: 'Adree / NHC' })">
+          <li class="timeline__line" aria-hidden="true" data-testid="timeline-line"><span></span></li>
+          <li class="job">
             <div class="job__when mono">Jul 2024 — Present</div>
             <h3 class="job__role">Senior QA Automation Engineer · SDET</h3>
             <p class="job__org">Adree, a Master Works company · client: National Housing Company (NHC) · Riyadh</p>
@@ -327,7 +327,7 @@
               <li>AI-assisted test design and failure triage (ChatGPT, Claude) cut test-design time by ~30%.</li>
             </ul>
           </li>
-          <li class="job" data-loc="getByRole('listitem', { name: '_VOIS' })">
+          <li class="job">
             <div class="job__when mono">Apr 2023 — Jul 2024</div>
             <h3 class="job__role">Senior Software Test Automation Engineer · SDET</h3>
             <p class="job__org">_VOIS (Vodafone Intelligent Solutions) · Cairo</p>
@@ -338,7 +338,7 @@
               <li>Member of the _VOIS Automation Committee.</li>
             </ul>
           </li>
-          <li class="job" data-loc="getByRole('listitem', { name: 'Nacita' })">
+          <li class="job">
             <div class="job__when mono">May 2022 — Apr 2023</div>
             <h3 class="job__role">Software Test Automation Engineer · SDET</h3>
             <p class="job__org">Nacita Mobility Solutions · Giza</p>
@@ -347,7 +347,7 @@
               <li>Led performance testing with JMeter and Lighthouse; fixes improved load and response times by ~25%.</li>
             </ul>
           </li>
-          <li class="job" data-loc="getByRole('listitem', { name: 'ADCB' })">
+          <li class="job">
             <div class="job__when mono">Jan 2021 — May 2022</div>
             <h3 class="job__role">Software Engineer · Automation &amp; Development</h3>
             <p class="job__org">Abu Dhabi Commercial Bank (ADCB) · Egypt</p>
@@ -358,14 +358,14 @@
           </li>
         </ol>
       </div>
-      <span class="hidden-bug" data-bug="4" style="left:2.5%;bottom:8%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+      <span class="hidden-bug" data-bug="4" data-testid="hidden-bug-4" style="left:2.5%;bottom:8%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
     </section>
 
     <!-- ============ PROCESS (pinned horizontal) ============ -->
-    <section class="process" id="process">
+    <section class="process" id="process" data-testid="process-section">
       <div class="process__pin">
         <div class="process__head container">
-          <p class="eyebrow"><span class="eyebrow__n mono">04</span>How I work</p>
+          <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-04">04</span>How I work</p>
           <h2 class="section__title">My <em class="serif">pipeline.</em></h2>
           <div class="process__ctrl">
             <span class="process__hint mono">drag or swipe →</span>
@@ -385,41 +385,41 @@
     </section>
 
     <!-- ============ STACK ============ -->
-    <section class="stack section" id="stack">
+    <section class="stack section" id="stack" data-testid="stack-section">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow"><span class="eyebrow__n mono">05</span>Skills and tools</p>
+          <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-05">05</span>Skills and tools</p>
           <h2 class="section__title split-lines">What's in my <em class="serif">toolbox.</em></h2>
           <p class="tk__hint mono">swipe, use the arrows or pick an area</p>
         </div>
-        <div class="dk" id="stackKit" aria-roledescription="carousel" aria-label="Skills and tools">
+        <div class="dk" id="stackKit" data-testid="toolbox" aria-roledescription="carousel" aria-label="Skills and tools">
           <div class="dk__view" tabindex="0" aria-label="Use the left and right arrow keys to move between areas">
             <div class="dk__rail">
-              <article class="dk__slide" id="dk-s0" style="--tint:#eef0ff;--acc:#2b3cff" data-i="0" role="group" aria-roledescription="slide" aria-label="01 of 07: Automation">
+              <article class="dk__slide" id="dk-s0" data-testid="toolbox-slide-automation" style="--tint:#eef0ff;--acc:#2b3cff" data-i="0" role="group" aria-roledescription="slide" aria-label="01 of 07: Automation">
                 <div class="dk__scene dk__scene--dark" aria-hidden="true"><div class="dk__stage"><div class="sc-run mono"><div class="sc-run__top"><span>regression.suite</span><span class="sc-run__bar"><i></i></span></div><div class="sc-run__lines"><p style="--k:0"><b>✓</b>login.spec<em>0.8s</em></p><p style="--k:1"><b>✓</b>checkout.spec<em>2.1s</em></p><p style="--k:2"><b>✓</b>search.spec<em>1.2s</em></p><p style="--k:3"><b>✓</b>profile.spec<em>0.6s</em></p><p style="--k:4"><b>✓</b>api.contract<em>0.9s</em></p><p class="sc-run__sum" style="--k:5">5 passed · ready to release</p></div></div></div></div>
                 <div class="dk__txt"><span class="dk__n mono">01 / 07</span><h3 class="dk__name">Automation</h3><p class="dk__plain">I write code that tests your product for you, so every release is checked in minutes, not days.</p></div>
               </article>
-              <article class="dk__slide" id="dk-s1" style="--tint:#eef0ff;--acc:#2b3cff" data-i="1" role="group" aria-roledescription="slide" aria-label="02 of 07: Web">
+              <article class="dk__slide" id="dk-s1" data-testid="toolbox-slide-web" style="--tint:#eef0ff;--acc:#2b3cff" data-i="1" role="group" aria-roledescription="slide" aria-label="02 of 07: Web">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-web"><div class="sc-web__top"><i></i><i></i><i></i><span class="mono">your-site.com</span></div><div class="sc-web__page"><span class="ln"></span><span class="ln s"></span><span class="sc-web__btn">Sign up</span><span class="sc-web__ok">✓</span></div><svg class="sc-web__cur" viewBox="0 0 16 20"><path d="M1 1l13 11-6 1 3 6-2.5 1-3-6L1 17z"/></svg></div></div></div>
                 <div class="dk__txt"><span class="dk__n mono">02 / 07</span><h3 class="dk__name">Web</h3><p class="dk__plain">Real clicks in real browsers, so your site works the same for every visitor.</p></div>
               </article>
-              <article class="dk__slide" id="dk-s2" style="--tint:#e9f8ef;--acc:#138a4a" data-i="2" role="group" aria-roledescription="slide" aria-label="03 of 07: API">
+              <article class="dk__slide" id="dk-s2" data-testid="toolbox-slide-api" style="--tint:#e9f8ef;--acc:#138a4a" data-i="2" role="group" aria-roledescription="slide" aria-label="03 of 07: API">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-api"><span class="sc-api__node">app</span><span class="sc-api__wire"><i class="q"></i><i class="r"></i></span><span class="sc-api__node">server</span><span class="sc-api__code mono">200 OK ✓</span></div></div></div>
                 <div class="dk__txt"><span class="dk__n mono">03 / 07</span><h3 class="dk__name">API</h3><p class="dk__plain">I check the data behind the screens: right answers, safe access, no surprises.</p></div>
               </article>
-              <article class="dk__slide" id="dk-s3" style="--tint:#f3eeff;--acc:#6b3df0" data-i="3" role="group" aria-roledescription="slide" aria-label="04 of 07: AI-assisted">
+              <article class="dk__slide" id="dk-s3" data-testid="toolbox-slide-ai-assisted" style="--tint:#f3eeff;--acc:#6b3df0" data-i="3" role="group" aria-roledescription="slide" aria-label="04 of 07: AI-assisted">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-ai"><span class="sc-ai__ask">✦ draft test cases</span><ul class="mono"><li style="--k:0">valid login</li><li style="--k:1">wrong password</li><li class="x" style="--k:2">same case twice</li></ul><span class="sc-ai__me mono">reviewed by me</span></div></div></div>
                 <div class="dk__txt"><span class="dk__n mono">04 / 07</span><h3 class="dk__name">AI-assisted</h3><p class="dk__plain">AI drafts tests and test data fast, and I review every single one.</p></div>
               </article>
-              <article class="dk__slide" id="dk-s4" style="--tint:#fff4e3;--acc:#d97a00" data-i="4" role="group" aria-roledescription="slide" aria-label="05 of 07: Speed and security">
+              <article class="dk__slide" id="dk-s4" data-testid="toolbox-slide-speed-and-security" style="--tint:#fff4e3;--acc:#d97a00" data-i="4" role="group" aria-roledescription="slide" aria-label="05 of 07: Speed and security">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-perf"><svg viewBox="0 0 120 68"><path class="trk" d="M12 60a48 48 0 0 1 96 0"/><path class="hot" d="M84 18.4a48 48 0 0 1 24 41.6"/><g class="ndl"><line x1="60" y1="60" x2="60" y2="22"/></g><circle cx="60" cy="60" r="5"/></svg><span class="sc-perf__lbl mono">users at once ↑</span><span class="sc-perf__lock"><svg viewBox="0 0 16 18"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5.5a3 3 0 0 1 6 0V8"/></svg></span></div></div></div>
                 <div class="dk__txt"><span class="dk__n mono">05 / 07</span><h3 class="dk__name">Speed &amp; security</h3><p class="dk__plain">How your app holds up when lots of people use it at once, and who is allowed to see what.</p></div>
               </article>
-              <article class="dk__slide" id="dk-s5" style="--tint:#eaf4ff;--acc:#1f6fe0" data-i="5" role="group" aria-roledescription="slide" aria-label="06 of 07: CI/CD and process">
+              <article class="dk__slide" id="dk-s5" data-testid="toolbox-slide-ci-cd-and-process" style="--tint:#eaf4ff;--acc:#1f6fe0" data-i="5" role="group" aria-roledescription="slide" aria-label="06 of 07: CI/CD and process">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-ci mono"><span class="sc-ci__track"><i></i></span><span class="sc-ci__st" style="--k:0"><b></b>change</span><span class="sc-ci__st" style="--k:1"><b></b>build</span><span class="sc-ci__st" style="--k:2"><b></b>test</span><span class="sc-ci__st" style="--k:3"><b></b>ship</span></div></div></div>
                 <div class="dk__txt"><span class="dk__n mono">06 / 07</span><h3 class="dk__name">CI/CD &amp; process</h3><p class="dk__plain">Tests run on every change, so bugs are caught before they reach your users.</p></div>
               </article>
-              <article class="dk__slide" id="dk-s6" style="--tint:#ffeef3;--acc:#d6336c" data-i="6" role="group" aria-roledescription="slide" aria-label="07 of 07: Mobile and more">
+              <article class="dk__slide" id="dk-s6" data-testid="toolbox-slide-mobile-and-more" style="--tint:#ffeef3;--acc:#d6336c" data-i="6" role="group" aria-roledescription="slide" aria-label="07 of 07: Mobile and more">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-mob"><div class="sc-mob__phone"><span class="nt"></span><span class="row"></span><span class="row tap"></span><span class="row"></span><span class="sc-mob__rip"></span><span class="sc-mob__ok">✓</span></div></div></div></div>
                 <div class="dk__txt"><span class="dk__n mono">07 / 07</span><h3 class="dk__name">Mobile &amp; more</h3><p class="dk__plain">Phone apps and the code behind them, from the screen down to the database.</p></div>
               </article>
@@ -429,7 +429,7 @@
           </div>
           <div class="dk__skills">
             <p class="dk__label mono">tools I use here</p>
-            <div class="dk__lists" aria-live="polite"><ul class="dk__list" data-i="0" style="--acc:#2b3cff" aria-label="Tools for Automation"><li style="--k:0">Java</li><li style="--k:1">Selenium WebDriver</li><li style="--k:2">REST Assured</li><li style="--k:3">TestNG</li><li style="--k:4">SHAFT Engine</li><li style="--k:5">Data-driven tests</li><li style="--k:6">Framework design</li></ul><ul class="dk__list" data-i="1" style="--acc:#2b3cff" aria-label="Tools for Web"><li style="--k:0">Playwright</li><li style="--k:1">Cypress</li><li style="--k:2">TypeScript</li><li style="--k:3">JavaScript</li><li style="--k:4">Cross-browser</li></ul><ul class="dk__list" data-i="2" style="--acc:#138a4a" aria-label="Tools for API"><li style="--k:0">Postman</li><li style="--k:1">REST APIs</li><li style="--k:2">JSON schema</li><li style="--k:3">Contract testing</li><li style="--k:4">Negative paths</li><li style="--k:5">Backend data checks</li></ul><ul class="dk__list" data-i="3" style="--acc:#6b3df0" aria-label="Tools for AI-assisted"><li style="--k:0">ChatGPT</li><li style="--k:1">Claude</li><li style="--k:2">AI test design</li><li style="--k:3">AI test data</li><li style="--k:4">Failure triage</li></ul><ul class="dk__list" data-i="4" style="--acc:#d97a00" aria-label="Tools for Speed and security"><li style="--k:0">JMeter</li><li style="--k:1">Lighthouse</li><li style="--k:2">Load testing</li><li style="--k:3">JWT</li><li style="--k:4">OAuth</li><li style="--k:5">RBAC</li></ul><ul class="dk__list" data-i="5" style="--acc:#1f6fe0" aria-label="Tools for CI/CD and process"><li style="--k:0">Git</li><li style="--k:1">GitHub Actions</li><li style="--k:2">CI/CD pipelines</li><li style="--k:3">Jira</li><li style="--k:4">Agile / Scrum</li><li style="--k:5">Root cause analysis</li></ul><ul class="dk__list" data-i="6" style="--acc:#d6336c" aria-label="Tools for Mobile and more"><li style="--k:0">Appium<small class="mono">working knowledge</small></li><li style="--k:1">Maestro<small class="mono">working knowledge</small></li><li style="--k:2">React</li><li style="--k:3">Node.js</li><li style="--k:4">Express</li><li style="--k:5">MongoDB</li><li style="--k:6">Temenos T24</li></ul></div>
+            <div class="dk__lists" aria-live="polite"><ul class="dk__list" data-i="0" style="--acc:#2b3cff" aria-label="Tools for Automation"><li style="--k:0">Java</li><li style="--k:1">Selenium WebDriver</li><li style="--k:2">REST Assured</li><li style="--k:3">TestNG</li><li style="--k:4">SHAFT Engine</li><li style="--k:5">Data-driven tests</li><li style="--k:6">Framework design</li></ul><ul class="dk__list" data-i="1" style="--acc:#2b3cff" aria-label="Tools for Web"><li style="--k:0">Playwright</li><li style="--k:1">Cypress</li><li style="--k:2">TypeScript</li><li style="--k:3">JavaScript</li><li style="--k:4">Cross-browser</li></ul><ul class="dk__list" data-i="2" style="--acc:#138a4a" aria-label="Tools for API"><li style="--k:0">Postman</li><li style="--k:1">REST APIs</li><li style="--k:2">JSON schema</li><li style="--k:3">Contract testing</li><li style="--k:4">Negative paths</li><li style="--k:5">Backend data checks</li></ul><ul class="dk__list" data-i="3" style="--acc:#6b3df0" aria-label="Tools for AI-assisted"><li style="--k:0">ChatGPT</li><li style="--k:1">Claude</li><li style="--k:2">AI test design</li><li style="--k:3">AI test data</li><li style="--k:4">Failure triage</li></ul><ul class="dk__list" data-i="4" style="--acc:#d97a00" aria-label="Tools for Speed and security"><li style="--k:0">JMeter</li><li style="--k:1">Lighthouse</li><li style="--k:2">Load testing</li><li style="--k:3">JWT</li><li style="--k:4">OAuth</li><li style="--k:5">RBAC</li></ul><ul class="dk__list" data-i="5" style="--acc:#1f6fe0" aria-label="Tools for CI/CD and process"><li style="--k:0">Git</li><li style="--k:1">GitHub Actions</li><li style="--k:2">CI/CD pipelines</li><li style="--k:3">Jira</li><li style="--k:4">Agile / Scrum</li><li style="--k:5">Root cause analysis</li></ul><ul class="dk__list" data-i="6" style="--acc:#d6336c" aria-label="Tools for Mobile and more"><li style="--k:0">Appium<small class="mono" data-testid="tool-appium-level">working knowledge</small></li><li style="--k:1">Maestro<small class="mono" data-testid="tool-maestro-level">working knowledge</small></li><li style="--k:2">React</li><li style="--k:3">Node.js</li><li style="--k:4">Express</li><li style="--k:5">MongoDB</li><li style="--k:6">Temenos T24</li></ul></div>
           </div>
           <div class="dk__tabs" role="tablist" aria-label="Choose an area"><button class="dk__tab" type="button" data-i="0" style="--acc:#2b3cff" aria-controls="dk-s0"><span class="mono">01</span>Automation<i aria-hidden="true"></i></button><button class="dk__tab" type="button" data-i="1" style="--acc:#2b3cff" aria-controls="dk-s1"><span class="mono">02</span>Web<i aria-hidden="true"></i></button><button class="dk__tab" type="button" data-i="2" style="--acc:#138a4a" aria-controls="dk-s2"><span class="mono">03</span>API<i aria-hidden="true"></i></button><button class="dk__tab" type="button" data-i="3" style="--acc:#6b3df0" aria-controls="dk-s3"><span class="mono">04</span>AI-assisted<i aria-hidden="true"></i></button><button class="dk__tab" type="button" data-i="4" style="--acc:#d97a00" aria-controls="dk-s4"><span class="mono">05</span>Speed &amp; security<i aria-hidden="true"></i></button><button class="dk__tab" type="button" data-i="5" style="--acc:#1f6fe0" aria-controls="dk-s5"><span class="mono">06</span>CI/CD &amp; process<i aria-hidden="true"></i></button><button class="dk__tab" type="button" data-i="6" style="--acc:#d6336c" aria-controls="dk-s6"><span class="mono">07</span>Mobile &amp; more<i aria-hidden="true"></i></button></div>
         </div>
@@ -437,10 +437,10 @@
     </section>
 
     <!-- ============ SERVICES ============ -->
-    <section class="edu section" id="education">
+    <section class="edu section" id="education" data-testid="education-section">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow"><span class="eyebrow__n mono">06</span>Education and languages</p>
+          <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-06">06</span>Education and languages</p>
           <h2 class="section__title split-lines">Where I <em class="serif">learned it.</em></h2>
         </div>
         <div class="edu__grid">
@@ -485,10 +485,10 @@
       </div>
     </section>
 
-    <section class="services section" id="services">
+    <section class="services section" id="services" data-testid="services-section">
       <div class="container">
         <div class="section__head services__head">
-          <p class="eyebrow"><span class="eyebrow__n mono">07</span>Services · freelance and contract</p>
+          <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-07">07</span>Services · freelance and contract</p>
           <h2 class="section__title split-lines">What I can do <em class="serif">for you.</em></h2>
           <p class="services__lead reveal-up">Freelance and contract work alongside full-time roles: testing, automation, performance, and websites built to the same standard.</p>
         </div>
@@ -598,7 +598,7 @@
             </div>
           </article>
         </div>
-        <div class="hire spot reveal-up" data-loc="getByTestId('freelance')">
+        <div class="hire spot reveal-up">
           <div class="hire__copy">
             <p class="hire__kicker mono">how we'd work</p>
             <ol class="hire__steps">
@@ -609,7 +609,7 @@
           </div>
           <div class="hire__cta">
             <h3>Have a project in mind?</h3>
-            <a class="btn btn--glow" href="mailto:McEslam58@gmail.com?subject=Freelance%20project%3A%20&amp;body=Hi%20Islam%2C%0A%0AProduct%3A%20%0AStack%3A%20%0AWhat%20we%20need%20tested%3A%20%0ATimeline%3A%20%0A" data-loc="getByRole('link', { name: 'Start a project' })">Start a project <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--glow" href="mailto:McEslam58@gmail.com?subject=Freelance%20project%3A%20&amp;body=Hi%20Islam%2C%0A%0AProduct%3A%20%0AStack%3A%20%0AWhat%20we%20need%20tested%3A%20%0ATimeline%3A%20%0A">Start a project <span class="btn__arrow" aria-hidden="true">→</span></a>
             <a class="hire__alt" href="#book">or book a free call first</a>
           </div>
         </div>
@@ -617,22 +617,22 @@
     </section>
 
     <!-- ============ GAME ============ -->
-    <section class="play section" id="play">
+    <section class="play section" id="play" data-testid="play-section">
       <div class="container">
         <div class="section__head play__head">
           <div>
-            <p class="eyebrow"><span class="eyebrow__n mono">08</span>Just for fun · a game about me</p>
+            <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-08">08</span>Just for fun · a game about me</p>
             <h2 class="section__title split-lines">Bug hunt in the glade. <em class="serif">Catch a bug, learn a fact.</em></h2>
           </div>
           <p class="play__rules">Guide a little wizard through a twilight glade and net the bugs. Every catch unlocks a fact about my work, skills and background. Leave the <b>butterflies</b> alone, they're features. <b>Golden bugs</b> fly high, so jump twice and take the broom.</p>
         </div>
 
-        <div class="hunt glade" id="game" data-loc="getByTestId('bug-hunt')">
+        <div class="hunt glade" id="game">
           <div class="hunt__hud mono">
             <span class="hunt__stat">score <b id="gScore">0</b></span>
             <span class="hunt__stat">in the jar <b id="gJar">0</b></span>
             <span class="hunt__stat">facts <b id="gFacts">0</b>/<b id="gFactsTotal">0</b></span>
-            <span class="hunt__combo" id="gCombo" aria-live="polite"></span>
+            <span class="hunt__combo" id="gCombo" data-testid="game-combo" aria-live="polite"></span>
             <button class="hunt__stat hunt__sound" id="gSound" type="button" aria-pressed="true">sound on</button>
             <button class="hunt__stat hunt__sound hunt__music" id="gMusic" type="button" aria-pressed="true">music on</button>
             <button class="hunt__stat hunt__sound hunt__pausebtn" id="gPauseBtn" type="button" hidden>pause</button>
@@ -640,25 +640,25 @@
             <button class="hunt__stat hunt__sound hunt__tool hunt__full" id="gFull" type="button" aria-pressed="false" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>full screen</span></button>
             <span class="hunt__stat hunt__time"><b id="gTime">90</b>s</span>
           </div>
-          <div class="hunt__field" id="gField" tabindex="-1">
-            <canvas class="glade__canvas" id="gCanvas" aria-label="A 3D glade where a little wizard catches bugs"></canvas>
-            <div class="glade__labels" id="gLabels" aria-hidden="true"></div>
-            <canvas class="glade__radar" id="gRadar" width="200" height="200" aria-hidden="true"></canvas>
+          <div class="hunt__field" id="gField" data-testid="game-field" tabindex="-1">
+            <canvas class="glade__canvas" id="gCanvas" data-testid="game-canvas" aria-label="A 3D glade where a little wizard catches bugs"></canvas>
+            <div class="glade__labels" id="gLabels" data-testid="game-labels" aria-hidden="true"></div>
+            <canvas class="glade__radar" id="gRadar" data-testid="game-radar" width="200" height="200" aria-hidden="true"></canvas>
             <div class="glade__aim" aria-hidden="true"><i></i></div>
-            <p class="glade__look mono" aria-hidden="true">click to look around · <kbd>Esc</kbd> to pause</p>
-            <div class="glade__mana" id="gMana" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21l9-9M12 12l2.5-2.5M14.5 9.5l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 10l6 1-2 3-5-1zM14 10l-1-6 3 2 1 5z" fill="currentColor" opacity=".55"/></svg><span class="glade__manabar"><i></i></span><b class="mono">broom</b></div>
-            <p class="glade__hint mono" id="gHint"><span class="k-desk"><kbd>W A S D</kbd> run · <kbd>Space</kbd> twice to fly · <kbd>J</kbd> or click to swing · <kbd>V</kbd> view · <kbd>F</kbd> full screen</span><span class="k-touch">left thumb to run · jump twice to fly, hold to rise</span></p>
+            <p class="glade__look mono" aria-hidden="true" data-testid="game-look-hint">click to look around · <kbd>Esc</kbd> to pause</p>
+            <div class="glade__mana" id="gMana" data-testid="game-mana" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21l9-9M12 12l2.5-2.5M14.5 9.5l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 10l6 1-2 3-5-1zM14 10l-1-6 3 2 1 5z" fill="currentColor" opacity=".55"/></svg><span class="glade__manabar"><i></i></span><b class="mono">broom</b></div>
+            <p class="glade__hint mono" id="gHint" data-testid="game-controls-hint"><span class="k-desk"><kbd>W A S D</kbd> run · <kbd>Space</kbd> twice to fly · <kbd>J</kbd> or click to swing · <kbd>V</kbd> view · <kbd>F</kbd> full screen</span><span class="k-touch">left thumb to run · jump twice to fly, hold to rise</span></p>
             <div class="glade__touch" aria-hidden="true">
-              <div class="glade__stick" id="gStick"><span class="glade__knob" id="gKnob"></span></div>
+              <div class="glade__stick" id="gStick" data-testid="game-stick"><span class="glade__knob" id="gKnob" data-testid="game-stick-knob"></span></div>
               <button class="glade__btn glade__btn--jump" id="gBtnJump" type="button" tabindex="-1">jump<small>×2 fly</small></button>
               <button class="glade__btn glade__btn--swing" id="gBtnSwing" type="button" tabindex="-1">net</button>
             </div>
-            <div class="fact" id="gFact" aria-live="polite" hidden>
+            <div class="fact" id="gFact" data-testid="game-fact" aria-live="polite" hidden>
               <span class="fact__tag mono" id="gFactTag">fact</span>
-              <p class="fact__text" id="gFactText"></p>
+              <p class="fact__text" id="gFactText" data-testid="game-fact-text"></p>
             </div>
 
-            <div class="game__overlay menu" id="gStart" data-panel="main">
+            <div class="game__overlay menu" id="gStart" data-testid="game-main-menu" data-panel="main">
               <div class="menu__title">
                 <p class="hunt__kicker mono">90 seconds · one net · a glade full of bugs</p>
                 <h3 class="menu__logo"><span class="menu__logo-top" data-text="Bug Hunt">Bug Hunt</span><span class="menu__logo-sub">in the glade</span></h3>
@@ -670,19 +670,19 @@
                 <button class="menu__item" type="button" data-go="settings">Settings</button>
                 <button class="menu__item" type="button" data-go="credits">Credits</button>
               </nav>
-              <p class="glade__status mono" id="gStatus"></p>
+              <p class="glade__status mono" id="gStatus" data-testid="game-status"></p>
               <p class="mono hunt__best">best score: <b id="gBest">0</b> <span class="menu__tip k-desk">· <kbd>↑</kbd> <kbd>↓</kbd> to choose, <kbd>Enter</kbd> to pick</span></p>
             </div>
 
-            <div class="game__overlay menu hidden" id="gHow" data-panel="how">
+            <div class="game__overlay menu hidden" id="gHow" data-testid="game-how-to-play" data-panel="how">
               <h3>How to play</h3>
               <p>Catch bugs with your net. Every catch unlocks a fact about me.</p>
-              <ul class="cast" id="gCast"></ul>
+              <ul class="cast" id="gCast" data-testid="game-cast"></ul>
               <p class="glade__keys mono"><span class="k-desk"><kbd>W A S D</kbd> or arrows to run · <kbd>Space</kbd> to jump, again in the air to fly · <kbd>J</kbd>, <kbd>Enter</kbd> or click to swing · <kbd>Q</kbd> <kbd>E</kbd> or right-drag to turn · <kbd>V</kbd> first-person view, where the mouse looks around · <kbd>F</kbd> full screen · <kbd>Esc</kbd> to pause</span><span class="k-touch">left thumb to run · drag the glade to look · jump twice to fly · net to swing · the eye button switches to first person</span></p>
               <button class="menu__item menu__back" type="button" data-go="main">Back</button>
             </div>
 
-            <div class="game__overlay menu hidden" id="gSettings" data-panel="settings">
+            <div class="game__overlay menu hidden" id="gSettings" data-testid="game-settings" data-panel="settings">
               <h3>Settings</h3>
               <div class="menu__list">
                 <button class="menu__item menu__toggle" id="gOptMusic" type="button" role="switch" aria-checked="true"><span>Music</span><i aria-hidden="true"></i></button>
@@ -692,18 +692,18 @@
               <button class="menu__item menu__back" type="button" data-go="main">Back</button>
             </div>
 
-            <div class="game__overlay menu hidden" id="gCredits" data-panel="credits">
+            <div class="game__overlay menu hidden" id="gCredits" data-testid="game-credits" data-panel="credits">
               <h3>Credits</h3>
               <ul class="credits">
-                <li><span class="mono">music</span><a href="https://opengameart.org/content/town-theme-rpg" target="_blank" rel="noopener">“Town Theme” by cynicmusic</a> (cynicmusic.com, pixelsphere.org) <em>CC0</em></li>
-                <li><span class="mono">sounds</span><a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener">RPG Audio</a> and <a href="https://kenney.nl/assets/ui-audio" target="_blank" rel="noopener">UI Audio</a> by Kenney <em>CC0</em></li>
+                <li><span class="mono">music</span><a href="https://opengameart.org/content/town-theme-rpg" target="_blank" rel="noopener">“Town Theme” by cynicmusic</a> (cynicmusic.com, pixelsphere.org) <em data-testid="credit-licence-1">CC0</em></li>
+                <li><span class="mono">sounds</span><a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener">RPG Audio</a> and <a href="https://kenney.nl/assets/ui-audio" target="_blank" rel="noopener">UI Audio</a> by Kenney <em data-testid="credit-licence-2">CC0</em></li>
                 <li><span class="mono">world</span>Wizard, glade and bugs built in code with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></li>
                 <li><span class="mono">game</span>Designed by Islam Zaky</li>
               </ul>
               <button class="menu__item menu__back" type="button" data-go="main">Back</button>
             </div>
 
-            <div class="game__overlay menu menu--pause hidden" id="gPause" data-panel="pause">
+            <div class="game__overlay menu menu--pause hidden" id="gPause" data-testid="game-pause-menu" data-panel="pause">
               <div class="menu__title">
                 <p class="hunt__kicker mono">the bugs will wait for you</p>
                 <h3 class="menu__logo"><span class="menu__logo-top" data-text="Paused">Paused</span><span class="menu__logo-sub">Bug Hunt in the glade</span></h3>
@@ -719,11 +719,11 @@
               <p class="mono hunt__best"><span class="menu__tip k-desk"><kbd>Esc</kbd> to resume · <kbd>↑</kbd> <kbd>↓</kbd> to choose</span></p>
             </div>
 
-            <div class="game__overlay hidden" id="gEnd">
+            <div class="game__overlay hidden" id="gEnd" data-testid="game-end-screen">
               <p class="hunt__stamp mono" id="gVerdict">FIELD REPORT</p>
               <h3 id="gEndTitle">Nice hunting.</h3>
-              <ul class="notes" id="gNotes"></ul>
-              <p class="hunt__rank" id="gQuip"></p>
+              <ul class="notes" id="gNotes" data-testid="game-notes"></ul>
+              <p class="hunt__rank" id="gQuip" data-testid="game-rank"></p>
               <div class="hunt__endbtns">
                 <button class="menu__item menu__item--main" id="gAgain" type="button">Hunt again</button>
                 <button class="menu__item" id="gMenuBtn" type="button">Main menu</button>
@@ -736,15 +736,15 @@
     </section>
 
     <!-- ============ BOOK A CALL ============ -->
-    <section class="book section" id="book">
+    <section class="book section" id="book" data-testid="book-section">
       <div class="container book__grid">
         <div class="book__copy">
-          <p class="eyebrow"><span class="eyebrow__n mono">09</span>Book a call</p>
+          <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-09">09</span>Book a call</p>
           <h2 class="section__title split-lines">Pick a time. <em class="serif">I'll bring the questions.</em></h2>
           <p class="book__lead reveal-up">A role, a project, or a release that keeps breaking: grab a slot that suits you and we'll talk it through.</p>
           <a class="book__open" id="bookOpen" href="#book" target="_blank" rel="noopener" hidden>Open my calendar in a new tab ↗</a>
         </div>
-        <div class="book__card reveal-up" id="bookCard" data-calendly="https://calendly.com/mceslam58/30min" data-loc="getByTestId('calendly')">
+        <div class="book__card reveal-up" id="bookCard" data-calendly="https://calendly.com/mceslam58/30min">
           <div class="book__fallback" id="bookFallback">
             <p class="mono book__soon">loading the calendar…</p>
             <a class="btn book__btn" id="bookBtn" href="https://calendly.com/mceslam58/30min" target="_blank" rel="noopener">Open my Calendly ↗</a>
@@ -755,14 +755,14 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="contact section" id="contact">
+    <section class="contact section" id="contact" data-testid="contact-section">
       <div class="contact__aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container contact__inner">
-        <p class="eyebrow"><span class="eyebrow__n mono">10</span>Contact · open to full-time roles, freelance work and relocation</p>
+        <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-10">10</span>Contact · open to full-time roles, freelance work and relocation</p>
         <h2 class="contact__title split-lines">Let's ship <em class="serif">quality</em><br />together.</h2>
         <div class="contact__grid">
           <div class="links" id="contactLinks">
-            <div class="link spot" data-copy="McEslam58@gmail.com" data-key="e" data-what="email address" data-loc="getByTestId('contact-email')">
+            <div class="link spot" data-copy="McEslam58@gmail.com" data-key="e" data-testid="contact-email" data-what="email address">
               <span class="link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
               <span class="link__text"><span class="link__label mono">Email</span><span class="link__value">McEslam58@gmail.com</span></span>
               <span class="link__actions">
@@ -771,7 +771,7 @@
               </span>
               <kbd class="link__key" title="Press E to copy">E</kbd>
             </div>
-            <div class="link spot" data-copy="https://www.linkedin.com/in/iezaky/" data-key="l" data-what="LinkedIn link" data-loc="getByTestId('contact-linkedin')">
+            <div class="link spot" data-copy="https://www.linkedin.com/in/iezaky/" data-key="l" data-testid="contact-linkedin" data-what="LinkedIn link">
               <span class="link__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.3 8.6h3v10.2h-3zM6.8 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.4 8.6h2.9V10h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.7h-3v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.1h-2.9z"/></svg></span>
               <span class="link__text"><span class="link__label mono">LinkedIn</span><span class="link__value">in/iezaky</span></span>
               <span class="link__actions">
@@ -780,7 +780,7 @@
               </span>
               <kbd class="link__key" title="Press L to copy">L</kbd>
             </div>
-            <div class="link spot" data-copy="https://github.com/ieZaky" data-key="g" data-what="GitHub link" data-loc="getByTestId('contact-github')">
+            <div class="link spot" data-copy="https://github.com/ieZaky" data-key="g" data-testid="contact-github" data-what="GitHub link">
               <span class="link__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.6-.2.6-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.8.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.6 0 3.7-2.2 4.5-4.3 4.7.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg></span>
               <span class="link__text"><span class="link__label mono">GitHub</span><span class="link__value">github.com/ieZaky</span></span>
               <span class="link__actions">
@@ -789,7 +789,7 @@
               </span>
               <kbd class="link__key" title="Press G to copy">G</kbd>
             </div>
-            <div class="link spot" data-copy="https://calendly.com/mceslam58/30min" data-key="b" data-what="Calendly link" data-loc="getByTestId('contact-calendly')">
+            <div class="link spot" data-copy="https://calendly.com/mceslam58/30min" data-key="b" data-testid="contact-calendly" data-what="Calendly link">
               <span class="link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 15 1.8 1.8 3.4-3.6"/></svg></span>
               <span class="link__text"><span class="link__label mono">Calendly</span><span class="link__value">Book a 30-minute call</span></span>
               <span class="link__actions">
@@ -801,12 +801,12 @@
           </div>
           <aside class="contact__side reveal-up">
             <p class="contact__note">I usually reply within a day. For freelance work, a line about your product and timeline helps me come back with something useful.</p>
-            <p class="contact__keys mono">Shortcuts: <kbd>E</kbd> email, <kbd>L</kbd> LinkedIn, <kbd>G</kbd> GitHub, <kbd>B</kbd> Calendly. Each one copies the link.</p>
+            <p class="contact__keys mono">Shortcuts: <kbd data-testid="shortcut-key-e">E</kbd> email, <kbd data-testid="shortcut-key-l">L</kbd> LinkedIn, <kbd data-testid="shortcut-key-g">G</kbd> GitHub, <kbd data-testid="shortcut-key-b">B</kbd> Calendly. Each one copies the link.</p>
             <button class="contact__palette" type="button" data-open-palette>Open quick actions <kbd>/</kbd></button>
           </aside>
         </div>
       </div>
-      <span class="hidden-bug hidden-bug--light" data-bug="5" style="right:8%;bottom:14%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
+      <span class="hidden-bug hidden-bug--light" data-bug="5" data-testid="hidden-bug-5" style="right:8%;bottom:14%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
     </section>
   </main>
 
@@ -814,24 +814,24 @@
     <div class="container footer__row mono">
       <span>© <span id="year">2026</span> Islam Zaky · portfolio · Riyadh</span>
       <span>Built by hand, tested before shipping. Known bugs: <span id="footBugs">5 hiding on this page</span></span>
-      <a href="#top" data-loc="getByRole('link', { name: 'Back to top' })">back to top ↑</a>
+      <a href="#top">back to top ↑</a>
     </div>
   </footer>
 
-  <button class="dock" id="dock" type="button" data-open-palette aria-label="Quick contact actions" data-loc="getByRole('button', { name: 'Quick contact actions' })"><span class="dock__dot"></span><span class="dock__txt">Contact</span><kbd>/</kbd></button>
-  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Quick actions" hidden>
+  <button class="dock" id="dock" type="button" data-open-palette aria-label="Quick contact actions"><span class="dock__dot"></span><span class="dock__txt">Contact</span><kbd>/</kbd></button>
+  <div class="palette" id="palette" data-testid="quick-actions-palette" role="dialog" aria-modal="true" aria-label="Quick actions" hidden>
     <div class="palette__scrim" data-close></div>
     <div class="palette__box">
       <div class="palette__search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="paletteInput" type="text" placeholder="Copy my email, book a call…" autocomplete="off" spellcheck="false" aria-label="Search quick actions" /><kbd>esc</kbd></div>
-      <ul class="palette__list" id="paletteList" role="listbox" aria-label="Actions" data-lenis-prevent></ul>
-      <p class="palette__foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span class="palette__tip">anywhere on the page: <kbd>E</kbd> <kbd>L</kbd> <kbd>G</kbd> <kbd>B</kbd> copy a link</span></p>
+      <ul class="palette__list" id="paletteList" data-testid="quick-actions-list" role="listbox" aria-label="Actions" data-lenis-prevent></ul>
+      <p class="palette__foot mono"><span><kbd data-testid="palette-key-up">↑</kbd><kbd data-testid="palette-key-down">↓</kbd> move</span><span><kbd data-testid="palette-key-enter">↵</kbd> run</span><span class="palette__tip">anywhere on the page: <kbd data-testid="palette-key-e">E</kbd> <kbd data-testid="palette-key-l">L</kbd> <kbd data-testid="palette-key-g">G</kbd> <kbd data-testid="palette-key-b">B</kbd> copy a link</span></p>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- SVG symbols -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" data-testid="icon-sprite">
     <symbol id="bug" viewBox="0 0 24 24">
       <g fill="currentColor">
         <ellipse cx="12" cy="14" rx="5.2" ry="6.4"/>
@@ -857,9 +857,9 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215zh"></script>
-  <script src="js/book.js?v=20261215zh" defer></script>
-  <script src="js/locator.js?v=20261215zh" defer></script>
-  <script src="js/main.js?v=20261215zh" defer></script>
+  <script type="module" src="js/glade.js?v=20261215zi"></script>
+  <script src="js/book.js?v=20261215zi" defer></script>
+  <script src="js/locator.js?v=20261215zi" defer></script>
+  <script src="js/main.js?v=20261215zi" defer></script>
 </body>
 </html>
