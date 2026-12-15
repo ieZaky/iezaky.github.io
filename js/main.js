@@ -466,7 +466,18 @@
     }
     sxItems.forEach((it, k) => {
       const row = $('.sx__row', it);
-      row.addEventListener('click', () => sxSet(k, true));
+      row.addEventListener('click', () => {
+        sxSet(k, true);
+        if (wide.matches) return;
+        // the row above may have just closed: keep the opened row in view
+        setTimeout(() => {
+          const top = row.getBoundingClientRect().top;
+          if (top < 84 || top > window.innerHeight * 0.6) {
+            if (lenis) lenis.scrollTo(row, { offset: -90, duration: 0.8 });
+            else window.scrollBy({ top: top - 90, behavior: reduce ? 'auto' : 'smooth' });
+          }
+        }, 580);
+      });
       row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && wide.matches && canHover.matches && k !== sxCur) sxSet(k, true); });
     });
     sxList.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { sxHover = true; sxRestart(); } });
