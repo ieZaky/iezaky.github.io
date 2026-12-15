@@ -323,7 +323,7 @@
   const navUpdate = () => {
     navTick = false;
     const y = window.scrollY;
-    const sc = y > 40; if (sc !== navScrolled) { navScrolled = sc; nav.classList.toggle('scrolled', sc); }
+    const sc = y > 40; if (sc !== navScrolled) { navScrolled = sc; nav.classList.toggle('scrolled', sc); setTimeout(() => movePill(), 80); setTimeout(() => movePill(), 560); }
     if (navProg) { const max = document.documentElement.scrollHeight - innerHeight; navProg.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`; }
   };
   window.addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(navUpdate); } }, { passive: true });
