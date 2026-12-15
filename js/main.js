@@ -140,11 +140,12 @@
       if (rvIO) rvIO.observe(el); else el.classList.add('in', 'lit');
     };
     $$('.reveal-up').forEach(el => { if (!el.closest('.hero')) reveal(el); });
-    [['.cards', '.card'], ['.stats', '.stat'], ['.sx', '.sx__row'], ['.kit', '.kit__card'], ['.links', '.link']].forEach(([wrap, item]) => {
+    [['.cards', '.card'], ['.stats', '.stat'], ['.sx', '.sx__row'], ['.links', '.link']].forEach(([wrap, item]) => {
       const w = $(wrap); if (!w) return;
       w.querySelectorAll(item).forEach((el, i) => reveal(el, i % 3));
     });
     $$('.job').forEach(j => reveal(j, 0, true));
+    $$('.tk__row').forEach((r, i) => reveal(r, i % 3, true));
     // toolbox scenes only animate while the toolbox is on screen
     const kitEl = $('#stackKit');
     if (kitEl) {

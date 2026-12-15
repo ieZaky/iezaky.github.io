@@ -1475,3 +1475,94 @@ a.past__item:hover .arrow { display: inline-block; transform: translate(2px, -2p
 @media (prefers-reduced-motion: reduce) { .ag.is-in .ag__meter i, .ag.is-in .ag__pill--go { animation: none; } }
 .ag--wait:not(.is-in) .ag__meter i { transform: scaleX(0); }
 .ag--wait:not(.is-in) .ag__pill--go { opacity: 0; }
+
+/* ===== toolbox v4: flowing rows with moving tool names ===== */
+.stack .section__head { position: relative; }
+.tk__hint { margin: 14px 0 0; font-size: 12px; color: var(--soft); display: inline-flex; align-items: center; gap: 8px; }
+.tk__hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(43, 60, 255, .15); animation: tkPulse 2.4s ease-in-out infinite; }
+@keyframes tkPulse { 50% { box-shadow: 0 0 0 7px rgba(43, 60, 255, 0); } }
+@media (hover: none) { .tk__hint { display: none; } }
+.tk { margin-bottom: 34px; border-top: 1px solid var(--line); }
+.tk__row {
+  position: relative; isolation: isolate; display: grid; align-items: center;
+  grid-template-columns: 38px minmax(210px, 300px) minmax(0, 1fr) 196px; column-gap: clamp(16px, 2.2vw, 34px);
+  padding: 22px 16px; border-bottom: 1px solid var(--line); outline: none; cursor: default;
+}
+.tk__row::before {
+  content: ""; position: absolute; inset: 6px 0; z-index: -1; border-radius: 24px;
+  background: var(--tint); opacity: 0; transform: scaleY(.86); transition: opacity .5s var(--ease), transform .6s var(--ease);
+}
+.tk__row:hover::before, .tk__row:focus-visible::before { opacity: .75; transform: none; }
+.tk__row:focus-visible { box-shadow: inset 0 0 0 2px var(--acc); border-radius: 24px; }
+.tk__n { align-self: start; padding-top: 8px; font-size: 12px; color: var(--acc); transition: transform .5s var(--ease); }
+.tk__row:hover .tk__n { transform: translateX(4px); }
+.tk__name { margin: 0 0 6px; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.08; letter-spacing: -.025em; font-weight: 850; }
+.tk__plain { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); max-width: 36ch; }
+
+/* the moving line of tools */
+.tk__tick {
+  overflow: hidden; padding: 10px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.tk__track { display: flex; width: max-content; animation: tkFlow var(--dur, 40s) linear infinite; will-change: transform; }
+.tk__row:nth-child(even) .tk__track { animation-direction: reverse; }
+.tk__track ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: baseline; flex: none; }
+.tk__track li {
+  display: inline-flex; align-items: baseline; white-space: nowrap;
+  font-size: clamp(22px, 2.15vw, 34px); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; color: var(--ink);
+  transition: color .4s var(--ease), opacity .4s var(--ease);
+}
+.tk__track li:nth-child(even) { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: clamp(25px, 2.45vw, 39px); letter-spacing: -.01em; color: #3a3c44; }
+.tk__track li::after { content: "✦"; margin: 0 clamp(16px, 1.6vw, 26px); font: 400 .5em/1 var(--f-display); color: var(--acc); transform: translateY(-.35em); opacity: .85; }
+.tk__track li small { margin-left: 8px; font-size: 10.5px; font-weight: 500; font-style: normal; letter-spacing: 0; color: var(--soft); padding: 3px 7px; border: 1px solid var(--line); border-radius: 999px; transform: translateY(-.6em); }
+.tk__row:hover .tk__track, .tk__row:focus-within .tk__track { animation-play-state: paused; }
+.tk__row:hover .tk__track li:not(:hover) { opacity: .55; }
+.tk__track li:hover { color: var(--acc); }
+@keyframes tkFlow { to { transform: translate3d(-50%, 0, 0); } }
+
+/* the little animated scene on the right */
+.tk__scene {
+  position: relative; width: 196px; height: 116px; border-radius: 18px; overflow: hidden;
+  background: var(--tint); display: grid; place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(17, 18, 20, .05);
+  transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.tk__scene--dark { background: #1c1e26; }
+.tk__row:hover .tk__scene { transform: translateY(-3px) rotate(-1.5deg) scale(1.04); box-shadow: 0 22px 40px -24px rgba(17, 18, 20, .45); }
+.tk__row:nth-child(even):hover .tk__scene { transform: translateY(-3px) rotate(1.5deg) scale(1.04); }
+.tk__stage { flex: none; width: 262px; height: 152px; display: grid; place-items: center; transform: scale(.74); }
+.tk__scene--dark .tk__stage { width: 300px; height: 196px; transform: scale(.58); }
+.tk .sc-run { width: 280px; }
+
+/* only move while on screen; reduced motion gets a still, wrapped list */
+.tk:not(.is-live) .tk__track, .tk:not(.is-live) .tk__scene *, .tk:not(.is-live) .tk__scene *::before, .tk:not(.is-live) .tk__scene *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .tk__scene *, .tk__scene *::before, .tk__scene *::after { animation: none !important; }
+  .tk__track { animation: none; width: auto; }
+  .tk__track ul { flex-wrap: wrap; row-gap: 6px; }
+  .tk__track ul[aria-hidden] { display: none; }
+  .tk__tick { -webkit-mask-image: none; mask-image: none; }
+}
+
+@media (max-width: 1100px) {
+  .tk__row { grid-template-columns: 30px minmax(190px, 250px) minmax(0, 1fr); }
+  .tk__scene { display: none; }
+}
+@media (max-width: 760px) {
+  .tk__row {
+    grid-template-columns: minmax(0, 1fr) 132px; grid-template-areas: "id scene" "tick tick"; row-gap: 14px;
+    padding: 22px 4px;
+  }
+  .tk__row::before { inset: 6px -10px; }
+  .tk__n { display: none; }
+  .tk__id { grid-area: id; }
+  .tk__tick { grid-area: tick; padding: 4px 0; margin: 0 -4px; }
+  .tk__scene { grid-area: scene; display: grid; width: 132px; height: 84px; border-radius: 14px; align-self: start; }
+  .tk__stage { transform: scale(.52); }
+  .tk__scene--dark .tk__stage { transform: scale(.42); }
+  .tk__name { font-size: 22px; }
+  .tk__plain { font-size: 14px; }
+  .tk__track li { font-size: 22px; }
+  .tk__track li:nth-child(even) { font-size: 25px; }
+}
