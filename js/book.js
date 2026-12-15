@@ -10,7 +10,7 @@
     const b = document.getElementById('bookBtn'); if (b) b.hidden = true;
     return;
   }
-  const params = 'hide_gdpr_banner=1&primary_color=2b3cff&text_color=111214&background_color=ffffff';
+  const params = 'hide_event_type_details=1&hide_gdpr_banner=1&primary_color=2b3cff&text_color=111214&background_color=ffffff';
   const full = url + (url.includes('?') ? '&' : '?') + params;
   const open = document.getElementById('bookOpen');
   const btn = document.getElementById('bookBtn');
