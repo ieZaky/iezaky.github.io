@@ -145,6 +145,12 @@
       w.querySelectorAll(item).forEach((el, i) => reveal(el, i % 3));
     });
     $$('.job').forEach(j => reveal(j, 0, true));
+    // toolbox scenes only animate while the toolbox is on screen
+    const kitEl = $('#stackKit');
+    if (kitEl) {
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => kitEl.classList.toggle('is-live', e.isIntersecting)), { rootMargin: '80px 0px' }).observe(kitEl);
+      else kitEl.classList.add('is-live');
+    }
     // timeline line drawing
     const tl = $('#timeline');
     if (tl) {

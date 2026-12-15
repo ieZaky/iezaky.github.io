@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215r" />
+  <link rel="stylesheet" href="css/style.css?v=20261215s" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
 </head>
@@ -309,13 +309,34 @@
           <h2 class="section__title split-lines">What's in my <em class="serif">toolbox.</em></h2>
         </div>
         <div class="kit" id="stackKit">
-          <article class="kit__card kit__card--lead"><header class="kit__head"><span class="kit__n mono">01</span><h3 class="kit__name">Automation</h3><span class="kit__count mono">7</span></header><ul class="kit__list"><li>Java</li><li>Selenium WebDriver</li><li>REST Assured</li><li>TestNG</li><li>SHAFT Engine</li><li>Data-driven tests</li><li>Framework design</li></ul></article>
-          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">02</span><h3 class="kit__name">Web</h3><span class="kit__count mono">5</span></header><ul class="kit__list"><li>Playwright</li><li>Cypress</li><li>TypeScript</li><li>JavaScript</li><li>Cross-browser</li></ul></article>
-          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">03</span><h3 class="kit__name">API</h3><span class="kit__count mono">6</span></header><ul class="kit__list"><li>Postman</li><li>REST APIs</li><li>JSON schema</li><li>Contract testing</li><li>Negative paths</li><li>Backend data checks</li></ul></article>
-          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">04</span><h3 class="kit__name">AI-assisted</h3><span class="kit__count mono">5</span></header><ul class="kit__list"><li>ChatGPT</li><li>Claude</li><li>AI test design</li><li>AI test data</li><li>Failure triage</li></ul></article>
-          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">05</span><h3 class="kit__name">Perf &amp; security</h3><span class="kit__count mono">6</span></header><ul class="kit__list"><li>JMeter</li><li>Lighthouse</li><li>Load testing</li><li>JWT</li><li>OAuth</li><li>RBAC</li></ul></article>
-          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">06</span><h3 class="kit__name">CI/CD &amp; process</h3><span class="kit__count mono">6</span></header><ul class="kit__list"><li>Git</li><li>GitHub Actions</li><li>CI/CD pipelines</li><li>Jira</li><li>Agile / Scrum</li><li>Root cause analysis</li></ul></article>
-          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">07</span><h3 class="kit__name">Mobile &amp; more</h3><span class="kit__count mono">7</span></header><ul class="kit__list"><li>Appium<small>working knowledge</small></li><li>Maestro<small>working knowledge</small></li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Temenos T24</li></ul></article>
+          <article class="kit__card kit__card--lead" style="--tint:#111214">
+            <div class="kit__scene" aria-hidden="true"><div class="sc-run mono"><div class="sc-run__top"><span>regression.suite</span><span class="sc-run__bar"><i></i></span></div><p style="--k:0"><b>✓</b>login.spec<em>0.8s</em></p><p style="--k:1"><b>✓</b>checkout.spec<em>2.1s</em></p><p style="--k:2"><b>✓</b>search.spec<em>1.2s</em></p><p style="--k:3"><b>✓</b>profile.spec<em>0.6s</em></p><p style="--k:4"><b>✓</b>api.contract<em>0.9s</em></p><p class="sc-run__sum" style="--k:5">5 passed · ready to release</p></div></div>
+            <div class="kit__body"><header class="kit__head"><span class="kit__n mono">01</span><h3 class="kit__name">Automation</h3></header><p class="kit__plain">I write code that tests your product for you, so every release is checked in minutes, not days.</p><ul class="kit__list"><li>Java</li><li>Selenium WebDriver</li><li>REST Assured</li><li>TestNG</li><li>SHAFT Engine</li><li>Data-driven tests</li><li>Framework design</li></ul></div>
+          </article>
+          <article class="kit__card" style="--tint:#eef0ff">
+            <div class="kit__scene" aria-hidden="true"><div class="sc-web"><div class="sc-web__top"><i></i><i></i><i></i><span class="mono">your-site.com</span></div><div class="sc-web__page"><span class="ln"></span><span class="ln s"></span><span class="sc-web__btn">Sign up</span><span class="sc-web__ok">✓</span></div><svg class="sc-web__cur" viewBox="0 0 16 20"><path d="M1 1l13 11-6 1 3 6-2.5 1-3-6L1 17z"/></svg></div></div>
+            <div class="kit__body"><header class="kit__head"><span class="kit__n mono">02</span><h3 class="kit__name">Web</h3></header><p class="kit__plain">Real clicks in real browsers, so your site works the same for every visitor.</p><ul class="kit__list"><li>Playwright</li><li>Cypress</li><li>TypeScript</li><li>JavaScript</li><li>Cross-browser</li></ul></div>
+          </article>
+          <article class="kit__card" style="--tint:#e9f8ef">
+            <div class="kit__scene" aria-hidden="true"><div class="sc-api"><span class="sc-api__node">app</span><span class="sc-api__wire"><i class="q"></i><i class="r"></i></span><span class="sc-api__node">server</span><span class="sc-api__code mono">200 OK ✓</span></div></div>
+            <div class="kit__body"><header class="kit__head"><span class="kit__n mono">03</span><h3 class="kit__name">API</h3></header><p class="kit__plain">I check the data behind the screens: right answers, safe access, no surprises.</p><ul class="kit__list"><li>Postman</li><li>REST APIs</li><li>JSON schema</li><li>Contract testing</li><li>Negative paths</li><li>Backend data checks</li></ul></div>
+          </article>
+          <article class="kit__card" style="--tint:#f3eeff">
+            <div class="kit__scene" aria-hidden="true"><div class="sc-ai"><span class="sc-ai__ask">✦ draft test cases</span><ul class="mono"><li style="--k:0">valid login</li><li style="--k:1">wrong password</li><li class="x" style="--k:2">same case twice</li></ul><span class="sc-ai__me mono">reviewed by me</span></div></div>
+            <div class="kit__body"><header class="kit__head"><span class="kit__n mono">04</span><h3 class="kit__name">AI-assisted</h3></header><p class="kit__plain">AI drafts tests and test data fast, and I review every single one.</p><ul class="kit__list"><li>ChatGPT</li><li>Claude</li><li>AI test design</li><li>AI test data</li><li>Failure triage</li></ul></div>
+          </article>
+          <article class="kit__card" style="--tint:#fff4e3">
+            <div class="kit__scene" aria-hidden="true"><div class="sc-perf"><svg viewBox="0 0 120 68"><path class="trk" d="M12 60a48 48 0 0 1 96 0"/><path class="hot" d="M84 18.4a48 48 0 0 1 24 41.6"/><g class="ndl"><line x1="60" y1="60" x2="60" y2="22"/></g><circle cx="60" cy="60" r="5"/></svg><span class="sc-perf__lbl mono">users at once ↑</span><span class="sc-perf__lock"><svg viewBox="0 0 16 18"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5.5a3 3 0 0 1 6 0V8"/></svg></span></div></div>
+            <div class="kit__body"><header class="kit__head"><span class="kit__n mono">05</span><h3 class="kit__name">Speed &amp; security</h3></header><p class="kit__plain">How your app holds up when lots of people use it at once, and who is allowed to see what.</p><ul class="kit__list"><li>JMeter</li><li>Lighthouse</li><li>Load testing</li><li>JWT</li><li>OAuth</li><li>RBAC</li></ul></div>
+          </article>
+          <article class="kit__card" style="--tint:#eaf4ff">
+            <div class="kit__scene" aria-hidden="true"><div class="sc-ci mono"><span class="sc-ci__track"><i></i></span><span class="sc-ci__st" style="--k:0"><b></b>change</span><span class="sc-ci__st" style="--k:1"><b></b>build</span><span class="sc-ci__st" style="--k:2"><b></b>test</span><span class="sc-ci__st" style="--k:3"><b></b>ship</span></div></div>
+            <div class="kit__body"><header class="kit__head"><span class="kit__n mono">06</span><h3 class="kit__name">CI/CD &amp; process</h3></header><p class="kit__plain">Tests run on every change, so bugs are caught before they reach your users.</p><ul class="kit__list"><li>Git</li><li>GitHub Actions</li><li>CI/CD pipelines</li><li>Jira</li><li>Agile / Scrum</li><li>Root cause analysis</li></ul></div>
+          </article>
+          <article class="kit__card" style="--tint:#ffeef3">
+            <div class="kit__scene" aria-hidden="true"><div class="sc-mob"><div class="sc-mob__phone"><span class="nt"></span><span class="row"></span><span class="row tap"></span><span class="row"></span><span class="sc-mob__rip"></span><span class="sc-mob__ok">✓</span></div></div></div>
+            <div class="kit__body"><header class="kit__head"><span class="kit__n mono">07</span><h3 class="kit__name">Mobile &amp; more</h3></header><p class="kit__plain">Phone apps and the code behind them, from the screen down to the database.</p><ul class="kit__list"><li>Appium<small>working knowledge</small></li><li>Maestro<small>working knowledge</small></li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Temenos T24</li></ul></div>
+          </article>
         </div>
         <p class="stack__langs mono">Arabic (native) · English (fluent) · French (basic) &nbsp;/&nbsp; B.Sc. Computer Science, Cairo University</p>
       </div>
@@ -690,8 +711,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215r"></script>
-  <script src="js/book.js?v=20261215r" defer></script>
-  <script src="js/main.js?v=20261215r" defer></script>
+  <script type="module" src="js/glade.js?v=20261215s"></script>
+  <script src="js/book.js?v=20261215s" defer></script>
+  <script src="js/main.js?v=20261215s" defer></script>
 </body>
 </html>
