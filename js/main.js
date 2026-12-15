@@ -409,7 +409,31 @@
     pTrack.addEventListener('scroll', () => { if (!pRaf) pRaf = requestAnimationFrame(() => { pRaf = 0; pUpd(); }); }, { passive: true });
     window.addEventListener('resize', pUpd, { passive: true });
     pUpd();
-    const go = d => pTrack.scrollBy({ left: d * stepW(), behavior: reduce ? 'auto' : 'smooth' });
+    // snap points: the left edge of each step, minus the track's scroll padding
+    const snaps = () => {
+      const pad = parseFloat(getComputedStyle(pTrack).scrollPaddingLeft) || 0;
+      const base = pTrack.getBoundingClientRect().left - pTrack.scrollLeft + pad;
+      const max = pTrack.scrollWidth - pTrack.clientWidth;
+      return $$('.step', pTrack).map(s => Math.max(0, Math.min(max, Math.round(s.getBoundingClientRect().left - base))));
+    };
+    const nearest = (x, list = snaps()) => list.reduce((b, v, i) => Math.abs(v - x) < Math.abs(list[b] - x) ? i : b, 0);
+    let glideTw = null;
+    const stopGlide = () => { if (glideTw) { glideTw.kill(); glideTw = null; pTrack.classList.remove('is-glide'); } };
+    const glide = (to, dur) => {
+      const max = pTrack.scrollWidth - pTrack.clientWidth;
+      to = Math.max(0, Math.min(max, to));
+      stopGlide();
+      if (reduce || !window.gsap) { pTrack.scrollLeft = to; return; }
+      const o = { x: pTrack.scrollLeft };
+      const d = dur || Math.min(1.1, 0.55 + Math.abs(to - o.x) / 2200);
+      pTrack.classList.add('is-glide');
+      glideTw = window.gsap.to(o, { x: to, duration: d, ease: 'expo.out', onUpdate: () => { pTrack.scrollLeft = o.x; },
+        onComplete: () => { glideTw = null; pTrack.classList.remove('is-glide'); } });
+    };
+    const go = d => { const l = snaps(); const from = glideTw ? nearest(+pTrack.dataset.to || pTrack.scrollLeft, l) : nearest(pTrack.scrollLeft, l); const i = Math.max(0, Math.min(l.length - 1, from + d)); pTrack.dataset.to = l[i]; glide(l[i]); };
+    // sideways trackpad swipes scroll the row natively; keep the page's smooth scroller out of them
+    pTrack.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { stopGlide(); e.stopPropagation(); } }, { passive: true });
+    pTrack.addEventListener('touchstart', stopGlide, { passive: true });
     pPrev && pPrev.addEventListener('click', () => go(-1));
     pNext && pNext.addEventListener('click', () => go(1));
     pTrack.addEventListener('keydown', e => {
@@ -418,25 +442,32 @@
     });
     // mouse drag (touch and trackpads scroll natively)
     let dragOn = false, dragX = 0, dragL = 0, dragMoved = false, lastX = 0, lastT = 0, vel = 0;
+    let dragRaf = 0, dragTo = 0;
     pTrack.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      dragOn = true; dragMoved = false; dragX = lastX = e.clientX; lastT = performance.now(); vel = 0; dragL = pTrack.scrollLeft;
+      stopGlide();
+      dragOn = true; dragMoved = false; dragX = lastX = e.clientX; lastT = performance.now(); vel = 0; dragL = dragTo = pTrack.scrollLeft;
       pTrack.classList.add('is-drag');
     });
     window.addEventListener('pointermove', e => {
       if (!dragOn) return;
       const dx = e.clientX - dragX;
       if (Math.abs(dx) > 4) dragMoved = true;
-      const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
-      pTrack.scrollLeft = dragL - dx;
+      const now = performance.now(), v = (e.clientX - lastX) / Math.max(1, now - lastT);
+      vel = vel * 0.6 + v * 0.4; lastX = e.clientX; lastT = now;
+      dragTo = dragL - dx;
+      if (!dragRaf) dragRaf = requestAnimationFrame(() => { dragRaf = 0; pTrack.scrollLeft = dragTo; });
     }, { passive: true });
     window.addEventListener('pointerup', () => {
       if (!dragOn) return;
       dragOn = false;
-      const w = stepW();
-      const target = Math.round((pTrack.scrollLeft - vel * 220) / w) * w;
+      if (performance.now() - lastT > 90) vel = 0;
+      const l = snaps(), start = nearest(dragL, l);
+      let i = nearest(pTrack.scrollLeft - vel * 260, l);
+      if (i === start && Math.abs(pTrack.scrollLeft - dragL) > 50) i = start + (pTrack.scrollLeft > dragL ? 1 : -1);
+      i = Math.max(0, Math.min(l.length - 1, i));
       pTrack.classList.remove('is-drag');
-      pTrack.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+      glide(l[i], 0.75);
     });
     pTrack.addEventListener('click', e => { if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; } }, true);
     pTrack.addEventListener('dragstart', e => e.preventDefault());
@@ -592,22 +623,63 @@
     const q = palInput.value.trim().toLowerCase();
     shown = ACTIONS.filter(a => !q || (a.t + ' ' + a.d).toLowerCase().includes(q));
     sel = Math.min(sel, Math.max(0, shown.length - 1));
-    palList.innerHTML = shown.length ? shown.map((a, i) => `<li role="option" aria-selected="${i === sel}" data-i="${i}"><span class="pi">${IC[a.i]}</span><span>${a.t}${a.d ? `<small>${a.d}</small>` : ''}</span>${a.k ? `<kbd>${a.k}</kbd>` : '<span></span>'}</li>`).join('')
+    palList.innerHTML = shown.length ? '<li class="palette__hl" role="presentation" aria-hidden="true"></li>' + shown.map((a, i) => `<li role="option" aria-selected="${i === sel}" data-i="${i}"><span class="pi">${IC[a.i]}</span><span>${a.t}${a.d ? `<small>${a.d}</small>` : ''}</span>${a.k ? `<kbd>${a.k}</kbd>` : '<span></span>'}</li>`).join('')
       : '<li class="palette__empty">Nothing matches. Try “email” or “call”.</li>';
+    const hl = palList.querySelector('.palette__hl');
+    if (hl) { hl.classList.add('is-instant'); moveHl(false); requestAnimationFrame(() => requestAnimationFrame(() => hl.classList.remove('is-instant'))); }
+    palEdges();
   }
+  // a soft highlight that glides between rows, and smooth wheel scrolling inside the list
+  function moveHl(scroll) {
+    const hl = palList.querySelector('.palette__hl'), li = palList.querySelector(`li[data-i="${sel}"]`);
+    if (!hl || !li) return;
+    hl.style.height = li.offsetHeight + 'px';
+    hl.style.transform = `translate3d(0, ${li.offsetTop}px, 0)`;
+    if (scroll) {
+      const top = li.offsetTop - 8, bot = li.offsetTop + li.offsetHeight + 8 - palList.clientHeight;
+      if (palList.scrollTop > top) palGlide(top); else if (palList.scrollTop < bot) palGlide(bot);
+    }
+  }
+  function markSel(scroll) { $$('li[data-i]', palList).forEach((x, i) => x.setAttribute('aria-selected', String(i === sel))); moveHl(scroll); }
+  let palTarget = 0, palRaf = 0;
+  function palGlide(to) {
+    const max = palList.scrollHeight - palList.clientHeight;
+    palTarget = Math.max(0, Math.min(max, to));
+    if (reduce) { palList.scrollTop = palTarget; return; }
+    if (!palRaf) palRaf = requestAnimationFrame(palStep);
+  }
+  function palStep() {
+    const cur = palList.scrollTop, nx = cur + (palTarget - cur) * 0.2;
+    if (Math.abs(palTarget - nx) < 0.6) { palList.scrollTop = palTarget; palRaf = 0; return; }
+    palList.scrollTop = nx; palRaf = requestAnimationFrame(palStep);
+  }
+  function palEdges() {
+    const max = palList.scrollHeight - palList.clientHeight;
+    palList.classList.toggle('is-scrolled', palList.scrollTop > 2);
+    palList.classList.toggle('is-end', palList.scrollTop >= max - 2);
+  }
+  palList.addEventListener('scroll', palEdges, { passive: true });
+  palList.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;
+    const max = palList.scrollHeight - palList.clientHeight;
+    if (max <= 0) { e.preventDefault(); return; }
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? palList.clientHeight : 1;
+    palGlide((palRaf ? palTarget : palList.scrollTop) + e.deltaY * unit);
+  }, { passive: false });
   function openPal() {
-    lastFocus = document.activeElement; pal.hidden = false; palInput.value = ''; sel = 0; renderPal();
+    lastFocus = document.activeElement; pal.hidden = false; palInput.value = ''; sel = 0; palList.scrollTop = 0; renderPal();
     if (lenis) lenis.stop(); setTimeout(() => palInput.focus(), 20);
   }
   function closePal() { pal.hidden = true; if (lenis) lenis.start(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
   function runSel(i = sel) { const a = shown[i]; if (!a) return; closePal(); setTimeout(a.run, 30); }
   $$('[data-open-palette]').forEach(b => b.addEventListener('click', openPal));
   pal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePal(); const li = e.target.closest('li[data-i]'); if (li) runSel(+li.dataset.i); });
-  pal.addEventListener('pointermove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; $$('li[data-i]', palList).forEach((x, i) => x.setAttribute('aria-selected', String(i === sel))); } });
+  pal.addEventListener('pointermove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; markSel(false); } });
   palInput.addEventListener('input', () => { sel = 0; renderPal(); });
   palInput.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); renderPal(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(1, shown.length); renderPal(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); markSel(true); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(1, shown.length); markSel(true); }
     else if (e.key === 'Enter') { e.preventDefault(); runSel(); }
     else if (e.key === 'Escape') { e.preventDefault(); closePal(); }
     else if (e.key === 'Tab') e.preventDefault();
