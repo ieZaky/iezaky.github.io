@@ -1112,3 +1112,10 @@ a.past__item:hover .arrow { display: inline-block; transform: translate(2px, -2p
 @media (max-width: 960px) and (min-width: 641px) { .bx--ci { grid-column: span 2; } }
 .nav__status { white-space: nowrap; }
 @media (max-width: 1280px) { .nav__status { display: none; } }
+/* work cards: whole-word titles, calmer rhythm */
+.card__title { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+.card__kind { font-size: 13px; line-height: 1.45; margin: 0 0 14px; color: var(--soft); text-wrap: pretty; }
+.card > p:not(.card__kind) { text-wrap: pretty; }
+.card .tags { margin-top: auto; padding-top: 8px; }
+.card__top { margin-bottom: 30px; }
+.card__title { font-size: clamp(24px, 1.9vw, 32px); line-height: 1.05; }

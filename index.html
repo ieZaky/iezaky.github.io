@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215j" />
+  <link rel="stylesheet" href="css/style.css?v=20261215l" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
 </head>
@@ -164,8 +164,8 @@
           </article>
           <article class="card tilt" data-loc="getByRole('article', { name: 'NHC website' })" aria-label="NHC corporate website">
             <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">Jul 2024 – now</span></div>
-            <h3 class="card__title">NHC website &amp; property discovery</h3>
-            <p class="card__kind mono">NHC · bilingual web platform</p>
+            <h3 class="card__title">NHC website</h3>
+            <p class="card__kind mono">NHC · website &amp; property search</p>
             <p>Web UI and API testing of NHC's Arabic/English corporate website and real estate discovery platform: content, search journeys and integrations.</p>
             <ul class="tags"><li>Web</li><li>AR / EN</li><li>API</li></ul>
             <div class="card__glow" aria-hidden="true"></div>
@@ -218,108 +218,6 @@
           </div>
         </div>
 
-        <div class="showcase">
-          <div class="showcase__head">
-            <p class="eyebrow">After hours · personal projects I build and test</p>
-            <div class="showcase__filter" role="group" aria-label="Filter projects">
-              <button type="button" class="show__chip is-on" data-filter="all">All</button>
-              <button type="button" class="show__chip" data-filter="game">Games</button>
-              <button type="button" class="show__chip" data-filter="tool">Tools</button>
-            </div>
-          </div>
-          <div class="showgrid">
-            <a class="show__item show__item--wide" data-kind="tool" style="--h:158" href="https://github.com/ieZaky/Jarvis" target="_blank" rel="noopener">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">J</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Tool · Python</span>
-                <span class="show__name">Jarvis</span>
-                <span class="show__desc">A local Windows assistant with a browser UI, English and Arabic voice input, memory, tasks and reminders.</span>
-                <span class="show__test"><b>What I test</b> voice commands in two languages, reminders that fire on time, memory that survives a restart.</span>
-                <span class="show__status mono">open source <span class="arrow">↗</span></span>
-              </span>
-            </a>
-            <a class="show__item" data-kind="game" style="--h:268" href="#play">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">✦</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Game · three.js</span>
-                <span class="show__name">Bug Hunt</span>
-                <span class="show__desc">The 3D wizard game further down this page: run, fly, net bugs and unlock facts about me.</span>
-                <span class="show__test"><b>What I test</b> headless runs of flying, catching and scoring before every release of this site.</span>
-                <span class="show__status mono">play it on this page <span class="arrow">↓</span></span>
-              </span>
-            </a>
-            <article class="show__item" data-kind="game" style="--h:300">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">◉</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Game · browser puzzle</span>
-                <span class="show__name">Peek Pals</span>
-                <span class="show__desc">An arcade logic puzzle: turn cute critters until every pal looks at a friend. 48 stages in 8 chapters.</span>
-                <span class="show__test"><b>What I test</b> puzzle logic, daily goals and streaks, touch controls on phones.</span>
-                <span class="show__status mono">prototype</span>
-              </span>
-            </article>
-            <article class="show__item" data-kind="game" style="--h:38">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">◭</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Game · browser strategy</span>
-                <span class="show__name">TILT</span>
-                <span class="show__desc">A strategy board game on a floating island, where every building's weight tips the world.</span>
-                <span class="show__test"><b>What I test</b> balance rules, turn order and edge cases when the island tips too far.</span>
-                <span class="show__status mono">in development</span>
-              </span>
-            </article>
-            <article class="show__item" data-kind="game" style="--h:196">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">♛</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Game · co-op</span>
-                <span class="show__name">Deepcrown</span>
-                <span class="show__desc">An underwater co-op adventure: defend your kingdom from rival raids and sea monsters with friends.</span>
-                <span class="show__test"><b>What I test</b> co-op sync between players, raid waves and save data.</span>
-                <span class="show__status mono">in development</span>
-              </span>
-            </article>
-            <article class="show__item" data-kind="game" style="--h:350">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">☂</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Game · Steam co-op</span>
-                <span class="show__name">Follow the Umbrella</span>
-                <span class="show__desc">A co-op game about tour guides and the tourists they try to keep together.</span>
-                <span class="show__test"><b>What I test</b> co-op sessions, voice lines and audio cues.</span>
-                <span class="show__status mono">in development</span>
-              </span>
-            </article>
-            <article class="show__item" data-kind="game" style="--h:14">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">☠</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Game · Steam co-op</span>
-                <span class="show__name">Fright Night Shift</span>
-                <span class="show__desc">A horror comedy where friends work as scare actors in a haunted house.</span>
-                <span class="show__test"><b>What I test</b> scare timing and co-op roles.</span>
-                <span class="show__status mono">planned</span>
-              </span>
-            </article>
-            <article class="show__item" data-kind="game" style="--h:90">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">⚙</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Game · Unity</span>
-                <span class="show__name">Second Hand</span>
-                <span class="show__desc">A story-driven, first-person repair-shop sim.</span>
-                <span class="show__test"><b>What I test</b> repair logic that is data-driven, so each item can be checked on its own.</span>
-                <span class="show__status mono">in development</span>
-              </span>
-            </article>
-            <article class="show__item" data-kind="game" style="--h:230">
-              <span class="show__cover" aria-hidden="true"><span class="show__glyph">◐</span></span>
-              <span class="show__body">
-                <span class="show__kind mono">Game · Unity</span>
-                <span class="show__name">Darkroom</span>
-                <span class="show__desc">A single-player horror game: a photographer develops photos and finds a ghost in them.</span>
-                <span class="show__test"><b>What I test</b> ghost behaviour that adapts to the player, and jump scares that stay unpredictable.</span>
-                <span class="show__status mono">in design</span>
-              </span>
-            </article>
-          </div>
-        </div>
       </div>
       <span class="hidden-bug hidden-bug--light" data-bug="3" style="right:3%;top:12%" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bug"/></svg></span>
     </section>
@@ -749,8 +647,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215j"></script>
-  <script src="js/book.js?v=20261215j" defer></script>
-  <script src="js/main.js?v=20261215j" defer></script>
+  <script type="module" src="js/glade.js?v=20261215l"></script>
+  <script src="js/book.js?v=20261215l" defer></script>
+  <script src="js/main.js?v=20261215l" defer></script>
 </body>
 </html>
