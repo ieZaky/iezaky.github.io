@@ -538,7 +538,7 @@
     e.preventDefault(); e.stopPropagation();
     inspectEl(el);
     if (!insCode) return;
-    const done = () => toast('Copied: ' + insCode);
+    const done = () => toast('Copied: ' + insCode + (/contentFrame\(\)$/.test(insCode) ? '. The booking calendar is Calendly\'s own page, so chain getByRole on this frame for what is inside.' : ''));
     if (navigator.clipboard) navigator.clipboard.writeText(insCode).then(done, () => toast(insCode));
     else toast(insCode);
   }, true);

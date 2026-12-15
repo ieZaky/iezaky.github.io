@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215zi" />
+  <link rel="stylesheet" href="css/style.css?v=20261215zj" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
   <script data-goatcounter="https://iezaky.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -77,17 +77,17 @@
           </h1>
           <p class="hero__lead reveal-up">So your users never do.</p>
           <dl class="facts reveal-up" aria-label="Islam Zaky at a glance">
-            <div class="facts__row"><dt class="mono">who I am</dt><dd>Senior QA Automation Engineer (SDET), based in Riyadh</dd></div>
+            <div class="facts__row"><dt class="mono">who I am</dt><dd data-testid="hero-who-i-am">Senior QA Automation Engineer (SDET), based in Riyadh</dd></div>
             <div class="facts__row"><dt class="mono">experience</dt><dd><b>6 years</b> · NHC, _VOIS (Vodafone), Nacita, ADCB</dd></div>
-            <div class="facts__row"><dt class="mono">what I do</dt><dd>Test automation, API testing, CI/CD quality gates</dd></div>
-            <div class="facts__row"><dt class="mono">main tools</dt><dd>Playwright · Selenium · Cypress · REST Assured · Java · TypeScript</dd></div>
+            <div class="facts__row"><dt class="mono">what I do</dt><dd data-testid="hero-what-i-do">Test automation, API testing, CI/CD quality gates</dd></div>
+            <div class="facts__row"><dt class="mono">main tools</dt><dd data-testid="hero-main-tools">Playwright · Selenium · Cypress · REST Assured · Java · TypeScript</dd></div>
             <div class="facts__row"><dt class="mono">open to</dt><dd><span class="facts__live"></span>Full-time roles, freelance work, relocation</dd></div>
           </dl>
           <div class="hero__ctas reveal-up">
             <a href="#work" class="btn magnetic">See my work <span class="arrow">↘</span></a>
             <a href="#contact" class="btn btn--ghost magnetic">Hire me <span class="arrow">→</span></a>
           </div>
-          <p class="hero__game reveal-up"><a href="#play"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#bug"/></svg>Just for fun: a short bug-hunt game about me is further down</a></p>
+          <p class="hero__game reveal-up"><a href="#play" data-testid="hero-game-link"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#bug"/></svg>Just for fun: a short bug-hunt game about me is further down</a></p>
         </div>
 
         <div class="hero__panel">
@@ -120,10 +120,10 @@
       <div class="container">
         <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-01">01</span>About me</p>
         <div class="about__grid">
-          <h2 class="section__title split-lines">Slow manual regression in,<br /><em class="serif">fast, trusted releases</em> out.</h2>
+          <h2 class="section__title split-lines" data-testid="about-title">Slow manual regression in,<br /><em class="serif">fast, trusted releases</em> out.</h2>
           <div class="about__text reveal-up">
-            <p>I'm a Senior QA Automation Engineer (SDET). I build Java and TypeScript automation frameworks with Selenium, Playwright, Cypress and REST Assured, wire them into CI/CD, and turn release day from a gamble into a green checkmark.</p>
-            <p>Today I own API and UI quality for National Housing Company (NHC) digital products under Saudi Vision 2030, and I use AI-assisted testing to design tests and triage failures faster, always with a human review.</p>
+            <p data-testid="about-intro">I'm a Senior QA Automation Engineer (SDET). I build Java and TypeScript automation frameworks with Selenium, Playwright, Cypress and REST Assured, wire them into CI/CD, and turn release day from a gamble into a green checkmark.</p>
+            <p data-testid="about-today">Today I own API and UI quality for National Housing Company (NHC) digital products under Saudi Vision 2030, and I use AI-assisted testing to design tests and triage failures faster, always with a human review.</p>
           </div>
         </div>
 
@@ -175,7 +175,7 @@
             <div class="pc__body">
               <div class="pc__head"><h3 class="card__title">Amer</h3><span class="badge badge--pass mono">● passing</span></div>
               <p class="card__kind mono">NHC · employee self-service &amp; HR app</p>
-              <p class="pc__desc">End-to-end testing of core employee journeys, the backend APIs behind them and regression across releases.</p>
+              <p class="pc__desc" data-testid="amer-description">End-to-end testing of core employee journeys, the backend APIs behind them and regression across releases.</p>
               <div class="pc__foot"><ul class="tags"><li>Mobile</li><li>API</li><li>Regression</li></ul><span class="mono card__date">Nov 2024 – now</span></div>
             </div>
             <div class="card__glow" aria-hidden="true"></div>
@@ -193,7 +193,7 @@
             <div class="pc__body">
               <div class="pc__head"><h3 class="card__title">NHC website</h3><span class="badge badge--pass mono">● passing</span></div>
               <p class="card__kind mono">NHC · website &amp; property search</p>
-              <p class="pc__desc">Arabic and English web UI and API testing: content, property search journeys and integrations.</p>
+              <p class="pc__desc" data-testid="nhc-website-description">Arabic and English web UI and API testing: content, property search journeys and integrations.</p>
               <div class="pc__foot"><ul class="tags"><li>Web</li><li>AR / EN</li><li>API</li></ul><span class="mono card__date">Jul 2024 – now</span></div>
             </div>
             <div class="card__glow" aria-hidden="true"></div>
@@ -211,7 +211,7 @@
             <div class="pc__body">
               <div class="pc__head"><h3 class="card__title">Ahal</h3><span class="badge badge--pass mono">● passing</span></div>
               <p class="card__kind mono">NHC · residential community app</p>
-              <p class="pc__desc">Mobile and API testing of resident service journeys, backend integrations and release regression.</p>
+              <p class="pc__desc" data-testid="ahal-description">Mobile and API testing of resident service journeys, backend integrations and release regression.</p>
               <div class="pc__foot"><ul class="tags"><li>Mobile</li><li>API</li><li>Release</li></ul><span class="mono card__date">Jul 2024 – now</span></div>
             </div>
             <div class="card__glow" aria-hidden="true"></div>
@@ -229,7 +229,7 @@
             <div class="pc__body">
               <div class="pc__head"><h3 class="card__title">Technician app</h3><span class="badge badge--pass mono">● passing</span></div>
               <p class="card__kind mono">NHC · compound maintenance</p>
-              <p class="pc__desc">Maintenance in residential compounds: work orders from request to close, status updates and the APIs behind them.</p>
+              <p class="pc__desc" data-testid="technician-app-description">Maintenance in residential compounds: work orders from request to close, status updates and the APIs behind them.</p>
               <div class="pc__foot"><ul class="tags"><li>Mobile</li><li>Workflows</li><li>API</li></ul><span class="mono card__date">now</span></div>
             </div>
             <div class="card__glow" aria-hidden="true"></div>
@@ -244,7 +244,7 @@
         <div class="past">
           <p class="eyebrow">Before NHC</p>
           <div class="past__grid">
-            <a class="past__item" href="https://www.vodafone.de/" target="_blank" rel="noopener">
+            <a class="past__item" href="https://www.vodafone.de/" target="_blank" rel="noopener" data-testid="vodafone-site-link">
               <span class="past__co mono" data-testid="vodafone-site-company">_VOIS · 2023 – 2024</span>
               <span class="past__name">vodafone.de</span>
               <span class="past__desc">Vodafone Germany's main website: shop, tariff and account journeys, automated with Selenium on SHAFT.</span>
@@ -253,16 +253,16 @@
             <div class="past__item">
               <span class="past__co mono" data-testid="vodafone-app-company">_VOIS · 2023 – 2024</span>
               <span class="past__name">Vodafone app (Germany)</span>
-              <span class="past__desc">The German Vodafone customer app: account, usage and plan journeys, plus the APIs behind them.</span>
+              <span class="past__desc" data-testid="vodafone-app-description">The German Vodafone customer app: account, usage and plan journeys, plus the APIs behind them.</span>
               <span class="past__go mono">mobile · API</span>
             </div>
-            <a class="past__item" href="https://nacitadrive.com/ar/home" target="_blank" rel="noopener">
+            <a class="past__item" href="https://nacitadrive.com/ar/home" target="_blank" rel="noopener" data-testid="nacita-drive-link">
               <span class="past__co mono">Nacita · 2022 – 2023</span>
               <span class="past__name">Nacita Drive</span>
               <span class="past__desc">A rent-to-own car program for ride-hailing drivers in Egypt: the website and the customer app.</span>
               <span class="past__go mono">visit <span class="arrow">↗</span></span>
             </a>
-            <a class="past__item" href="https://nacitaautocare.com/" target="_blank" rel="noopener">
+            <a class="past__item" href="https://nacitaautocare.com/" target="_blank" rel="noopener" data-testid="nacita-autocare-link">
               <span class="past__co mono">Nacita · 2022 – 2023</span>
               <span class="past__name">Nacita Autocare</span>
               <span class="past__desc">Car care online: tyres, batteries, service booking and vehicle inspection across Egypt.</span>
@@ -277,13 +277,13 @@
             <div class="ag__copy">
               <span class="past__co mono">Side project · design, frontend and backend</span>
               <h3 class="ag__name">Agilora</h3>
-              <p class="ag__lead">One calm place where a software team plans work, runs tests, tracks defects and knows when a release is ready.</p>
+              <p class="ag__lead" data-testid="agilora-summary">One calm place where a software team plans work, runs tests, tracks defects and knows when a release is ready.</p>
               <ol class="ag__flow mono" aria-label="How work moves in Agilora"><li>Plan</li><li>Build</li><li>Test</li><li>Fix</li><li>Ship</li></ol>
               <ul class="ag__feats">
-                <li><b>Release readiness:</b> a clear Go, Caution or No-go, with the reasons.</li>
-                <li><b>Test runs:</b> step by step, with proof attached and saved as you go.</li>
-                <li><b>Defects:</b> retests, a duplicate finder and AI help on the root cause.</li>
-                <li><b>Built for teams:</b> chat with mentions, dashboards with PDF export, 10 languages including Arabic.</li>
+                <li data-testid="agilora-feature-release-readiness"><b>Release readiness:</b> a clear Go, Caution or No-go, with the reasons.</li>
+                <li data-testid="agilora-feature-test-runs"><b>Test runs:</b> step by step, with proof attached and saved as you go.</li>
+                <li data-testid="agilora-feature-defects"><b>Defects:</b> retests, a duplicate finder and AI help on the root cause.</li>
+                <li data-testid="agilora-feature-teams"><b>Built for teams:</b> chat with mentions, dashboards with PDF export, 10 languages including Arabic.</li>
               </ul>
               <ul class="tags ag__stack"><li>React</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Jest</li><li>Gemini AI</li></ul>
             </div>
@@ -311,49 +311,49 @@
         <div class="exp__aside">
           <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-03">03</span>Experience</p>
           <h2 class="section__title split-lines">Where I've been <em class="serif">catching bugs.</em></h2>
-          <p class="exp__note">Six years across government, telecom, mobility and core banking.</p>
+          <p class="exp__note" data-testid="experience-summary">Six years across government, telecom, mobility and core banking.</p>
         </div>
         <ol class="timeline" id="timeline">
           <li class="timeline__line" aria-hidden="true" data-testid="timeline-line"><span></span></li>
-          <li class="job">
+          <li class="job" data-testid="job-nhc">
             <div class="job__when mono">Jul 2024 — Present</div>
             <h3 class="job__role">Senior QA Automation Engineer · SDET</h3>
-            <p class="job__org">Adree, a Master Works company · client: National Housing Company (NHC) · Riyadh</p>
+            <p class="job__org" data-testid="job-nhc-company">Adree, a Master Works company · client: National Housing Company (NHC) · Riyadh</p>
             <ul class="job__points">
-              <li>Own end-to-end test strategy across NHC's web apps, mobile apps and APIs, turning Arabic BRDs into traceable test suites.</li>
-              <li>Built a Java framework (REST Assured, Selenium, TestNG, SHAFT) that automates ~70% of regression scope and cut cycle time by ~60%.</li>
-              <li>Driving a Playwright and Cypress (TypeScript) proof of concept to modernize web automation.</li>
+              <li data-testid="experience-own-end-to-end">Own end-to-end test strategy across NHC's web apps, mobile apps and APIs, turning Arabic BRDs into traceable test suites.</li>
+              <li data-testid="experience-built-a-java-framework">Built a Java framework (REST Assured, Selenium, TestNG, SHAFT) that automates ~70% of regression scope and cut cycle time by ~60%.</li>
+              <li data-testid="experience-driving-a-playwright-and">Driving a Playwright and Cypress (TypeScript) proof of concept to modernize web automation.</li>
               <li>Regression runs in CI/CD with release-readiness feedback in ~20 minutes instead of next-day manual checks.</li>
-              <li>AI-assisted test design and failure triage (ChatGPT, Claude) cut test-design time by ~30%.</li>
+              <li data-testid="experience-ai-assisted-test-design">AI-assisted test design and failure triage (ChatGPT, Claude) cut test-design time by ~30%.</li>
             </ul>
           </li>
-          <li class="job">
+          <li class="job" data-testid="job-vois">
             <div class="job__when mono">Apr 2023 — Jul 2024</div>
             <h3 class="job__role">Senior Software Test Automation Engineer · SDET</h3>
             <p class="job__org">_VOIS (Vodafone Intelligent Solutions) · Cairo</p>
             <ul class="job__points">
-              <li>Led a Selenium (Java) suite on SHAFT with 200+ tests across critical journeys, cutting regression time by ~50%.</li>
-              <li>REST Assured and Postman tests for 40+ microservice endpoints.</li>
-              <li>Tests on every commit in GitHub Actions: feedback went from days to under 30 minutes.</li>
+              <li data-testid="experience-led-a-selenium-java">Led a Selenium (Java) suite on SHAFT with 200+ tests across critical journeys, cutting regression time by ~50%.</li>
+              <li data-testid="experience-rest-assured-and-postman">REST Assured and Postman tests for 40+ microservice endpoints.</li>
+              <li data-testid="experience-tests-on-every-commit">Tests on every commit in GitHub Actions: feedback went from days to under 30 minutes.</li>
               <li>Member of the _VOIS Automation Committee.</li>
             </ul>
           </li>
-          <li class="job">
+          <li class="job" data-testid="job-nacita">
             <div class="job__when mono">May 2022 — Apr 2023</div>
             <h3 class="job__role">Software Test Automation Engineer · SDET</h3>
             <p class="job__org">Nacita Mobility Solutions · Giza</p>
             <ul class="job__points">
-              <li>Java and Selenium end-to-end automation cut manual regression effort by ~40% per release.</li>
-              <li>Led performance testing with JMeter and Lighthouse; fixes improved load and response times by ~25%.</li>
+              <li data-testid="experience-java-and-selenium-end">Java and Selenium end-to-end automation cut manual regression effort by ~40% per release.</li>
+              <li data-testid="experience-led-performance-testing-with">Led performance testing with JMeter and Lighthouse; fixes improved load and response times by ~25%.</li>
             </ul>
           </li>
-          <li class="job">
+          <li class="job" data-testid="job-adcb">
             <div class="job__when mono">Jan 2021 — May 2022</div>
             <h3 class="job__role">Software Engineer · Automation &amp; Development</h3>
             <p class="job__org">Abu Dhabi Commercial Bank (ADCB) · Egypt</p>
             <ul class="job__points">
-              <li>Automation scripts for core banking workflows reduced manual processing time by ~30%.</li>
-              <li>Delivered 15+ Temenos T24 customizations with structured regression testing.</li>
+              <li data-testid="experience-automation-scripts-for-core">Automation scripts for core banking workflows reduced manual processing time by ~30%.</li>
+              <li data-testid="experience-delivered-15-plus-temenos">Delivered 15+ Temenos T24 customizations with structured regression testing.</li>
             </ul>
           </li>
         </ol>
@@ -374,11 +374,11 @@
           </div>
         </div>
         <div class="process__track" id="processTrack" tabindex="0" aria-label="Steps of my pipeline, scroll sideways">
-          <article class="step"><span class="step__n mono">step 1</span><h3>Read the requirement</h3><p>Turn BRDs (Arabic or English) into traceable test cases, with boundaries, negative paths and roles mapped up front.</p><code class="mono">trace(BRD) → TC-001, TC-002, …</code></article>
-          <article class="step step--hl"><span class="step__n mono">step 2</span><h3>Design with AI, review as a human</h3><p>Generate draft cases and test data with ChatGPT or Claude, then cut, fix and own every one.</p><code class="mono">ai.draft() → human.review()</code></article>
-          <article class="step"><span class="step__n mono">step 3</span><h3>Automate the boring part</h3><p>Data-driven Java and TypeScript suites: REST Assured for APIs, Selenium, Playwright or Cypress for the UI.</p><code class="mono">expect(res).toMatchSchema(user)</code></article>
-          <article class="step"><span class="step__n mono">step 4</span><h3>Run it on every build</h3><p>Regression in the CI/CD pipeline, so a build gets a verdict in minutes, not the next morning.</p><code class="mono">on: push → regression ✓ 20m</code></article>
-          <article class="step"><span class="step__n mono">step 5</span><h3>Report what matters</h3><p>Clear defects with steps, evidence and root cause, so developers fix fast and nothing slips into production.</p><code class="mono">status: release approved</code></article>
+          <article class="step"><span class="step__n mono">step 1</span><h3>Read the requirement</h3><p data-testid="pipeline-step-1-text">Turn BRDs (Arabic or English) into traceable test cases, with boundaries, negative paths and roles mapped up front.</p><code class="mono">trace(BRD) → TC-001, TC-002, …</code></article>
+          <article class="step step--hl"><span class="step__n mono">step 2</span><h3>Design with AI, review as a human</h3><p data-testid="pipeline-step-2-text">Generate draft cases and test data with ChatGPT or Claude, then cut, fix and own every one.</p><code class="mono">ai.draft() → human.review()</code></article>
+          <article class="step"><span class="step__n mono">step 3</span><h3>Automate the boring part</h3><p data-testid="pipeline-step-3-text">Data-driven Java and TypeScript suites: REST Assured for APIs, Selenium, Playwright or Cypress for the UI.</p><code class="mono">expect(res).toMatchSchema(user)</code></article>
+          <article class="step"><span class="step__n mono">step 4</span><h3>Run it on every build</h3><p data-testid="pipeline-step-4-text">Regression in the CI/CD pipeline, so a build gets a verdict in minutes, not the next morning.</p><code class="mono">on: push → regression ✓ 20m</code></article>
+          <article class="step"><span class="step__n mono">step 5</span><h3>Report what matters</h3><p data-testid="pipeline-step-5-text">Clear defects with steps, evidence and root cause, so developers fix fast and nothing slips into production.</p><code class="mono">status: release approved</code></article>
         </div>
         <div class="process__bar container" aria-hidden="true"><i id="procBar"></i></div>
       </div>
@@ -397,31 +397,31 @@
             <div class="dk__rail">
               <article class="dk__slide" id="dk-s0" data-testid="toolbox-slide-automation" style="--tint:#eef0ff;--acc:#2b3cff" data-i="0" role="group" aria-roledescription="slide" aria-label="01 of 07: Automation">
                 <div class="dk__scene dk__scene--dark" aria-hidden="true"><div class="dk__stage"><div class="sc-run mono"><div class="sc-run__top"><span>regression.suite</span><span class="sc-run__bar"><i></i></span></div><div class="sc-run__lines"><p style="--k:0"><b>✓</b>login.spec<em>0.8s</em></p><p style="--k:1"><b>✓</b>checkout.spec<em>2.1s</em></p><p style="--k:2"><b>✓</b>search.spec<em>1.2s</em></p><p style="--k:3"><b>✓</b>profile.spec<em>0.6s</em></p><p style="--k:4"><b>✓</b>api.contract<em>0.9s</em></p><p class="sc-run__sum" style="--k:5">5 passed · ready to release</p></div></div></div></div>
-                <div class="dk__txt"><span class="dk__n mono">01 / 07</span><h3 class="dk__name">Automation</h3><p class="dk__plain">I write code that tests your product for you, so every release is checked in minutes, not days.</p></div>
+                <div class="dk__txt"><span class="dk__n mono">01 / 07</span><h3 class="dk__name">Automation</h3><p class="dk__plain" data-testid="toolbox-automation-summary">I write code that tests your product for you, so every release is checked in minutes, not days.</p></div>
               </article>
               <article class="dk__slide" id="dk-s1" data-testid="toolbox-slide-web" style="--tint:#eef0ff;--acc:#2b3cff" data-i="1" role="group" aria-roledescription="slide" aria-label="02 of 07: Web">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-web"><div class="sc-web__top"><i></i><i></i><i></i><span class="mono">your-site.com</span></div><div class="sc-web__page"><span class="ln"></span><span class="ln s"></span><span class="sc-web__btn">Sign up</span><span class="sc-web__ok">✓</span></div><svg class="sc-web__cur" viewBox="0 0 16 20"><path d="M1 1l13 11-6 1 3 6-2.5 1-3-6L1 17z"/></svg></div></div></div>
-                <div class="dk__txt"><span class="dk__n mono">02 / 07</span><h3 class="dk__name">Web</h3><p class="dk__plain">Real clicks in real browsers, so your site works the same for every visitor.</p></div>
+                <div class="dk__txt"><span class="dk__n mono">02 / 07</span><h3 class="dk__name">Web</h3><p class="dk__plain" data-testid="toolbox-web-summary">Real clicks in real browsers, so your site works the same for every visitor.</p></div>
               </article>
               <article class="dk__slide" id="dk-s2" data-testid="toolbox-slide-api" style="--tint:#e9f8ef;--acc:#138a4a" data-i="2" role="group" aria-roledescription="slide" aria-label="03 of 07: API">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-api"><span class="sc-api__node">app</span><span class="sc-api__wire"><i class="q"></i><i class="r"></i></span><span class="sc-api__node">server</span><span class="sc-api__code mono">200 OK ✓</span></div></div></div>
-                <div class="dk__txt"><span class="dk__n mono">03 / 07</span><h3 class="dk__name">API</h3><p class="dk__plain">I check the data behind the screens: right answers, safe access, no surprises.</p></div>
+                <div class="dk__txt"><span class="dk__n mono">03 / 07</span><h3 class="dk__name">API</h3><p class="dk__plain" data-testid="toolbox-api-summary">I check the data behind the screens: right answers, safe access, no surprises.</p></div>
               </article>
               <article class="dk__slide" id="dk-s3" data-testid="toolbox-slide-ai-assisted" style="--tint:#f3eeff;--acc:#6b3df0" data-i="3" role="group" aria-roledescription="slide" aria-label="04 of 07: AI-assisted">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-ai"><span class="sc-ai__ask">✦ draft test cases</span><ul class="mono"><li style="--k:0">valid login</li><li style="--k:1">wrong password</li><li class="x" style="--k:2">same case twice</li></ul><span class="sc-ai__me mono">reviewed by me</span></div></div></div>
-                <div class="dk__txt"><span class="dk__n mono">04 / 07</span><h3 class="dk__name">AI-assisted</h3><p class="dk__plain">AI drafts tests and test data fast, and I review every single one.</p></div>
+                <div class="dk__txt"><span class="dk__n mono">04 / 07</span><h3 class="dk__name">AI-assisted</h3><p class="dk__plain" data-testid="toolbox-ai-assisted-summary">AI drafts tests and test data fast, and I review every single one.</p></div>
               </article>
               <article class="dk__slide" id="dk-s4" data-testid="toolbox-slide-speed-and-security" style="--tint:#fff4e3;--acc:#d97a00" data-i="4" role="group" aria-roledescription="slide" aria-label="05 of 07: Speed and security">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-perf"><svg viewBox="0 0 120 68"><path class="trk" d="M12 60a48 48 0 0 1 96 0"/><path class="hot" d="M84 18.4a48 48 0 0 1 24 41.6"/><g class="ndl"><line x1="60" y1="60" x2="60" y2="22"/></g><circle cx="60" cy="60" r="5"/></svg><span class="sc-perf__lbl mono">users at once ↑</span><span class="sc-perf__lock"><svg viewBox="0 0 16 18"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5.5a3 3 0 0 1 6 0V8"/></svg></span></div></div></div>
-                <div class="dk__txt"><span class="dk__n mono">05 / 07</span><h3 class="dk__name">Speed &amp; security</h3><p class="dk__plain">How your app holds up when lots of people use it at once, and who is allowed to see what.</p></div>
+                <div class="dk__txt"><span class="dk__n mono">05 / 07</span><h3 class="dk__name">Speed &amp; security</h3><p class="dk__plain" data-testid="toolbox-speed-and-security-summary">How your app holds up when lots of people use it at once, and who is allowed to see what.</p></div>
               </article>
               <article class="dk__slide" id="dk-s5" data-testid="toolbox-slide-ci-cd-and-process" style="--tint:#eaf4ff;--acc:#1f6fe0" data-i="5" role="group" aria-roledescription="slide" aria-label="06 of 07: CI/CD and process">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-ci mono"><span class="sc-ci__track"><i></i></span><span class="sc-ci__st" style="--k:0"><b></b>change</span><span class="sc-ci__st" style="--k:1"><b></b>build</span><span class="sc-ci__st" style="--k:2"><b></b>test</span><span class="sc-ci__st" style="--k:3"><b></b>ship</span></div></div></div>
-                <div class="dk__txt"><span class="dk__n mono">06 / 07</span><h3 class="dk__name">CI/CD &amp; process</h3><p class="dk__plain">Tests run on every change, so bugs are caught before they reach your users.</p></div>
+                <div class="dk__txt"><span class="dk__n mono">06 / 07</span><h3 class="dk__name">CI/CD &amp; process</h3><p class="dk__plain" data-testid="toolbox-ci-cd-summary">Tests run on every change, so bugs are caught before they reach your users.</p></div>
               </article>
               <article class="dk__slide" id="dk-s6" data-testid="toolbox-slide-mobile-and-more" style="--tint:#ffeef3;--acc:#d6336c" data-i="6" role="group" aria-roledescription="slide" aria-label="07 of 07: Mobile and more">
                 <div class="dk__scene" aria-hidden="true"><div class="dk__stage"><div class="sc-mob"><div class="sc-mob__phone"><span class="nt"></span><span class="row"></span><span class="row tap"></span><span class="row"></span><span class="sc-mob__rip"></span><span class="sc-mob__ok">✓</span></div></div></div></div>
-                <div class="dk__txt"><span class="dk__n mono">07 / 07</span><h3 class="dk__name">Mobile &amp; more</h3><p class="dk__plain">Phone apps and the code behind them, from the screen down to the database.</p></div>
+                <div class="dk__txt"><span class="dk__n mono">07 / 07</span><h3 class="dk__name">Mobile &amp; more</h3><p class="dk__plain" data-testid="toolbox-mobile-summary">Phone apps and the code behind them, from the screen down to the database.</p></div>
               </article>
             </div>
             <button class="dk__arrow dk__arrow--prev" type="button" aria-label="Previous area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -490,7 +490,7 @@
         <div class="section__head services__head">
           <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-07">07</span>Services · freelance and contract</p>
           <h2 class="section__title split-lines">What I can do <em class="serif">for you.</em></h2>
-          <p class="services__lead reveal-up">Freelance and contract work alongside full-time roles: testing, automation, performance, and websites built to the same standard.</p>
+          <p class="services__lead reveal-up" data-testid="services-lead">Freelance and contract work alongside full-time roles: testing, automation, performance, and websites built to the same standard.</p>
         </div>
         <div class="sx" id="svcList">
           <article class="sx__item is-on" data-i="0">
@@ -508,13 +508,13 @@
               <span class="demo-run__sum">4 passed</span>
             </div></div>
                 <h3>Test automation</h3>
-                <p>A Java or TypeScript framework with Playwright, Selenium or Cypress: clean page objects, readable reports, and a suite your team can keep growing.</p>
+                <p data-testid="service-automation-details">A Java or TypeScript framework with Playwright, Selenium or Cypress: clean page objects, readable reports, and a suite your team can keep growing.</p>
                 <p class="sx__tools mono">Playwright · Selenium · Cypress · SHAFT · TestNG</p>
               </div></div>
             </div>
           </article>
           <article class="sx__item" data-i="1">
-            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp2">
+            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp2" data-testid="service-performance-toggle">
               <span class="sx__n mono">02</span><span class="sx__t">Performance testing with JMeter</span><span class="sx__tag mono">JMeter · load and stress</span><span class="sx__go" aria-hidden="true">→</span>
             </button>
             <div class="sx__panel" id="sxp2" role="region" aria-label="Performance testing with JMeter">
@@ -530,7 +530,7 @@
               <span class="demo-load__keys mono"><b class="k1">response time</b><b class="k2">virtual users</b><b class="k3">your target</b></span>
             </div></div>
                 <h3>Performance testing with JMeter</h3>
-                <p>Load, stress and soak tests that show how your product holds up when real traffic arrives, with the slow spots called out in plain words and a fix list your developers can act on.</p>
+                <p data-testid="service-performance-details">Load, stress and soak tests that show how your product holds up when real traffic arrives, with the slow spots called out in plain words and a fix list your developers can act on.</p>
                 <p class="sx__tools mono">JMeter · Lighthouse · CI runs</p>
               </div></div>
             </div>
@@ -548,12 +548,12 @@
               <span><b class="del">DELETE</b> /orders/7 <i class="bad">403</i></span>
             </div></div>
                 <h3>API testing</h3>
-                <p>REST Assured and Postman checks for contracts, auth, roles and edge cases, running on every build.</p>
+                <p data-testid="service-api-details">REST Assured and Postman checks for contracts, auth, roles and edge cases, running on every build.</p>
               </div></div>
             </div>
           </article>
           <article class="sx__item" data-i="3">
-            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp4">
+            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp4" data-testid="service-manual-toggle">
               <span class="sx__n mono">04</span><span class="sx__t">Manual, mobile and cross-browser</span><span class="sx__tag mono">Real devices · every browser</span><span class="sx__go" aria-hidden="true">→</span>
             </button>
             <div class="sx__panel" id="sxp4" role="region" aria-label="Manual and mobile testing">
@@ -561,7 +561,7 @@
                 <span class="sx__ghost" aria-hidden="true">04</span>
                 <div class="sx__screen"><div class="bx__demo demo-dev" aria-hidden="true"><i></i><i></i><i></i></div></div>
                 <h3>Manual, mobile and cross-browser</h3>
-                <p>Exploratory sessions and regression across browsers and real devices, with bugs reported so they get fixed fast.</p>
+                <p data-testid="service-manual-details">Exploratory sessions and regression across browsers and real devices, with bugs reported so they get fixed fast.</p>
               </div></div>
             </div>
           </article>
@@ -574,7 +574,7 @@
                 <span class="sx__ghost" aria-hidden="true">05</span>
                 <div class="sx__screen"><div class="bx__demo demo-ci mono" aria-hidden="true"><span>build</span><b></b><span>test</span><b></b><span>ship</span></div></div>
                 <h3>CI quality gates</h3>
-                <p>Tests wired into GitHub Actions or your pipeline, so a red build stops a bad release before users see it.</p>
+                <p data-testid="service-ci-details">Tests wired into GitHub Actions or your pipeline, so a red build stops a bad release before users see it.</p>
               </div></div>
             </div>
           </article>
@@ -591,7 +591,7 @@
               <span class="demo-web__row"><b></b><b></b><b></b></span>
             </div></div>
                 <h3>Websites that feel alive</h3>
-                <p>I design and build fast, animated websites like the one you're exploring right now: portfolios, product pages and landing pages, tested before they ship.</p>
+                <p data-testid="service-websites-details">I design and build fast, animated websites like the one you're exploring right now: portfolios, product pages and landing pages, tested before they ship.</p>
                 <p class="sx__tools mono">design · animation · responsive · tested</p>
                 <a class="sx__link" href="#top">You're looking at an example ↑</a>
               </div></div>
@@ -602,9 +602,9 @@
           <div class="hire__copy">
             <p class="hire__kicker mono">how we'd work</p>
             <ol class="hire__steps">
-              <li><span><b>A free 30-minute call.</b> You tell me what's breaking and what a good release looks like.</span></li>
-              <li><span><b>A short written plan.</b> Scope, tools and a timeline, before any work starts.</span></li>
-              <li><span><b>Weekly progress you can see.</b> Then a handover your team can own.</span></li>
+              <li><span data-testid="work-with-me-call"><b>A free 30-minute call.</b> You tell me what's breaking and what a good release looks like.</span></li>
+              <li><span data-testid="work-with-me-plan"><b>A short written plan.</b> Scope, tools and a timeline, before any work starts.</span></li>
+              <li><span data-testid="work-with-me-progress"><b>Weekly progress you can see.</b> Then a handover your team can own.</span></li>
             </ol>
           </div>
           <div class="hire__cta">
@@ -622,9 +622,9 @@
         <div class="section__head play__head">
           <div>
             <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-08">08</span>Just for fun · a game about me</p>
-            <h2 class="section__title split-lines">Bug hunt in the glade. <em class="serif">Catch a bug, learn a fact.</em></h2>
+            <h2 class="section__title split-lines" data-testid="game-title">Bug hunt in the glade. <em class="serif">Catch a bug, learn a fact.</em></h2>
           </div>
-          <p class="play__rules">Guide a little wizard through a twilight glade and net the bugs. Every catch unlocks a fact about my work, skills and background. Leave the <b>butterflies</b> alone, they're features. <b>Golden bugs</b> fly high, so jump twice and take the broom.</p>
+          <p class="play__rules" data-testid="game-intro">Guide a little wizard through a twilight glade and net the bugs. Every catch unlocks a fact about my work, skills and background. Leave the <b>butterflies</b> alone, they're features. <b>Golden bugs</b> fly high, so jump twice and take the broom.</p>
         </div>
 
         <div class="hunt glade" id="game">
@@ -647,7 +647,7 @@
             <div class="glade__aim" aria-hidden="true"><i></i></div>
             <p class="glade__look mono" aria-hidden="true" data-testid="game-look-hint">click to look around · <kbd>Esc</kbd> to pause</p>
             <div class="glade__mana" id="gMana" data-testid="game-mana" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21l9-9M12 12l2.5-2.5M14.5 9.5l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 10l6 1-2 3-5-1zM14 10l-1-6 3 2 1 5z" fill="currentColor" opacity=".55"/></svg><span class="glade__manabar"><i></i></span><b class="mono">broom</b></div>
-            <p class="glade__hint mono" id="gHint" data-testid="game-controls-hint"><span class="k-desk"><kbd>W A S D</kbd> run · <kbd>Space</kbd> twice to fly · <kbd>J</kbd> or click to swing · <kbd>V</kbd> view · <kbd>F</kbd> full screen</span><span class="k-touch">left thumb to run · jump twice to fly, hold to rise</span></p>
+            <p class="glade__hint mono" id="gHint" data-testid="game-controls-hint"><span class="k-desk" data-testid="game-controls-desktop"><kbd>W A S D</kbd> run · <kbd>Space</kbd> twice to fly · <kbd>J</kbd> or click to swing · <kbd>V</kbd> view · <kbd>F</kbd> full screen</span><span class="k-touch" data-testid="game-controls-touch">left thumb to run · jump twice to fly, hold to rise</span></p>
             <div class="glade__touch" aria-hidden="true">
               <div class="glade__stick" id="gStick" data-testid="game-stick"><span class="glade__knob" id="gKnob" data-testid="game-stick-knob"></span></div>
               <button class="glade__btn glade__btn--jump" id="gBtnJump" type="button" tabindex="-1">jump<small>×2 fly</small></button>
@@ -676,9 +676,9 @@
 
             <div class="game__overlay menu hidden" id="gHow" data-testid="game-how-to-play" data-panel="how">
               <h3>How to play</h3>
-              <p>Catch bugs with your net. Every catch unlocks a fact about me.</p>
+              <p data-testid="game-how-to-play-intro">Catch bugs with your net. Every catch unlocks a fact about me.</p>
               <ul class="cast" id="gCast" data-testid="game-cast"></ul>
-              <p class="glade__keys mono"><span class="k-desk"><kbd>W A S D</kbd> or arrows to run · <kbd>Space</kbd> to jump, again in the air to fly · <kbd>J</kbd>, <kbd>Enter</kbd> or click to swing · <kbd>Q</kbd> <kbd>E</kbd> or right-drag to turn · <kbd>V</kbd> first-person view, where the mouse looks around · <kbd>F</kbd> full screen · <kbd>Esc</kbd> to pause</span><span class="k-touch">left thumb to run · drag the glade to look · jump twice to fly · net to swing · the eye button switches to first person</span></p>
+              <p class="glade__keys mono"><span class="k-desk" data-testid="game-how-to-play-desktop"><kbd>W A S D</kbd> or arrows to run · <kbd>Space</kbd> to jump, again in the air to fly · <kbd>J</kbd>, <kbd>Enter</kbd> or click to swing · <kbd>Q</kbd> <kbd>E</kbd> or right-drag to turn · <kbd>V</kbd> first-person view, where the mouse looks around · <kbd>F</kbd> full screen · <kbd>Esc</kbd> to pause</span><span class="k-touch" data-testid="game-how-to-play-touch">left thumb to run · drag the glade to look · jump twice to fly · net to swing · the eye button switches to first person</span></p>
               <button class="menu__item menu__back" type="button" data-go="main">Back</button>
             </div>
 
@@ -695,9 +695,9 @@
             <div class="game__overlay menu hidden" id="gCredits" data-testid="game-credits" data-panel="credits">
               <h3>Credits</h3>
               <ul class="credits">
-                <li><span class="mono">music</span><a href="https://opengameart.org/content/town-theme-rpg" target="_blank" rel="noopener">“Town Theme” by cynicmusic</a> (cynicmusic.com, pixelsphere.org) <em data-testid="credit-licence-1">CC0</em></li>
+                <li data-testid="game-credits-music"><span class="mono">music</span><a href="https://opengameart.org/content/town-theme-rpg" target="_blank" rel="noopener">“Town Theme” by cynicmusic</a> (cynicmusic.com, pixelsphere.org) <em data-testid="credit-licence-1">CC0</em></li>
                 <li><span class="mono">sounds</span><a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener">RPG Audio</a> and <a href="https://kenney.nl/assets/ui-audio" target="_blank" rel="noopener">UI Audio</a> by Kenney <em data-testid="credit-licence-2">CC0</em></li>
-                <li><span class="mono">world</span>Wizard, glade and bugs built in code with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></li>
+                <li data-testid="game-credits-world"><span class="mono">world</span>Wizard, glade and bugs built in code with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></li>
                 <li><span class="mono">game</span>Designed by Islam Zaky</li>
               </ul>
               <button class="menu__item menu__back" type="button" data-go="main">Back</button>
@@ -741,14 +741,14 @@
         <div class="book__copy">
           <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-09">09</span>Book a call</p>
           <h2 class="section__title split-lines">Pick a time. <em class="serif">I'll bring the questions.</em></h2>
-          <p class="book__lead reveal-up">A role, a project, or a release that keeps breaking: grab a slot that suits you and we'll talk it through.</p>
+          <p class="book__lead reveal-up" data-testid="book-lead">A role, a project, or a release that keeps breaking: grab a slot that suits you and we'll talk it through.</p>
           <a class="book__open" id="bookOpen" href="#book" target="_blank" rel="noopener" hidden>Open my calendar in a new tab ↗</a>
         </div>
         <div class="book__card reveal-up" id="bookCard" data-calendly="https://calendly.com/mceslam58/30min">
           <div class="book__fallback" id="bookFallback">
             <p class="mono book__soon">loading the calendar…</p>
             <a class="btn book__btn" id="bookBtn" href="https://calendly.com/mceslam58/30min" target="_blank" rel="noopener">Open my Calendly ↗</a>
-            <p>Or email me at <a href="mailto:McEslam58@gmail.com">McEslam58@gmail.com</a> and we'll find a time.</p>
+            <p data-testid="book-email-option">Or email me at <a href="mailto:McEslam58@gmail.com">McEslam58@gmail.com</a> and we'll find a time.</p>
           </div>
         </div>
       </div>
@@ -758,7 +758,7 @@
     <section class="contact section" id="contact" data-testid="contact-section">
       <div class="contact__aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container contact__inner">
-        <p class="eyebrow"><span class="eyebrow__n mono" data-testid="section-number-10">10</span>Contact · open to full-time roles, freelance work and relocation</p>
+        <p class="eyebrow" data-testid="contact-eyebrow"><span class="eyebrow__n mono" data-testid="section-number-10">10</span>Contact · open to full-time roles, freelance work and relocation</p>
         <h2 class="contact__title split-lines">Let's ship <em class="serif">quality</em><br />together.</h2>
         <div class="contact__grid">
           <div class="links" id="contactLinks">
@@ -800,8 +800,8 @@
             </div>
           </div>
           <aside class="contact__side reveal-up">
-            <p class="contact__note">I usually reply within a day. For freelance work, a line about your product and timeline helps me come back with something useful.</p>
-            <p class="contact__keys mono">Shortcuts: <kbd data-testid="shortcut-key-e">E</kbd> email, <kbd data-testid="shortcut-key-l">L</kbd> LinkedIn, <kbd data-testid="shortcut-key-g">G</kbd> GitHub, <kbd data-testid="shortcut-key-b">B</kbd> Calendly. Each one copies the link.</p>
+            <p class="contact__note" data-testid="contact-note">I usually reply within a day. For freelance work, a line about your product and timeline helps me come back with something useful.</p>
+            <p class="contact__keys mono" data-testid="contact-shortcuts">Shortcuts: <kbd data-testid="shortcut-key-e">E</kbd> email, <kbd data-testid="shortcut-key-l">L</kbd> LinkedIn, <kbd data-testid="shortcut-key-g">G</kbd> GitHub, <kbd data-testid="shortcut-key-b">B</kbd> Calendly. Each one copies the link.</p>
             <button class="contact__palette" type="button" data-open-palette>Open quick actions <kbd>/</kbd></button>
           </aside>
         </div>
@@ -813,7 +813,7 @@
   <footer class="footer">
     <div class="container footer__row mono">
       <span>© <span id="year">2026</span> Islam Zaky · portfolio · Riyadh</span>
-      <span>Built by hand, tested before shipping. Known bugs: <span id="footBugs">5 hiding on this page</span></span>
+      <span data-testid="footer-note">Built by hand, tested before shipping. Known bugs: <span id="footBugs">5 hiding on this page</span></span>
       <a href="#top">back to top ↑</a>
     </div>
   </footer>
@@ -857,9 +857,9 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215zi"></script>
-  <script src="js/book.js?v=20261215zi" defer></script>
-  <script src="js/locator.js?v=20261215zi" defer></script>
-  <script src="js/main.js?v=20261215zi" defer></script>
+  <script type="module" src="js/glade.js?v=20261215zj"></script>
+  <script src="js/book.js?v=20261215zj" defer></script>
+  <script src="js/locator.js?v=20261215zj" defer></script>
+  <script src="js/main.js?v=20261215zj" defer></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
     const box = document.createElement('div');
     box.className = 'calendly-inline-widget';
     const f = document.createElement('iframe');
-    f.src = src; f.title = 'Book a 30-minute call with Islam Zaky';
+    f.src = src; f.title = 'Book a 30-minute call with Islam Zaky'; f.dataset.testid = 'calendly-frame';
     f.width = '100%'; f.height = '100%'; f.setAttribute('frameborder', '0');
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     box.appendChild(f);

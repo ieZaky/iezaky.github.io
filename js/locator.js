@@ -258,6 +258,11 @@
   }
 
   function locatorFor(el) {
+    // a frame: give the frame itself, ready for locators inside it
+    if (el.tagName === 'IFRAME') return locatorOf(el) + '.contentFrame()';
+    return locatorOf(el);
+  }
+  function locatorOf(el) {
     const list = strategies(el);
     // 1. a locator that is unique on the whole page
     for (const s of list) { const m = s.find(document); if (m.length === 1 && m[0] === el) return 'page.' + s.code; }
