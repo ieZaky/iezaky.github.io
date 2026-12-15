@@ -1566,3 +1566,31 @@ a.past__item:hover .arrow { display: inline-block; transform: translate(2px, -2p
   .tk__track li { font-size: 22px; }
   .tk__track li:nth-child(even) { font-size: 25px; }
 }
+
+/* ===== game: view switch, full screen, first-person aim ===== */
+.hunt__tool { display: inline-flex; align-items: center; gap: 7px; transition: background .25s var(--ease), color .25s var(--ease); }
+.hunt__tool svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
+.hunt__tool:hover svg { transform: scale(1.12); }
+.hunt__tool[aria-pressed="true"] { background: #ffd21e; color: var(--ink); }
+.hunt__view { margin-left: 0; }
+.hunt__full { margin-left: 0; }
+.hunt__full[aria-pressed="true"] svg { transform: rotate(180deg); }
+@media (max-width: 640px) { .hunt__tool span { display: none; } .hunt__tool { padding: 7px 9px; } }
+
+/* full screen, real or filling the window */
+.hunt.is-fs { display: flex; flex-direction: column; width: 100%; height: 100%; border-radius: 0; border: 0; box-shadow: none; }
+.hunt.is-fs .hunt__field { flex: 1; height: auto; min-height: 0; }
+.hunt:fullscreen { width: 100vw; height: 100vh; background: #140c3a; }
+.hunt:-webkit-full-screen { width: 100vw; height: 100vh; }
+.hunt.is-full { position: fixed; inset: 0; z-index: 9999; height: 100vh; height: 100dvh; }
+html.glade-full, html.glade-full body { overflow: hidden; }
+html.glade-full .dock, html.glade-full .nav, html.glade-full .cursor { display: none !important; }
+
+/* first person: a soft aim mark in the middle */
+.glade__aim { position: absolute; left: 50%; top: 50%; z-index: 4; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .55); box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .3s, transform .4s var(--ease); }
+.glade__aim i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #fff; }
+.is-fp.is-playing:not(.is-paused) .glade__aim { opacity: 1; transform: none; }
+.glade__look { position: absolute; left: 50%; bottom: 18px; z-index: 4; transform: translateX(-50%); margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(14, 10, 36, .72); color: #fff; font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.is-fp.is-playing:not(.is-paused):not(.is-locked):not(.is-touch) .glade__look { opacity: 1; }
+.is-fp.is-locked .glade__canvas { cursor: none; }

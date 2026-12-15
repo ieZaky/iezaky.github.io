@@ -844,7 +844,10 @@ export function createGlade(THREE, o) {
   /* ---------- game state ---------- */
   const S = { running: false, t: 0, score: 0, jar: 0, gold: 0, escaped: 0, netted: 0, heisen: 0, combo: 0, lastCatch: -9, spawnT: 0, goldSpawned: 0, hudT: 0 };
   let baseFov = 50, camNear = 1, deck = [], seen = new Set(), time = 0, camYaw = 0, idleYaw = Math.PI + 0.5, shake = 0, camPull = 1;
-  const input = { x: 0, y: 0, jump: false, jumpHeld: false, down: false, swing: false, turn: 0, yawDelta: 0 };
+  // camera: smoothed yaw and pitch, and a blend between the view behind the wizard (0) and through their eyes (1)
+  let view = 'third', vb = 0, camYawT = 0, pitch = -0.04, pitchT = -0.04, turnV = 0, roll = 0, eyeY = 0, bobT = 0;
+  const tpPos = new V3(0, 6, 16), tpLook = new V3(0, 1, 0), eye = new V3(), fpLook = new V3(), mixLook = new V3();
+  const input = { x: 0, y: 0, jump: false, jumpHeld: false, down: false, swing: false, turn: 0, yawDelta: 0, pitchDelta: 0 };
   const look = new V3(0, 1, 0);
 
   function drawFact(gold) {
@@ -902,7 +905,7 @@ export function createGlade(THREE, o) {
     let ix = live ? input.x : 0, iy = live ? input.y : 0; const il = Math.hypot(ix, iy); if (il > 1) { ix /= il; iy /= il; }
     const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw), rx = Math.cos(camYaw), rz = -Math.sin(camYaw);
     const spd = P.dizzy > 0 ? 3.2 : P.fly ? 9.2 : 6.6;
-    const k = Math.min(1, dt * (P.fly ? 4 : 12));
+    const moving = Math.hypot(ix, iy) > 0.05, k = 1 - Math.exp(-dt * (P.fly ? 3.6 : moving ? 10 : 13));
     P.vel.x += ((ix * rx + iy * fx) * spd - P.vel.x) * k;
     P.vel.z += ((ix * rz + iy * fz) * spd - P.vel.z) * k;
     pos.x += P.vel.x * dt; pos.z += P.vel.z * dt;
@@ -948,7 +951,8 @@ export function createGlade(THREE, o) {
     input.swing = false;
     if (!live) { P.idleSwing -= dt; if (P.idleSwing <= 0 && P.swingT < 0) { if (rand() < 0.5) { P.swingT = 0; P.swingHit = true; } else P.wave = 1.6; P.idleSwing = R(4, 7); } }
     const hs = Math.hypot(P.vel.x, P.vel.z);
-    if (hs > 0.4) P.facing = lerpAngle(P.facing, Math.atan2(P.vel.x, P.vel.z), Math.min(1, dt * (P.fly ? 6 : 14)));
+    if (vb > 0.5) P.facing = camYaw + Math.PI;
+    else if (hs > 0.4) P.facing = lerpAngle(P.facing, Math.atan2(P.vel.x, P.vel.z), 1 - Math.exp(-dt * (P.fly ? 6 : 12)));
     let dF = P.facing - P.lastFacing; dF = Math.atan2(Math.sin(dF), Math.cos(dF)); P.lastFacing = P.facing;
     P.turnRate += (dF / Math.max(dt, 1e-3) - P.turnRate) * Math.min(1, dt * 6);
     P.dizzy = Math.max(0, P.dizzy - dt); P.cheer = Math.max(0, P.cheer - dt); P.wave = Math.max(0, P.wave - dt);
@@ -1049,8 +1053,44 @@ export function createGlade(THREE, o) {
     uniforms.uPlayer.value.copy(pos);
   }
 
+  /* ---------- first person: the net you hold, at the bottom right of the view ---------- */
+  const viewNet = new THREE.Group(), vnArm = new THREE.Group();
+  (() => {
+    const top = { depthTest: false, depthWrite: false };
+    const wood = new THREE.MeshStandardMaterial(Object.assign({ color: 0x8a5a2b, roughness: 0.8 }, top));
+    const gold = new THREE.MeshStandardMaterial(Object.assign({ color: 0xffd36b, emissive: 0x7a4b00, emissiveIntensity: 0.5, metalness: 0.6, roughness: 0.35 }, top));
+    const mesh = new THREE.MeshBasicMaterial(Object.assign({ color: 0xffffff, transparent: true, opacity: 0.22, side: THREE.DoubleSide }, top));
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 1.1, 8), wood); shaft.position.y = 0.55;
+    const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.026, 8, 32), gold); hoop.position.y = 1.36;
+    const bag = new THREE.Mesh(new THREE.CircleGeometry(0.25, 24), mesh); bag.position.y = 1.36;
+    [shaft, hoop, bag].forEach(m => { m.renderOrder = 999; m.frustumCulled = false; vnArm.add(m); });
+    viewNet.add(vnArm); viewNet.position.set(0.42, -0.62, -0.95); viewNet.visible = false;
+    camera.add(viewNet); scene.add(camera);
+  })();
+  let vnSway = 0;
+  function updateViewNet(dt) {
+    if (!viewNet.visible) return;
+    const hs = Math.hypot(P.vel.x, P.vel.z), runK = P.grounded && !P.fly ? Math.min(1, hs / 6) : 0;
+    vnSway += ((camYawT - camYaw) * 0.6 - vnSway) * (1 - Math.exp(-dt * 10));
+    let rx = -0.35, rz = 0.35, ty = 0;
+    if (P.swingT >= 0) {
+      const s = Math.min(1, P.swingT / 0.38), e = x => 1 - Math.pow(1 - x, 3);
+      if (s < 0.3) { const q = e(s / 0.3); rx = -0.35 + 0.55 * q; rz = 0.35 + 0.25 * q; ty = 0.08 * q; }
+      else { const q = e(Math.min(1, (s - 0.3) / 0.55)); rx = 0.2 - 1.55 * q; rz = 0.6 - 0.75 * q; ty = 0.08 - 0.2 * q; }
+    }
+    vnArm.rotation.set(rx, 0, rz + vnSway);
+    viewNet.position.set(0.42 + Math.sin(bobT) * 0.018 * runK, -0.62 + ty + Math.abs(Math.cos(bobT)) * 0.025 * runK - P.land * 0.3, -0.95);
+  }
+
   function updateCamera(dt) {
-    camYaw += input.turn * dt * 1.9 + input.yawDelta; input.yawDelta = 0;
+    // turning eases in and out, and mouse or touch looks are smoothed a touch so the view never jerks
+    turnV += (input.turn * 2.1 - turnV) * (1 - Math.exp(-dt * 9));
+    camYawT += turnV * dt + input.yawDelta; input.yawDelta = 0;
+    pitchT = Math.max(-1.15, Math.min(1.2, pitchT + input.pitchDelta)); input.pitchDelta = 0;
+    const sm = 1 - Math.exp(-dt * (vb > 0.5 ? 22 : 12));
+    camYaw += (camYawT - camYaw) * sm; pitch += (pitchT - pitch) * sm;
+    vb += ((view === 'first' && S.running ? 1 : 0) - vb) * (1 - Math.exp(-dt * 7));
+    if (Math.abs(vb - Math.round(vb)) < 0.002) vb = Math.round(vb);
     const p = P.pos, d = new V3();
     let dist, hgt, yaw;
     if (S.running) { dist = (9.2 + P.flyBlend * 1.4) * camNear; hgt = (6.4 - P.flyBlend * 2.2) * (0.6 + camNear * 0.4); yaw = camYaw; }
@@ -1069,16 +1109,37 @@ export function createGlade(THREE, o) {
     const k2 = Math.max(0.6, tMin);
     if (k2 < camPull) camPull = k2; else camPull += (k2 - camPull) * Math.min(1, dt * 2);
     d.set(p.x + Math.sin(yaw) * dist * camPull, p.y + hgt + (1 - camPull) * 1.5, p.z + Math.cos(yaw) * dist * camPull);
-    const k = 1 - Math.exp(-dt * (S.running ? 5 : 2));
-    camera.position.lerp(d, k);
-    const gy = H(camera.position.x, camera.position.z) + 1.2; if (camera.position.y < gy) camera.position.y = gy;
-    look.lerp(new V3(p.x, p.y + (S.running ? 1.1 : 1.4), p.z), 1 - Math.exp(-dt * 8));
-    camera.lookAt(look);
+    const k = 1 - Math.exp(-dt * (S.running ? 6 : 2));
+    tpPos.lerp(d, k);
+    const gy = H(tpPos.x, tpPos.z) + 1.2; if (tpPos.y < gy) tpPos.y = gy;
+    look.lerp(new V3(p.x, p.y + (S.running ? 1.1 : 1.4), p.z), 1 - Math.exp(-dt * 9));
+    if (vb <= 0) { camera.position.copy(tpPos); camera.lookAt(look); }
+    else {
+      // through the wizard's eyes: a gentle head bob while running, a dip on landing, a little lean when strafing
+      const hs = Math.hypot(P.vel.x, P.vel.z), runK = P.grounded && !P.fly ? Math.min(1, hs / 6) : 0;
+      bobT += dt * hs * 1.9;
+      const ty = p.y + 1.48 - P.flyBlend * 0.15 + Math.sin(bobT * 2) * 0.05 * runK - P.land * 0.6;
+      eyeY = eyeY ? eyeY + (ty - eyeY) * (1 - Math.exp(-dt * 18)) : ty;
+      eye.set(p.x, eyeY, p.z);
+      const side = P.vel.x * Math.cos(camYaw) - P.vel.z * Math.sin(camYaw);
+      roll += (-side * 0.006 - turnV * 0.01 - (camYawT - camYaw) * 0.08 - roll) * (1 - Math.exp(-dt * 8));
+      const cp = Math.cos(pitch);
+      fpLook.set(eye.x - Math.sin(camYaw) * cp * 10, eye.y + Math.sin(pitch) * 10, eye.z - Math.cos(camYaw) * cp * 10);
+      if (vb >= 1) { camera.position.copy(eye); camera.rotation.set(pitch, camYaw, roll, 'YXZ'); }
+      else {
+        const e2 = vb * vb * (3 - 2 * vb);
+        camera.position.lerpVectors(tpPos, eye, e2); mixLook.lerpVectors(look, fpLook, e2); camera.lookAt(mixLook);
+      }
+    }
+    ranger.root.visible = vb < 0.55;
+    viewNet.visible = vb > 0.55 && S.running;
+    nearFade.value = 4.2 - vb * 3.4;
     if (shake > 0.001) { camera.position.x += (rand() - 0.5) * shake; camera.position.y += (rand() - 0.5) * shake; shake *= Math.exp(-dt * 9); }
-    const fovT = baseFov + P.flyBlend * 7 * Math.min(1, Math.hypot(P.vel.x, P.vel.z) / 8);
+    const fovT = baseFov + vb * (baseFov > 55 ? 14 : 20) + P.flyBlend * 7 * Math.min(1, Math.hypot(P.vel.x, P.vel.z) / 8);
     if (Math.abs(camera.fov - fovT) > 0.05) { camera.fov += (fovT - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
     camera.updateMatrixWorld();
-    seeRanger.value.set(p.x, p.y + 0.9, p.z).applyMatrix4(camera.matrixWorldInverse);
+    if (vb > 0.5) seeRanger.value.set(0, 0, 1000); else seeRanger.value.set(p.x, p.y + 0.9, p.z).applyMatrix4(camera.matrixWorldInverse);
+    updateViewNet(dt);
     sunLight.position.set(p.x + SUN.x * 40, p.y + 22, p.z + SUN.z * 40);
     sunLight.target.position.copy(p);
   }
@@ -1110,7 +1171,7 @@ export function createGlade(THREE, o) {
     Object.assign(S, { running: true, t: 0, score: 0, jar: 0, gold: 0, escaped: 0, netted: 0, heisen: 0, combo: 0, lastCatch: -9, spawnT: 1.2, goldSpawned: 0, hudT: 0 });
     seen = new Set(); deck = [];
     P.pos.set(0, H(0, 7), 7); P.vel.set(0, 0, 0); P.vy = 0; P.facing = Math.PI; P.dizzy = 0; P.swingT = -1; P.fly = false; P.mana = 1; P.flyBlend = 0;
-    camYaw = 0;
+    camYaw = camYawT = 0; pitch = pitchT = -0.04; turnV = 0; roll = 0; eyeY = 0;
     // three easy bugs right in front, so the first catch comes quickly
     [[-2.5, 2], [2.5, 0.5], [0, -2.5]].forEach(([x, z]) => spawnBug('bug', { x, z }));
     hud(); hooks.sound('start');
@@ -1159,6 +1220,7 @@ export function createGlade(THREE, o) {
   resize(o.width, o.height);
   return {
     THREE, renderer, scene, camera, input, start, end, quit, update, render, resize, project, radar, tryCatch, spawnBug,
+    setView(v) { view = v === 'first' ? 'first' : 'third'; }, get view() { return view; },
     frame(dt) { update(dt); render(); },
     get running() { return S.running; }, get state() { return S; }, get bugs() { return bugs; }, get player() { return P; }, get seen() { return seen; },
     bloom: !!composer, obstacles,
@@ -1293,7 +1355,7 @@ export function boot(env = {}) {
     fact: $('#gFact'), factTag: $('#gFactTag'), factText: $('#gFactText'), factList: $('#gFactList'), canvas: $('#gCanvas'), labels: $('#gLabels'), radar: $('#gRadar'),
     how: $('#gHow'), settings: $('#gSettings'), credits: $('#gCredits'), pause: $('#gPause'), resume: $('#gResume'), restart: $('#gRestart'), quit: $('#gQuit'),
     menuBtn: $('#gMenuBtn'), pauseBtn: $('#gPauseBtn'), optMusic: $('#gOptMusic'), optSound: $('#gOptSound'), optReset: $('#gOptReset'), game: $('#game'),
-    hint: $('#gHint'), sound: $('#gSound'), music: $('#gMusic'), mana: $('#gMana'), stick: $('#gStick'), knob: $('#gKnob'), bSwing: $('#gBtnSwing'), bJump: $('#gBtnJump'), combo: $('#gCombo'),
+    hint: $('#gHint'), sound: $('#gSound'), music: $('#gMusic'), mana: $('#gMana'), stick: $('#gStick'), knob: $('#gKnob'), bSwing: $('#gBtnSwing'), bJump: $('#gBtnJump'), combo: $('#gCombo'), view: $('#gView'), full: $('#gFull'),
   };
   const mm = q => { try { return win.matchMedia(q).matches; } catch (e) { return false; } };
   const coarse = mm('(pointer: coarse)');
@@ -1511,12 +1573,13 @@ export function boot(env = {}) {
     field.classList.add('is-playing'); field.classList.remove('is-paused');
     if (ui.pauseBtn) ui.pauseBtn.hidden = false;
     if (ui.hint) { ui.hint.classList.add('on'); clearTimeout(hintT); hintT = setTimeout(() => ui.hint.classList.remove('on'), 7000); }
-    game.start(); kick(); syncMusic();
+    game.setView(view); game.start(); kick(); syncMusic();
+    if (view === 'first') lockMouse();
     try { field.focus({ preventScroll: true }); } catch (e) {}
   }
   function pause() {
     if (!game || !game.running || paused) return;
-    paused = true; stop(); keys.clear(); jumpTouch = false; axes();
+    paused = true; stop(); keys.clear(); jumpTouch = false; axes(); unlockMouse();
     field.classList.add('is-paused'); audio.music.pause();
     showPanel('pause', !inView || doc.hidden);
   }
@@ -1524,11 +1587,12 @@ export function boot(env = {}) {
     if (!paused) return;
     paused = false; hideAll(); field.classList.remove('is-paused');
     audio.sfx('select'); kick(); syncMusic();
+    if (view === 'first') lockMouse();
     try { field.focus({ preventScroll: true }); } catch (e) {}
   }
   function quit() {
     if (!game) return;
-    game.quit(); paused = false;
+    game.quit(); paused = false; unlockMouse();
     field.classList.remove('is-playing', 'is-paused');
     if (ui.pauseBtn) ui.pauseBtn.hidden = true;
     ui.fact.hidden = true; labels.forEach(l => l.el.remove()); labels.length = 0;
@@ -1549,6 +1613,62 @@ export function boot(env = {}) {
   if (ui.restart) ui.restart.addEventListener('click', () => { paused = false; field.classList.remove('is-paused'); startGame(); });
   if (ui.quit) ui.quit.addEventListener('click', quit);
   if (ui.pauseBtn) ui.pauseBtn.addEventListener('click', () => { if (paused) resume(); else pause(); });
+
+  /* view: behind the wizard or through their eyes */
+  let view = 'third';
+  try { if (win.localStorage && win.localStorage.getItem('glade.view') === 'first') view = 'first'; } catch (e) {}
+  function setView(v, quiet) {
+    view = v === 'first' ? 'first' : 'third';
+    if (game) game.setView(view);
+    field.classList.toggle('is-fp', view === 'first');
+    if (ui.view) { ui.view.setAttribute('aria-pressed', String(view === 'first')); ui.view.querySelector('span').textContent = view === 'first' ? '1st person' : '3rd person'; }
+    try { win.localStorage && win.localStorage.setItem('glade.view', view); } catch (e) {}
+    if (view !== 'first') unlockMouse();
+    if (!quiet) audio.sfx('select');
+  }
+  if (ui.view) ui.view.addEventListener('click', () => { audio.unlock(); setView(view === 'first' ? 'third' : 'first'); try { field.focus({ preventScroll: true }); } catch (e) {} });
+  setView(view, true);
+
+  /* full screen: the real thing where the browser allows it, otherwise the game fills the window */
+  const host = ui.game || field;
+  const fsEl = () => doc.fullscreenElement || doc.webkitFullscreenElement || null;
+  const isFull = () => fsEl() === host || host.classList.contains('is-full');
+  function syncFull() {
+    const on = isFull();
+    host.classList.toggle('is-fs', on);
+    if (doc.documentElement) doc.documentElement.classList.toggle('glade-full', host.classList.contains('is-full'));
+    if (ui.full) { ui.full.setAttribute('aria-pressed', String(on)); ui.full.querySelector('span').textContent = on ? 'exit full screen' : 'full screen'; }
+    measure(); if (game) game.resize(W, Hh, env.context ? 1 : pr());
+  }
+  function toggleFull() {
+    audio.unlock();
+    if (isFull()) {
+      if (fsEl()) { (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); }
+      else { host.classList.remove('is-full'); syncFull(); }
+    } else {
+      const req = host.requestFullscreen || host.webkitRequestFullscreen;
+      if (req) { try { const r = req.call(host); if (r && r.catch) r.catch(() => { host.classList.add('is-full'); syncFull(); }); } catch (e) { host.classList.add('is-full'); syncFull(); } }
+      else { host.classList.add('is-full'); syncFull(); }
+    }
+    try { field.focus({ preventScroll: true }); } catch (e) {}
+  }
+  doc.addEventListener('fullscreenchange', syncFull); doc.addEventListener('webkitfullscreenchange', syncFull);
+  if (ui.full) ui.full.addEventListener('click', toggleFull);
+
+  /* first person on a computer: click the glade to look around with the mouse */
+  const canLock = !!(ui.canvas && ui.canvas.requestPointerLock) && !coarse;
+  const locked = () => doc.pointerLockElement === ui.canvas;
+  function lockMouse() { if (canLock && !locked()) { try { const r = ui.canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {} } }
+  function unlockMouse() { if (locked() && doc.exitPointerLock) doc.exitPointerLock(); }
+  doc.addEventListener('pointerlockchange', () => {
+    field.classList.toggle('is-locked', locked());
+    if (!locked() && game && game.running && !paused && view === 'first') pause();
+  });
+  doc.addEventListener('mousemove', e => {
+    if (!locked() || !game || !game.running || paused) return;
+    const mx = Math.max(-120, Math.min(120, e.movementX || 0)), my = Math.max(-120, Math.min(120, e.movementY || 0));
+    game.input.yawDelta -= mx * 0.0021; game.input.pitchDelta -= my * 0.0021;
+  });
 
   /* keyboard */
   const keys = new Set(); let jumpTouch = false;
@@ -1577,6 +1697,10 @@ export function boot(env = {}) {
       try { list[n].focus({ preventScroll: true }); } catch (er) {}
       audio.sfx('move'); return;
     }
+    if (inView && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && ((game && game.running && !paused) || (ui.game && ui.game.contains(doc.activeElement)))) {
+      if (k === 'v') { e.preventDefault(); setView(view === 'first' ? 'third' : 'first'); if (view === 'first' && game && game.running && !paused) lockMouse(); return; }
+      if (k === 'f') { e.preventDefault(); toggleFull(); return; }
+    }
     if (!game || !game.running || paused || !inView) return;
     if (!GAMEKEYS.includes(k)) return;
     e.preventDefault();
@@ -1592,11 +1716,15 @@ export function boot(env = {}) {
   ui.canvas.addEventListener('contextmenu', e => e.preventDefault());
   ui.canvas.addEventListener('pointerdown', e => {
     if (!game || !game.running || paused) return;
-    if (e.pointerType === 'touch') { drag = { id: e.pointerId, x: e.clientX, moved: false }; return; }
-    if (e.button === 2) { drag = { id: e.pointerId, x: e.clientX, moved: true }; return; }
-    if (e.button === 0) game.input.swing = true;
+    if (e.pointerType === 'touch') { drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false }; return; }
+    if (e.button === 2) { drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: true }; return; }
+    if (e.button === 0) { if (view === 'first' && canLock && !locked()) { lockMouse(); return; } game.input.swing = true; }
   });
-  win.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id || !game) return; const dx = e.clientX - drag.x; drag.x = e.clientX; if (Math.abs(dx) > 0) { drag.moved = true; game.input.yawDelta -= dx * 0.008; } });
+  win.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id || !game || locked()) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - (drag.y ?? e.clientY); drag.x = e.clientX; drag.y = e.clientY;
+    if (dx || dy) { drag.moved = true; game.input.yawDelta -= dx * (view === 'first' ? 0.0052 : 0.007); if (view === 'first') game.input.pitchDelta -= dy * 0.0045; }
+  });
   win.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) drag = null; });
 
   /* touch: a joystick on the left, buttons on the right */
@@ -1611,7 +1739,7 @@ export function boot(env = {}) {
     const move = e => {
       if (e.pointerId !== sid || !game) return;
       let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy), m = 46; if (d > m) { dx *= m / d; dy *= m / d; }
-      setKnob(dx, dy); game.input.x = dx / m; game.input.y = -dy / m;
+      setKnob(dx, dy); const mag = Math.hypot(dx, dy) / m, c = mag < 0.12 ? 0 : Math.pow((mag - 0.12) / 0.88, 1.35) / Math.max(mag, 1e-3); game.input.x = dx / m * c; game.input.y = -dy / m * c;
     };
     ui.stick.addEventListener('pointermove', move);
     const up = e => { if (e.pointerId !== sid) return; sid = null; setKnob(0, 0); if (game) { game.input.x = 0; game.input.y = 0; } };
