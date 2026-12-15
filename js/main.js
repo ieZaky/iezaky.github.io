@@ -145,6 +145,14 @@
       w.querySelectorAll(item).forEach((el, i) => reveal(el, i % 3));
     });
     $$('.job').forEach(j => reveal(j, 0, true));
+    // product cards: each little screen plays its story when the card is on screen
+    const pcs = $$('.pc');
+    if (pcs.length) {
+      if ('IntersectionObserver' in window && !reduce) {
+        const pcIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-on', e.isIntersecting)), { threshold: 0.55 });
+        pcs.forEach(c => pcIO.observe(c));
+      } else pcs.forEach(c => c.classList.add('is-on'));
+    }
     // toolbox deck: one area in the middle, its tools below
     const dk = $('#stackKit');
     if (dk && dk.classList.contains('dk')) {

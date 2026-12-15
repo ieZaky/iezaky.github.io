@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215za" />
+  <link rel="stylesheet" href="css/style.css?v=20261215zb" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
 </head>
@@ -153,37 +153,79 @@
           <h2 class="section__title split-lines">Products I keep <em class="serif">green.</em></h2>
         </div>
 
-        <div class="cards">
-          <article class="card tilt" data-loc="getByRole('article', { name: 'Amer' })" aria-label="Amer">
-            <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">Nov 2024 – now</span></div>
-            <h3 class="card__title">Amer</h3>
-            <p class="card__kind mono">NHC · employee self-service &amp; HR app</p>
-            <p>End-to-end testing of NHC's employee self-service and HR mobile app: core employee journeys, backend API integrations and regression across releases.</p>
-            <ul class="tags"><li>Mobile</li><li>API</li><li>Regression</li></ul>
+        <div class="cards pcs">
+          <article class="card pc tilt" data-loc="getByRole('article', { name: 'Amer' })" aria-label="Amer" style="--tint:#eceeff;--acc:#2b3cff">
+            <div class="pc__screen" aria-hidden="true">
+              <div class="pm pm--phone">
+                <i class="pm__notch"></i>
+                <div class="am__hi"><i class="am__av"></i><span><b></b><b></b></span></div>
+                <div class="am__tiles"><span>Leave</span><span>Payslip</span><span>Requests</span></div>
+                <div class="pm__row" style="--k:0"><b></b><em>✓</em></div>
+                <div class="pm__row" style="--k:1"><b></b><em>✓</em></div>
+                <div class="pm__row" style="--k:2"><b></b><em>✓</em></div>
+              </div>
+              <span class="pc__chip mono">✓ journey passed</span>
+            </div>
+            <div class="pc__body">
+              <div class="pc__head"><h3 class="card__title">Amer</h3><span class="badge badge--pass mono">● passing</span></div>
+              <p class="card__kind mono">NHC · employee self-service &amp; HR app</p>
+              <p class="pc__desc">End-to-end testing of core employee journeys, the backend APIs behind them and regression across releases.</p>
+              <div class="pc__foot"><ul class="tags"><li>Mobile</li><li>API</li><li>Regression</li></ul><span class="mono card__date">Nov 2024 – now</span></div>
+            </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
-          <article class="card tilt" data-loc="getByRole('article', { name: 'NHC website' })" aria-label="NHC corporate website">
-            <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">Jul 2024 – now</span></div>
-            <h3 class="card__title">NHC website</h3>
-            <p class="card__kind mono">NHC · website &amp; property search</p>
-            <p>Web UI and API testing of NHC's Arabic/English corporate website and real estate discovery platform: content, search journeys and integrations.</p>
-            <ul class="tags"><li>Web</li><li>AR / EN</li><li>API</li></ul>
+          <article class="card pc tilt" data-loc="getByRole('article', { name: 'NHC website' })" aria-label="NHC corporate website" style="--tint:#fff0e8;--acc:#ff4a2b">
+            <div class="pc__screen" aria-hidden="true">
+              <div class="pm pm--web">
+                <div class="pm__bar"><i></i><i></i><i></i><span class="wb__lang mono"><b>EN</b><b>AR</b><i></i></span></div>
+                <div class="wb__hero"><b></b><b></b></div>
+                <div class="wb__search"><span class="wb__ico"></span><b></b><em>Search</em></div>
+                <div class="wb__grid"><span style="--k:0"></span><span style="--k:1"></span><span style="--k:2"></span></div>
+              </div>
+              <span class="pc__chip mono">✓ AR / EN checked</span>
+            </div>
+            <div class="pc__body">
+              <div class="pc__head"><h3 class="card__title">NHC website</h3><span class="badge badge--pass mono">● passing</span></div>
+              <p class="card__kind mono">NHC · website &amp; property search</p>
+              <p class="pc__desc">Arabic and English web UI and API testing: content, property search journeys and integrations.</p>
+              <div class="pc__foot"><ul class="tags"><li>Web</li><li>AR / EN</li><li>API</li></ul><span class="mono card__date">Jul 2024 – now</span></div>
+            </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
-          <article class="card tilt" data-loc="getByRole('article', { name: 'Ahal' })" aria-label="Ahal">
-            <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">Jul 2024 – now</span></div>
-            <h3 class="card__title">Ahal</h3>
-            <p class="card__kind mono">NHC · residential community app</p>
-            <p>Mobile and API testing of NHC's residential community and services app: resident service journeys, backend integrations and release regression.</p>
-            <ul class="tags"><li>Mobile</li><li>API</li><li>Release</li></ul>
+          <article class="card pc tilt" data-loc="getByRole('article', { name: 'Ahal' })" aria-label="Ahal" style="--tint:#e4f7ec;--acc:#0b9a52">
+            <div class="pc__screen" aria-hidden="true">
+              <div class="pm pm--phone">
+                <i class="pm__notch"></i>
+                <div class="ah__head"><b></b><i></i></div>
+                <div class="ah__grid"><span style="--k:0"><i></i></span><span style="--k:1"><i></i></span><span style="--k:2"><i></i></span><span style="--k:3"><i></i></span></div>
+                <div class="ah__toast mono">service booked ✓</div>
+              </div>
+              <span class="pc__chip mono">✓ API 200 OK</span>
+            </div>
+            <div class="pc__body">
+              <div class="pc__head"><h3 class="card__title">Ahal</h3><span class="badge badge--pass mono">● passing</span></div>
+              <p class="card__kind mono">NHC · residential community app</p>
+              <p class="pc__desc">Mobile and API testing of resident service journeys, backend integrations and release regression.</p>
+              <div class="pc__foot"><ul class="tags"><li>Mobile</li><li>API</li><li>Release</li></ul><span class="mono card__date">Jul 2024 – now</span></div>
+            </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
-          <article class="card tilt" aria-label="NHC Technician app">
-            <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">now</span></div>
-            <h3 class="card__title">Technician app</h3>
-            <p class="card__kind mono">NHC · compound maintenance</p>
-            <p>Testing of NHC's technician app for handling maintenance in residential compounds: work orders from request to close, status updates and the APIs behind them.</p>
-            <ul class="tags"><li>Mobile</li><li>Workflows</li><li>API</li></ul>
+          <article class="card pc tilt" aria-label="NHC Technician app" style="--tint:#fff5dc;--acc:#d98a00">
+            <div class="pc__screen" aria-hidden="true">
+              <div class="pm pm--ticket">
+                <div class="tc__top mono"><span>work order</span><span class="tc__pri">urgent</span></div>
+                <b class="tc__line"></b><b class="tc__line tc__line--s"></b>
+                <ol class="tc__steps mono"><li style="--k:0">request</li><li style="--k:1">assigned</li><li style="--k:2">on site</li><li style="--k:3">closed</li></ol>
+                <div class="tc__bar"><i></i></div>
+              </div>
+              <span class="pc__chip mono">✓ closed</span>
+            </div>
+            <div class="pc__body">
+              <div class="pc__head"><h3 class="card__title">Technician app</h3><span class="badge badge--pass mono">● passing</span></div>
+              <p class="card__kind mono">NHC · compound maintenance</p>
+              <p class="pc__desc">Maintenance in residential compounds: work orders from request to close, status updates and the APIs behind them.</p>
+              <div class="pc__foot"><ul class="tags"><li>Mobile</li><li>Workflows</li><li>API</li></ul><span class="mono card__date">now</span></div>
+            </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
         </div>
@@ -804,8 +846,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215za"></script>
-  <script src="js/book.js?v=20261215za" defer></script>
-  <script src="js/main.js?v=20261215za" defer></script>
+  <script type="module" src="js/glade.js?v=20261215zb"></script>
+  <script src="js/book.js?v=20261215zb" defer></script>
+  <script src="js/main.js?v=20261215zb" defer></script>
 </body>
 </html>
