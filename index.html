@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215zc" />
+  <link rel="stylesheet" href="css/style.css?v=20261215zd" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
 </head>
@@ -43,7 +43,9 @@
     <a href="#top" class="nav__logo" data-loc="getByRole('link', { name: 'Home' })" aria-label="Islam Zaky, home">
       <span class="nav__mark mono" aria-hidden="true">IZ</span><span class="nav__name">Islam Zaky</span><span class="nav__status"><i></i>portfolio · open to work</span>
     </a>
+    <span class="nav__sec mono" aria-hidden="true"></span>
     <nav class="nav__links" aria-label="Main">
+      <span class="nav__pill" aria-hidden="true"></span>
       <a href="#about" data-loc="getByRole('link', { name: 'About' })">About</a>
       <a href="#work" data-loc="getByRole('link', { name: 'Work' })">Work</a>
       <a href="#experience" data-loc="getByRole('link', { name: 'Experience' })">Experience</a>
@@ -58,6 +60,7 @@
       <button class="nav__inspect" id="inspectToggle" type="button" aria-pressed="false" data-loc="getByRole('button', { name: 'Inspect' })">Inspect</button>
       <a href="#book" class="btn btn--small" data-loc="getByRole('link', { name: 'Book a call' })">Book a call</a>
     </div>
+    <i class="nav__prog" aria-hidden="true"></i>
   </header>
 
   <main id="top">
@@ -153,8 +156,10 @@
           <h2 class="section__title split-lines">Products I keep <em class="serif">green.</em></h2>
         </div>
 
-        <div class="cards pcs">
-          <article class="card pc tilt" data-loc="getByRole('article', { name: 'Amer' })" aria-label="Amer" style="--tint:#eceeff;--acc:#2b3cff">
+        <div class="pd" id="prodDeck" aria-roledescription="carousel" aria-label="Products I work on">
+          <div class="pd__view" tabindex="0" aria-label="Use the left and right arrow keys to move between products">
+        <div class="cards pcs pd__rail">
+          <article class="card pc" data-i="0" aria-roledescription="slide" data-loc="getByRole('article', { name: 'Amer' })" aria-label="Amer" style="--tint:#eceeff;--acc:#2b3cff">
             <div class="pc__screen" aria-hidden="true">
               <div class="pm pm--phone">
                 <i class="pm__notch"></i>
@@ -174,7 +179,7 @@
             </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
-          <article class="card pc tilt" data-loc="getByRole('article', { name: 'NHC website' })" aria-label="NHC corporate website" style="--tint:#fff0e8;--acc:#ff4a2b">
+          <article class="card pc" data-i="1" aria-roledescription="slide" data-loc="getByRole('article', { name: 'NHC website' })" aria-label="NHC corporate website" style="--tint:#fff0e8;--acc:#ff4a2b">
             <div class="pc__screen" aria-hidden="true">
               <div class="pm pm--web">
                 <div class="pm__bar"><i></i><i></i><i></i><span class="wb__lang mono"><b>EN</b><b>AR</b><i></i></span></div>
@@ -192,7 +197,7 @@
             </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
-          <article class="card pc tilt" data-loc="getByRole('article', { name: 'Ahal' })" aria-label="Ahal" style="--tint:#e4f7ec;--acc:#0b9a52">
+          <article class="card pc" data-i="2" aria-roledescription="slide" data-loc="getByRole('article', { name: 'Ahal' })" aria-label="Ahal" style="--tint:#e4f7ec;--acc:#0b9a52">
             <div class="pc__screen" aria-hidden="true">
               <div class="pm pm--phone">
                 <i class="pm__notch"></i>
@@ -210,7 +215,7 @@
             </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
-          <article class="card pc tilt" aria-label="NHC Technician app" style="--tint:#fff5dc;--acc:#d98a00">
+          <article class="card pc" data-i="3" aria-roledescription="slide" aria-label="NHC Technician app" style="--tint:#fff5dc;--acc:#d98a00">
             <div class="pc__screen" aria-hidden="true">
               <div class="pm pm--ticket">
                 <div class="tc__top mono"><span>work order</span><span class="tc__pri">urgent</span></div>
@@ -228,6 +233,11 @@
             </div>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
+        </div>
+            <button class="pd__arrow pd__arrow--prev" type="button" aria-label="Previous product"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="pd__arrow pd__arrow--next" type="button" aria-label="Next product"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="pd__tabs" role="tablist" aria-label="Choose a product"><button class="pd__tab" type="button" data-i="0" style="--acc:#2b3cff"><span class="mono">01</span>Amer<i aria-hidden="true"></i></button><button class="pd__tab" type="button" data-i="1" style="--acc:#ff4a2b"><span class="mono">02</span>NHC website<i aria-hidden="true"></i></button><button class="pd__tab" type="button" data-i="2" style="--acc:#0b9a52"><span class="mono">03</span>Ahal<i aria-hidden="true"></i></button><button class="pd__tab" type="button" data-i="3" style="--acc:#d98a00"><span class="mono">04</span>Technician app<i aria-hidden="true"></i></button></div>
         </div>
 
         <div class="past">
@@ -846,8 +856,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215zc"></script>
-  <script src="js/book.js?v=20261215zc" defer></script>
-  <script src="js/main.js?v=20261215zc" defer></script>
+  <script type="module" src="js/glade.js?v=20261215zd"></script>
+  <script src="js/book.js?v=20261215zd" defer></script>
+  <script src="js/main.js?v=20261215zd" defer></script>
 </body>
 </html>

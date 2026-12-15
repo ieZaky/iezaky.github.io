@@ -1855,3 +1855,77 @@ html.glade-full .dock, html.glade-full .nav, html.glade-full .cursor { display: 
   .pm, .pc__chip, .pm__row em, .wb__grid span, .wb__hero b, .wb__search b, .ah__toast, .tc__bar i, .tc__steps li, .tc__steps li::before, .wb__lang > i { transition: none !important; }
 }
 @media (min-width: 1100px) { .pm--phone { scale: 1.12; transform-origin: 50% 100%; } }
+
+/* ---------- product deck: one product in the middle, the others angled at the sides ---------- */
+.pd { position: relative; margin-top: 8px; }
+.pd__view { position: relative; height: 480px; perspective: 1600px; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pd__view:focus-visible { box-shadow: 0 0 0 2px #fff; border-radius: 26px; }
+.cards.pcs.pd__rail { display: block; position: absolute; inset: 0; transform-style: preserve-3d; perspective: none; }
+.pd .card.pc { position: absolute; left: 50%; top: 0; width: min(600px, 74vw); transform: translateX(-50%); will-change: transform, opacity;
+  transition: transform .85s cubic-bezier(.2, .8, .2, 1), opacity .6s ease, box-shadow .6s ease; }
+.pd .card.pc:not(.is-cur) { cursor: pointer; }
+.pd .card.pc::after { content: ""; position: absolute; inset: 0; z-index: 5; background: rgba(43, 60, 255, .28); opacity: 1; transition: opacity .6s ease; pointer-events: none; border-radius: inherit; }
+.pd .card.pc.is-cur::after { opacity: 0; }
+.pd .card.pc.is-cur { box-shadow: 0 50px 90px -40px rgba(5, 10, 80, .9); }
+.pd .pc__screen { height: 250px; }
+.pd .pc.is-cur .pc__body > * { animation: dkUp .7s cubic-bezier(.2, .8, .2, 1) both; }
+.pd .pc.is-cur .pc__body > :nth-child(2) { animation-delay: .06s; }
+.pd .pc.is-cur .pc__body > :nth-child(3) { animation-delay: .12s; }
+.pd .pc.is-cur .pc__body > :nth-child(4) { animation-delay: .18s; }
+.pd__arrow { position: absolute; top: 40%; z-index: 30; width: 52px; height: 52px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+  background: rgba(255, 255, 255, .92); color: var(--ink); box-shadow: 0 14px 30px -14px rgba(5, 10, 80, .7);
+  transition: transform .4s var(--ease), background .3s ease; }
+.pd__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pd__arrow:hover { transform: scale(1.08); background: #fff; }
+.pd__arrow:active { transform: scale(.94); }
+.pd__arrow--prev { left: max(8px, calc(50% - min(300px, 37vw) - 26px)); }
+.pd__arrow--next { right: max(8px, calc(50% - min(300px, 37vw) - 26px)); }
+.pd__tabs { position: relative; margin: 30px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pd__tab { position: relative; overflow: hidden; display: inline-flex; align-items: baseline; gap: 7px; padding: 10px 16px 12px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font: 600 14px/1 var(--f-display); color: rgba(255, 255, 255, .72); transition: color .3s ease, background .3s ease; }
+.pd__tab span { font-size: 10px; opacity: .75; }
+.pd__tab:hover { color: #fff; }
+.pd__tab.is-on { color: var(--ink); background: #fff; }
+.pd__tab.is-on span { color: var(--acc); opacity: 1; }
+.pd__tab i { position: absolute; left: 16px; right: 16px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--acc); transform: scaleX(0); transform-origin: left; }
+.pd__tab.is-on i { transform: scaleX(1); }
+.pd__tab.is-run i { animation: pdProg 7s linear both; }
+@keyframes pdProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (hover: hover) { .pd:hover .pd__tab.is-run i { animation-play-state: paused; } }
+.pd:has(:focus-visible) .pd__tab.is-run i, .pd:not(.is-live) .pd__tab.is-run i { animation-play-state: paused; }
+@media (max-width: 760px) {
+  .pd .card.pc { width: 84vw; }
+  .pd .pc__screen { height: 200px; }
+  .pd__arrow { width: 40px; height: 40px; top: 22%; }
+  .pd__arrow--prev { left: 2px; } .pd__arrow--next { right: 2px; }
+  .pd__tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad, 20px) * -1); padding: 0 var(--pad, 20px); }
+  .pd__tabs::-webkit-scrollbar { display: none; }
+  .pd__tab { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd .card.pc, .pd .card.pc::after { transition: none; }
+  .pd .pc.is-cur .pc__body > * { animation: none; }
+}
+
+/* ---------- nav stays on screen: slimmer once scrolled, a pill follows the section ---------- */
+.nav, .nav.hide { transform: none; }
+.nav { transition: padding .45s var(--ease), inset .45s var(--ease), box-shadow .45s ease, background .45s ease; }
+.nav.scrolled { inset: 8px 14px auto; padding-top: 5px; padding-bottom: 5px; background: rgba(251, 251, 248, .97); box-shadow: 0 14px 34px -20px rgba(17, 18, 20, .45); }
+.nav__status { transition: opacity .35s ease, max-width .45s var(--ease); max-width: 260px; overflow: hidden; }
+.nav.scrolled .nav__status { opacity: 0; max-width: 0; }
+.nav__links { position: relative; }
+.nav__links a { position: relative; z-index: 1; }
+.nav__links a.active { background: transparent; }
+.nav__pill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; background: rgba(17, 18, 20, .08); opacity: 0; pointer-events: none;
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1), width .55s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
+.nav__prog { position: absolute; left: 26px; right: 26px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.nav.scrolled .nav__prog { opacity: .85; }
+.nav__sec { display: none; }
+@media (max-width: 760px) {
+  .nav.scrolled { inset: 6px 10px auto; }
+  .nav__sec { display: block; flex: 1; min-width: 0; margin-left: -2px; font-size: 12px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(6px); }
+  .nav__sec.in { animation: navSec .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .nav__sec::before { content: "/ "; color: var(--blue); }
+}
+@keyframes navSec { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav, .nav__pill, .nav__status { transition: none; } .nav__sec.in { animation: none; opacity: 1; transform: none; } }

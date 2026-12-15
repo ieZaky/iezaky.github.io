@@ -140,18 +140,69 @@
       if (rvIO) rvIO.observe(el); else el.classList.add('in', 'lit');
     };
     $$('.reveal-up').forEach(el => { if (!el.closest('.hero')) reveal(el); });
-    [['.cards', '.card'], ['.stats', '.stat'], ['.sx', '.sx__row'], ['.links', '.link']].forEach(([wrap, item]) => {
+    [['.cards:not(.pcs)', '.card'], ['.stats', '.stat'], ['.sx', '.sx__row'], ['.links', '.link']].forEach(([wrap, item]) => {
       const w = $(wrap); if (!w) return;
       w.querySelectorAll(item).forEach((el, i) => reveal(el, i % 3));
     });
     $$('.job').forEach(j => reveal(j, 0, true));
     // product cards: each little screen plays its story when the card is on screen
-    const pcs = $$('.pc');
-    if (pcs.length) {
-      if ('IntersectionObserver' in window && !reduce) {
-        const pcIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-on', e.isIntersecting)), { threshold: 0.55 });
-        pcs.forEach(c => pcIO.observe(c));
-      } else pcs.forEach(c => c.classList.add('is-on'));
+    // product deck: one product in the middle, the others angled at the sides
+    const pd = $('#prodDeck');
+    if (pd) {
+      reveal(pd);
+      const cards = [...pd.querySelectorAll('.pc')], tabs = [...pd.querySelectorAll('.pd__tab')];
+      const view = pd.querySelector('.pd__view'), tabsEl = pd.querySelector('.pd__tabs');
+      const N = cards.length; let cur = 0, live = false;
+      const fit = () => { view.style.height = Math.max(...cards.map(c => c.offsetHeight)) + 'px'; };
+      const place = () => {
+        const mob = innerWidth <= 760;
+        cards.forEach((c, i) => {
+          let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+          const a = Math.abs(d);
+          const x = d * (mob ? 90 : 66), sc = a === 0 ? 1 : a === 1 ? (mob ? .86 : .8) : .62, ry = mob ? 0 : -d * 14, z = -a * 140;
+          c.style.transform = `translateX(calc(-50% + ${x}%)) translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;
+          c.style.opacity = a === 0 ? 1 : a === 1 ? (mob ? .55 : .7) : 0;
+          c.style.zIndex = 10 - a;
+          c.style.pointerEvents = a > 1 ? 'none' : '';
+          c.setAttribute('aria-hidden', a ? 'true' : 'false');
+        });
+      };
+      const play = () => cards.forEach((c, k) => c.classList.toggle('is-on', live && k === cur));
+      const set = (i) => {
+        cur = (i + N) % N;
+        place();
+        cards.forEach((c, k) => c.classList.toggle('is-cur', k === cur));
+        play();
+        tabs.forEach((t, k) => { t.classList.toggle('is-on', k === cur); t.classList.remove('is-run'); t.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
+        const t = tabs[cur];
+        if (!reduce) { void t.offsetWidth; t.classList.add('is-run'); }
+        if (tabsEl.scrollWidth > tabsEl.clientWidth + 2) tabsEl.scrollTo({ left: t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      };
+      tabs.forEach((t, k) => { t.setAttribute('role', 'tab'); t.addEventListener('click', () => set(k)); });
+      pd.querySelector('.pd__arrow--prev').addEventListener('click', () => set(cur - 1));
+      pd.querySelector('.pd__arrow--next').addEventListener('click', () => set(cur + 1));
+      pd.addEventListener('animationend', e => { if (e.animationName === 'pdProg') set(cur + 1); });
+      view.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); set(cur + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); set(cur - 1); }
+      });
+      let sx = null, sy = 0, st = 0;
+      view.addEventListener('pointerdown', e => { if (e.target.closest('.pd__arrow')) return; sx = e.clientX; sy = e.clientY; st = performance.now(); });
+      view.addEventListener('pointerup', e => {
+        if (sx === null) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { set(cur + (dx < 0 ? 1 : -1)); return; }
+        if (Math.abs(dx) < 8 && performance.now() - st < 600) {
+          const c = e.target.closest('.pc');
+          if (c && !c.classList.contains('is-cur')) set(+c.dataset.i);
+        }
+      });
+      view.addEventListener('pointercancel', () => { sx = null; });
+      let rz = 0; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { fit(); place(); }); }, { passive: true });
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { live = e.isIntersecting; pd.classList.toggle('is-live', live); play(); }), { threshold: 0.3 }).observe(pd);
+      else { live = true; pd.classList.add('is-live'); }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      fit(); set(0);
     }
     // toolbox deck: one area in the middle, its tools below
     const dk = $('#stackKit');
@@ -265,29 +316,49 @@
     let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => ST.refresh(), 200); }, { passive: true });
   }
 
-  /* ---------------- nav: hide on scroll down, active link ---------------- */
+  /* ---------------- nav: always on screen, slimmer once scrolled, follows the section ---------------- */
   const nav = $('#nav');
-  let lastY = window.scrollY, navHidden = false, navScrolled = null, navTick = false;
+  const navProg = nav.querySelector('.nav__prog'), navSec = nav.querySelector('.nav__sec');
+  let navScrolled = null, navTick = false;
   const navUpdate = () => {
     navTick = false;
-    const y = window.scrollY, d = y - lastY;
-    let hide = navHidden;
-    if (y < 300) hide = false; else if (d > 6) hide = true; else if (d < -6) hide = false;
-    if (Math.abs(d) > 6 || y < 300) lastY = y;
-    if (hide !== navHidden) { navHidden = hide; nav.classList.toggle('hide', hide); }
-    const sc = y > 20; if (sc !== navScrolled) { navScrolled = sc; nav.classList.toggle('scrolled', sc); }
+    const y = window.scrollY;
+    const sc = y > 40; if (sc !== navScrolled) { navScrolled = sc; nav.classList.toggle('scrolled', sc); }
+    if (navProg) { const max = document.documentElement.scrollHeight - innerHeight; navProg.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`; }
   };
   window.addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(navUpdate); } }, { passive: true });
   navUpdate();
-  const links = $$('.nav__links a');
+  const links = $$('.nav__links a'), pill = nav.querySelector('.nav__pill'), linksEl = nav.querySelector('.nav__links');
+  const SEC = { about: ['about', 'About'], work: ['work', 'Work'], experience: ['experience', 'Experience'], process: ['experience', 'How I work'],
+    stack: ['stack', 'Skills'], education: ['stack', 'Education'], services: ['services', 'Services'], play: ['play', 'Game'], book: [null, 'Book a call'], contact: [null, 'Contact'], hero: [null, ''] };
+  let activeLink = null;
+  const movePill = () => {
+    if (!pill) return;
+    if (!activeLink || !linksEl.offsetParent) { pill.style.opacity = '0'; return; }
+    pill.style.width = activeLink.offsetWidth + 'px';
+    pill.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+    pill.style.opacity = '1';
+  };
+  const setSec = (id) => {
+    const m = SEC[id] || [null, ''];
+    activeLink = m[0] ? links.find(a => a.getAttribute('href') === '#' + m[0]) || null : null;
+    links.forEach(a => a.classList.toggle('active', a === activeLink));
+    movePill();
+    if (navSec && navSec.dataset.t !== m[1]) {
+      navSec.dataset.t = m[1];
+      navSec.classList.remove('in'); void navSec.offsetWidth;
+      navSec.textContent = m[1];
+      if (m[1]) navSec.classList.add('in');
+    }
+  };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
-      });
+      entries.forEach(en => { if (en.isIntersecting) setSec(en.target.id); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['about', 'work', 'experience', 'stack', 'services', 'play'].forEach(id => { const s = document.getElementById(id); s && io.observe(s); });
+    Object.keys(SEC).forEach(id => { const s = document.getElementById(id); s && io.observe(s); });
   }
+  let npz = 0; addEventListener('resize', () => { cancelAnimationFrame(npz); npz = requestAnimationFrame(movePill); }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
 
   /* ---------------- test runner ---------------- */
   const RUN = [
