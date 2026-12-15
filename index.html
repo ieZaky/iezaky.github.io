@@ -40,8 +40,8 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
-    <a href="#top" class="nav__logo" data-loc="getByRole('link', { name: 'Home' })" aria-label="Home">
-      <span class="mono">IZ</span><span class="nav__status"><i></i>all tests passing</span>
+    <a href="#top" class="nav__logo" data-loc="getByRole('link', { name: 'Home' })" aria-label="Islam Zaky, home">
+      <span class="nav__mark mono" aria-hidden="true">IZ</span><span class="nav__name">Islam Zaky</span><span class="nav__status"><i></i>all tests passing</span>
     </a>
     <nav class="nav__links" aria-label="Main">
       <a href="#work" data-loc="getByRole('link', { name: 'Work' })">Work</a>
@@ -64,6 +64,7 @@
     <section class="hero" id="hero">
       <div class="hero__inner">
         <div class="hero__copy">
+          <p class="hero__name reveal-up"><span class="hero__hi mono">hello, I'm</span> <span class="hero__who">Islam Zaky</span></p>
           <p class="eyebrow reveal-up">Senior QA Automation Engineer · SDET · Riyadh</p>
           <h1 class="hero__title" data-loc="getByRole('heading', { level: 1 })">
             <span class="line"><span class="word split">I</span> <span class="word split glitch" data-text="break">break</span></span>
@@ -363,6 +364,7 @@
             <span class="hunt__combo" id="gCombo" aria-live="polite"></span>
             <button class="hunt__stat hunt__sound" id="gSound" type="button" aria-pressed="true">sound on</button>
             <button class="hunt__stat hunt__sound hunt__music" id="gMusic" type="button" aria-pressed="true">music on</button>
+            <button class="hunt__stat hunt__sound hunt__pausebtn" id="gPauseBtn" type="button" hidden>pause</button>
             <span class="hunt__stat hunt__time"><b id="gTime">90</b>s</span>
           </div>
           <div class="hunt__field" id="gField" tabindex="-1">
@@ -381,16 +383,58 @@
               <p class="fact__text" id="gFactText"></p>
             </div>
 
-            <div class="game__overlay" id="gStart">
-              <p class="hunt__kicker mono">90 seconds · one net · a glade full of bugs</p>
-              <h3>Into the glade.</h3>
-              <p>Every bug you catch unlocks a fact about me.</p>
-              <ul class="cast" id="gCast"></ul>
-              <p class="glade__keys mono"><span class="k-desk"><kbd>W A S D</kbd> or arrows to run · <kbd>Space</kbd> to jump, again in the air to fly · <kbd>J</kbd>, <kbd>Enter</kbd> or click to swing</span><span class="k-touch">left thumb to run · jump twice to fly · net to swing</span></p>
-              <button class="btn" id="gPlay" type="button" disabled>Growing the glade…</button>
+            <div class="game__overlay menu" id="gStart" data-panel="main">
+              <div class="menu__title">
+                <p class="hunt__kicker mono">90 seconds · one net · a glade full of bugs</p>
+                <h3 class="menu__logo"><span class="menu__logo-top">Bug Hunt</span><span class="menu__logo-sub serif">in the glade</span></h3>
+              </div>
+              <nav class="menu__list" aria-label="Game menu">
+                <button class="menu__item menu__item--main" id="gPlay" type="button" disabled>Growing the glade…</button>
+                <button class="menu__item" type="button" data-go="how">How to play</button>
+                <button class="menu__item" type="button" data-go="settings">Settings</button>
+                <button class="menu__item" id="gSkip" type="button">Every fact, no game</button>
+                <button class="menu__item" type="button" data-go="credits">Credits</button>
+              </nav>
               <p class="glade__status mono" id="gStatus"></p>
-              <button class="hunt__skip" id="gSkip" type="button">Skip the game, show me the facts</button>
-              <p class="mono hunt__best">best score: <b id="gBest">0</b></p>
+              <p class="mono hunt__best">best score: <b id="gBest">0</b> <span class="menu__tip k-desk">· <kbd>↑</kbd> <kbd>↓</kbd> to choose, <kbd>Enter</kbd> to pick</span></p>
+            </div>
+
+            <div class="game__overlay menu hidden" id="gHow" data-panel="how">
+              <h3>How to play</h3>
+              <p>Catch bugs with your net. Every catch unlocks a fact about me.</p>
+              <ul class="cast" id="gCast"></ul>
+              <p class="glade__keys mono"><span class="k-desk"><kbd>W A S D</kbd> or arrows to run · <kbd>Space</kbd> to jump, again in the air to fly · <kbd>J</kbd>, <kbd>Enter</kbd> or click to swing · <kbd>Esc</kbd> to pause</span><span class="k-touch">left thumb to run · jump twice to fly · net to swing</span></p>
+              <button class="menu__item menu__back" type="button" data-go="main">Back</button>
+            </div>
+
+            <div class="game__overlay menu hidden" id="gSettings" data-panel="settings">
+              <h3>Settings</h3>
+              <div class="menu__list">
+                <button class="menu__item menu__toggle" id="gOptMusic" type="button" role="switch" aria-checked="true"><span>Music</span><i aria-hidden="true"></i></button>
+                <button class="menu__item menu__toggle" id="gOptSound" type="button" role="switch" aria-checked="true"><span>Sound effects</span><i aria-hidden="true"></i></button>
+                <button class="menu__item" id="gOptReset" type="button">Reset best score</button>
+              </div>
+              <button class="menu__item menu__back" type="button" data-go="main">Back</button>
+            </div>
+
+            <div class="game__overlay menu hidden" id="gCredits" data-panel="credits">
+              <h3>Credits</h3>
+              <ul class="credits">
+                <li><span class="mono">music</span><a href="https://opengameart.org/content/town-theme-rpg" target="_blank" rel="noopener">“Town Theme” by cynicmusic</a> (cynicmusic.com, pixelsphere.org) <em>CC0</em></li>
+                <li><span class="mono">sounds</span><a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener">RPG Audio</a> and <a href="https://kenney.nl/assets/ui-audio" target="_blank" rel="noopener">UI Audio</a> by Kenney <em>CC0</em></li>
+                <li><span class="mono">world</span>Wizard, glade and bugs built in code with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></li>
+                <li><span class="mono">game</span>Designed by Islam Zaky</li>
+              </ul>
+              <button class="menu__item menu__back" type="button" data-go="main">Back</button>
+            </div>
+
+            <div class="game__overlay menu menu--pause hidden" id="gPause" data-panel="pause">
+              <h3>Paused</h3>
+              <div class="menu__list">
+                <button class="menu__item menu__item--main" id="gResume" type="button">Resume</button>
+                <button class="menu__item" id="gRestart" type="button">Restart</button>
+                <button class="menu__item" id="gQuit" type="button">Main menu</button>
+              </div>
             </div>
 
             <div class="game__overlay hidden" id="gEnd">
@@ -399,7 +443,8 @@
               <ul class="notes" id="gNotes"></ul>
               <p class="hunt__rank" id="gQuip"></p>
               <div class="hunt__endbtns">
-                <button class="btn" id="gAgain" type="button">Hunt again</button>
+                <button class="menu__item menu__item--main" id="gAgain" type="button">Hunt again</button>
+                <button class="menu__item" id="gMenuBtn" type="button">Main menu</button>
                 <button class="hunt__skip" id="gAll" type="button">See every fact</button>
               </div>
             </div>
@@ -407,7 +452,7 @@
             <div class="game__overlay hidden" id="gList">
               <h3>Everything about me, no net needed.</h3>
               <ol class="factlist" id="gFactList"></ol>
-              <button class="btn" id="gBack" type="button">Back to the glade</button>
+              <button class="menu__item menu__back" id="gBack" type="button">Back</button>
             </div>
           </div>
         </div>
