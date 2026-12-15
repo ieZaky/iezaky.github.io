@@ -204,6 +204,14 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => kitEl.classList.toggle('is-live', e.isIntersecting)), { rootMargin: '80px 0px' }).observe(kitEl);
       else kitEl.classList.add('is-live');
     }
+    // education and languages: cards rise in, the timeline draws and the language bars fill
+    $$('.edu__card').forEach((c, i) => reveal(c, i));
+    const langEl = $('.lang'), eduList = $('.edu__list');
+    if (langEl && eduList && 'IntersectionObserver' in window && !reduce) {
+      eduList.classList.add('is-wait');
+      const eIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { langEl.classList.add('is-in'); eduList.classList.remove('is-wait'); eIo.disconnect(); } }), { threshold: 0.35 });
+      eIo.observe(langEl);
+    } else if (langEl) langEl.classList.add('is-in');
     // Agilora card: bars fill when it comes into view
     const agEl = $('#agilora');
     if (agEl && !reduce && 'IntersectionObserver' in window) {

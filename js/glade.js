@@ -6,28 +6,29 @@ export const DURATION = 90;
 
 /* ---------- facts about Islam (from his CV and his own projects) ---------- */
 export const FACTS = [
-  ['work', "I've spent six years testing software for government, telecom, mobility and banking teams."],
-  ['work', 'On my current project, about 70% of regression testing is automated, and test cycles are around 60% shorter.'],
-  ['tech', 'I got CI feedback down to about 20 minutes, so every build gets a verdict fast.'],
-  ['work', 'At _VOIS (Vodafone) I wrote 200+ automated tests and made the suite run about 50% faster.'],
-  ['work', "I sat on _VOIS's Automation Committee, helping shape how the teams automate."],
-  ['tech', 'I improved the SHAFT test framework, and our runs became about 30% more stable.'],
-  ['tech', 'I write automation in both Java and TypeScript.'],
-  ['work', 'At ADCB I worked on Temenos T24 core banking, with 15+ customisations.'],
-  ['tech', "I've tested 70+ API endpoints across two jobs: contracts, schemas, roles and tokens."],
-  ['tech', 'I use ChatGPT and Claude to draft test cases about 30% faster, then I review every single one myself.'],
-  ['tech', "I've written UI tests in Selenium, Playwright and Cypress. Picking a favourite is like picking a favourite bug."],
-  ['tech', 'I load-test with JMeter and check page speed with Lighthouse. Slow is a bug too.'],
-  ['life', 'I studied Computer Science at Cairo University, class of 2020.'],
-  ['life', 'I speak Arabic and English fluently, plus some French.'],
-  ['life', "I'm based in Riyadh and open to relocating."],
-  ['tech', 'I built Jarvis, my own Windows assistant that listens in English and Arabic, remembers things and sets reminders.'],
-  ['tech', 'I turn requirement documents, in Arabic or English, into traceable test cases before code ships.'],
-  ['games', 'After hours I build browser games. Two of them, TILT and Deepcrown, are in the works.'],
-  ['games', "I'm building a first-person repair-shop game in Unity, where every broken thing has a story."],
-  ['games', "I'm working on a horror game where developing your photos reveals a ghost that wasn't there before."],
-  ['games', "I'm making a co-op game for Steam, and I plan to record some of the voice lines myself."],
-  ['site', 'There are 5 more bugs hidden on this page. The counter in the top menu keeps score.'],
+  ['work', 'I have 6 years of experience across government, telecom (Vodafone), mobility and core banking.'],
+  ['work', 'Since July 2024 I work on-site at National Housing Company (NHC) in Riyadh, through Adree, a Master Works company.'],
+  ['work', 'At NHC I built and maintain a Java framework that automates about 70% of the regression scope and cut regression cycle time by about 60%.'],
+  ['work', 'At NHC, regression runs in CI/CD and gives release-readiness feedback within about 20 minutes of each build.'],
+  ['work', 'At NHC, boundary and negative-path testing raised pre-release defect detection by about 35%.'],
+  ['tech', "I'm driving a Playwright and Cypress (TypeScript) proof of concept at NHC, benchmarked against the Selenium suite."],
+  ['tech', 'I use ChatGPT and Claude to draft test cases and test data, which cut my test-design time by about 30%. I review what they produce.'],
+  ['tech', 'I validate API contracts, JSON schemas, role-based access (RBAC) and JWT/OAuth flows.'],
+  ['tech', 'I turn Arabic BRDs into traceable test suites.'],
+  ['work', 'At _VOIS (Vodafone) I owned a Selenium (Java) suite on SHAFT with 200+ tests and cut regression run time by about 50%.'],
+  ['work', 'At _VOIS I wrote REST Assured and Postman tests for 40+ microservice endpoints.'],
+  ['work', 'At _VOIS, tests ran on every commit in GitHub Actions, and feedback went from days to under 30 minutes.'],
+  ['tech', 'My SHAFT framework enhancements at _VOIS improved test stability by about 30%.'],
+  ['work', 'I served on the _VOIS Automation Committee.'],
+  ['work', 'At Nacita, my Java and Selenium automation reduced manual regression effort by about 40% per release.'],
+  ['tech', 'At Nacita I led performance testing with JMeter and Lighthouse. The fixes improved load and response times by about 25%.'],
+  ['work', 'At ADCB I delivered 15+ Temenos T24 customizations.'],
+  ['tech', 'For mobile testing I have working knowledge of Appium and Maestro.'],
+  ['life', 'I hold a B.Sc. in Computer Science (Software Engineering) from Cairo University, 2016 to 2020.'],
+  ['life', 'I also hold a Diploma in Software Engineering from Queensland University of Technology, Australia.'],
+  ['life', 'Arabic is my native language, my English is fluent and my French is basic.'],
+  ['life', "I'm based in Riyadh, Saudi Arabia."],
+  ['site', 'There are 5 bugs hidden on this page. The counter in the top menu keeps score.'],
   ['site', 'This page has an Inspect button in the menu. Turn it on to see the Playwright locator for whatever you hover.'],
 ];
 export const TAG = { work: 'work', tech: 'tech', life: 'about me', games: 'games', site: 'this site' };
@@ -854,7 +855,7 @@ export function createGlade(THREE, o) {
     if (!deck.length) deck = shuffle(FACTS.map((_, i) => i).filter(i => !seen.has(i)));
     if (!deck.length) deck = shuffle(FACTS.map((_, i) => i));
     let k = 0;
-    if (gold) { const g = deck.findIndex(i => FACTS[i][0] === 'games'); if (g >= 0) k = g; }
+    if (gold) { const g = deck.findIndex(i => FACTS[i][0] === 'life'); if (g >= 0) k = g; }
     const i = deck.splice(k, 1)[0]; seen.add(i); return i;
   }
   const hud = () => hooks.hud({ score: S.score, jar: S.jar, facts: seen.size, total: FACTS.length, time: Math.ceil(Math.max(0, DURATION - S.t)), combo: S.combo, mana: P.mana, fly: P.fly });
@@ -1064,22 +1065,23 @@ export function createGlade(THREE, o) {
     const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.026, 8, 32), gold); hoop.position.y = 1.36;
     const bag = new THREE.Mesh(new THREE.CircleGeometry(0.25, 24), mesh); bag.position.y = 1.36;
     [shaft, hoop, bag].forEach(m => { m.renderOrder = 999; m.frustumCulled = false; vnArm.add(m); });
-    viewNet.add(vnArm); viewNet.position.set(0.42, -0.62, -0.95); viewNet.visible = false;
+    viewNet.add(vnArm); viewNet.scale.setScalar(0.72); viewNet.position.set(0.62, -0.74, -1.05); viewNet.visible = false;
     camera.add(viewNet); scene.add(camera);
   })();
-  let vnSway = 0;
+  let vnSway = 0, vnYaw = 0;
   function updateViewNet(dt) {
     if (!viewNet.visible) return;
     const hs = Math.hypot(P.vel.x, P.vel.z), runK = P.grounded && !P.fly ? Math.min(1, hs / 6) : 0;
-    vnSway += ((camYawT - camYaw) * 0.6 - vnSway) * (1 - Math.exp(-dt * 10));
-    let rx = -0.35, rz = 0.35, ty = 0;
+    const yawV = dt > 0 ? (camYaw - vnYaw) / dt : 0; vnYaw = camYaw;
+    vnSway += (Math.max(-0.35, Math.min(0.35, yawV * 0.04)) - vnSway) * (1 - Math.exp(-dt * 8));
+    let rx = -1.0, rz = 0.3, ty = 0;
     if (P.swingT >= 0) {
       const s = Math.min(1, P.swingT / 0.38), e = x => 1 - Math.pow(1 - x, 3);
-      if (s < 0.3) { const q = e(s / 0.3); rx = -0.35 + 0.55 * q; rz = 0.35 + 0.25 * q; ty = 0.08 * q; }
-      else { const q = e(Math.min(1, (s - 0.3) / 0.55)); rx = 0.2 - 1.55 * q; rz = 0.6 - 0.75 * q; ty = 0.08 - 0.2 * q; }
+      if (s < 0.3) { const q = e(s / 0.3); rx = -1.0 + 0.6 * q; rz = 0.3 + 0.25 * q; ty = 0.06 * q; }
+      else { const q = e(Math.min(1, (s - 0.3) / 0.55)); rx = -0.4 - 1.1 * q; rz = 0.55 - 0.6 * q; ty = 0.06 - 0.12 * q; }
     }
     vnArm.rotation.set(rx, 0, rz + vnSway);
-    viewNet.position.set(0.42 + Math.sin(bobT) * 0.018 * runK, -0.62 + ty + Math.abs(Math.cos(bobT)) * 0.025 * runK - P.land * 0.3, -0.95);
+    viewNet.position.set(0.62 + Math.sin(bobT) * 0.012 * runK, -0.74 + ty + Math.abs(Math.cos(bobT)) * 0.016 * runK - P.land * 0.12, -1.05);
   }
 
   function updateCamera(dt) {
@@ -1087,8 +1089,9 @@ export function createGlade(THREE, o) {
     turnV += (input.turn * 2.1 - turnV) * (1 - Math.exp(-dt * 9));
     camYawT += turnV * dt + input.yawDelta; input.yawDelta = 0;
     pitchT = Math.max(-1.15, Math.min(1.2, pitchT + input.pitchDelta)); input.pitchDelta = 0;
-    const sm = 1 - Math.exp(-dt * (vb > 0.5 ? 22 : 12));
-    camYaw += (camYawT - camYaw) * sm; pitch += (pitchT - pitch) * sm;
+    // first person follows the mouse 1:1 so looking never feels late; behind the wizard stays softly smoothed
+    if (view === 'first' && vb > 0.5) { camYaw = camYawT; pitch = pitchT; }
+    else { const sm = 1 - Math.exp(-dt * 12); camYaw += (camYawT - camYaw) * sm; pitch += (pitchT - pitch) * sm; }
     vb += ((view === 'first' && S.running ? 1 : 0) - vb) * (1 - Math.exp(-dt * 7));
     if (Math.abs(vb - Math.round(vb)) < 0.002) vb = Math.round(vb);
     const p = P.pos, d = new V3();
@@ -1118,11 +1121,11 @@ export function createGlade(THREE, o) {
       // through the wizard's eyes: a gentle head bob while running, a dip on landing, a little lean when strafing
       const hs = Math.hypot(P.vel.x, P.vel.z), runK = P.grounded && !P.fly ? Math.min(1, hs / 6) : 0;
       bobT += dt * hs * 1.9;
-      const ty = p.y + 1.48 - P.flyBlend * 0.15 + Math.sin(bobT * 2) * 0.05 * runK - P.land * 0.6;
-      eyeY = eyeY ? eyeY + (ty - eyeY) * (1 - Math.exp(-dt * 18)) : ty;
+      const ty = p.y + 1.72 - P.flyBlend * 0.15 + Math.sin(bobT * 2) * 0.022 * runK - P.land * 0.22;
+      eyeY = eyeY ? eyeY + (ty - eyeY) * (1 - Math.exp(-dt * 30)) : ty;
       eye.set(p.x, eyeY, p.z);
       const side = P.vel.x * Math.cos(camYaw) - P.vel.z * Math.sin(camYaw);
-      roll += (-side * 0.006 - turnV * 0.01 - (camYawT - camYaw) * 0.08 - roll) * (1 - Math.exp(-dt * 8));
+      roll += (-side * 0.0025 - roll) * (1 - Math.exp(-dt * 6));
       const cp = Math.cos(pitch);
       fpLook.set(eye.x - Math.sin(camYaw) * cp * 10, eye.y + Math.sin(pitch) * 10, eye.z - Math.cos(camYaw) * cp * 10);
       if (vb >= 1) { camera.position.copy(eye); camera.rotation.set(pitch, camYaw, roll, 'YXZ'); }
@@ -1133,9 +1136,12 @@ export function createGlade(THREE, o) {
     }
     ranger.root.visible = vb < 0.55;
     viewNet.visible = vb > 0.55 && S.running;
-    nearFade.value = 4.2 - vb * 3.4;
+    // no dissolving speckle in first person: close things are simply clipped by the near plane
+    nearFade.value = 4.2 * (1 - vb) + 0.0001;
+    const nearT = vb > 0.5 ? 0.22 : 0.1;
+    if (camera.near !== nearT) { camera.near = nearT; camera.updateProjectionMatrix(); }
     if (shake > 0.001) { camera.position.x += (rand() - 0.5) * shake; camera.position.y += (rand() - 0.5) * shake; shake *= Math.exp(-dt * 9); }
-    const fovT = baseFov + vb * (baseFov > 55 ? 14 : 20) + P.flyBlend * 7 * Math.min(1, Math.hypot(P.vel.x, P.vel.z) / 8);
+    const fovT = baseFov + vb * (baseFov > 55 ? 8 : 12) + P.flyBlend * 7 * Math.min(1, Math.hypot(P.vel.x, P.vel.z) / 8);
     if (Math.abs(camera.fov - fovT) > 0.05) { camera.fov += (fovT - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
     camera.updateMatrixWorld();
     if (vb > 0.5) seeRanger.value.set(0, 0, 1000); else seeRanger.value.set(p.x, p.y + 0.9, p.z).applyMatrix4(camera.matrixWorldInverse);
@@ -1363,7 +1369,6 @@ export function boot(env = {}) {
   if (coarse) field.classList.add('is-touch');
 
   ui.factsTotal.textContent = FACTS.length;
-  ui.factList.innerHTML = FACTS.map(([t, f]) => `<li><span class="mono">${TAG[t]}</span>${f}</li>`).join('');
   const eye = (x1, x2, y, r = 4.2) => `<circle cx="${x1}" cy="${y}" r="${r}" fill="#fff" stroke="#111214" stroke-width="1.4"/><circle cx="${x2}" cy="${y}" r="${r}" fill="#fff" stroke="#111214" stroke-width="1.4"/><circle cx="${x1 + .8}" cy="${y + .6}" r="${r * .45}" fill="#111214"/><circle cx="${x2 + .8}" cy="${y + .6}" r="${r * .45}" fill="#111214"/>`;
   const bugSvg = (fill, extra = '') => `<path d="M12 26l-7-3M12 32l-8 1M13 37l-6 5M36 26l7-3M36 32l8 1M35 37l6 5M19 12c-2-5-6-6-8-5M29 12c2-5 6-6 8-5" stroke="#111214" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="31" rx="13" ry="14" fill="${fill}" stroke="#111214" stroke-width="2"/><path d="M24 18v26" stroke="#111214" stroke-width="1.6"/>${extra}<circle cx="24" cy="16" r="8.5" fill="#111214"/>${eye(20.5, 27.5, 15)}`;
   const ART = {
@@ -1505,8 +1510,8 @@ export function boot(env = {}) {
   const pr = () => Math.min(win.devicePixelRatio || 1, lowQ ? 1.25 : 1.75);
   function fail() {
     failed = true;
-    ui.play.disabled = false; ui.play.textContent = 'Show me the facts';
-    if (ui.status) ui.status.textContent = "This browser can't run the 3D glade, but every fact is one tap away.";
+    ui.play.disabled = true; ui.play.textContent = 'Game unavailable';
+    if (ui.status) ui.status.textContent = "This browser can't run the 3D glade. Try a recent Chrome, Edge, Safari or Firefox.";
     field.classList.add('no-3d');
   }
   function load() {
@@ -1545,10 +1550,11 @@ export function boot(env = {}) {
   if ('ResizeObserver' in win) new win.ResizeObserver(() => { measure(); if (game) game.resize(W, Hh, env.context ? 1 : pr()); }).observe(field);
 
   /* menus: one panel at a time over the glade */
-  const PANELS = { main: ui.start, how: ui.how, settings: ui.settings, credits: ui.credits, pause: ui.pause, end: ui.end, list: ui.list };
+  const PANELS = { main: ui.start, how: ui.how, settings: ui.settings, credits: ui.credits, pause: ui.pause, end: ui.end, };
   const items = el => el ? Array.from(el.querySelectorAll('.menu__item, .btn, .hunt__skip, a')).filter(b => !b.disabled && !b.closest('.hidden') && !b.closest('[hidden]')) : [];
   let panel = 'main';
   function showPanel(name, quiet) {
+    if (name === 'main' && paused) name = 'pause';
     Object.entries(PANELS).forEach(([k, el]) => { if (el) el.classList.toggle('hidden', k !== name); });
     panel = name;
     if (!quiet) audio.sfx(name === 'main' || name === 'pause' ? 'back' : 'select');
@@ -1563,10 +1569,10 @@ export function boot(env = {}) {
 
   let hintT = 0;
   async function startGame() {
-    if (failed) { showList('main'); return; }
+    if (failed) return;
     audio.unlock();
     await load();
-    if (!game) { showList('main'); return; }
+    if (!game) return;
     audio.sfx('select');
     hideAll(); paused = false;
     ui.fact.hidden = true; labels.forEach(l => l.el.remove()); labels.length = 0;
@@ -1599,15 +1605,8 @@ export function boot(env = {}) {
     audio.music.stop();
     showPanel('main'); kick();
   }
-  function showList(from) {
-    ui.list.dataset.from = from;
-    showPanel('list'); ui.list.scrollTop = 0;
-  }
   ui.play.addEventListener('click', startGame);
   ui.again.addEventListener('click', startGame);
-  ui.skip.addEventListener('click', () => { audio.unlock(); showList('main'); });
-  ui.all.addEventListener('click', () => showList('end'));
-  ui.back.addEventListener('click', () => showPanel(ui.list.dataset.from === 'end' ? 'end' : 'main'));
   if (ui.menuBtn) ui.menuBtn.addEventListener('click', () => showPanel('main'));
   if (ui.resume) ui.resume.addEventListener('click', resume);
   if (ui.restart) ui.restart.addEventListener('click', () => { paused = false; field.classList.remove('is-paused'); startGame(); });
@@ -1627,7 +1626,6 @@ export function boot(env = {}) {
     if (!quiet) audio.sfx('select');
   }
   if (ui.view) ui.view.addEventListener('click', () => { audio.unlock(); setView(view === 'first' ? 'third' : 'first'); try { field.focus({ preventScroll: true }); } catch (e) {} });
-  setView(view, true);
 
   /* full screen: the real thing where the browser allows it, otherwise the game fills the window */
   const host = ui.game || field;
@@ -1669,6 +1667,7 @@ export function boot(env = {}) {
     const mx = Math.max(-120, Math.min(120, e.movementX || 0)), my = Math.max(-120, Math.min(120, e.movementY || 0));
     game.input.yawDelta -= mx * 0.0021; game.input.pitchDelta -= my * 0.0021;
   });
+  setView(view, true);
 
   /* keyboard */
   const keys = new Set(); let jumpTouch = false;
@@ -1686,8 +1685,9 @@ export function boot(env = {}) {
     // Esc pauses a round; in a menu it steps back
     if (k === 'escape' && inView) {
       if (game && game.running && !paused) { e.preventDefault(); pause(); return; }
+      if (paused && panel && panel !== 'pause') { e.preventDefault(); showPanel('pause'); return; }
       if (paused) { e.preventDefault(); resume(); return; }
-      if (panel && panel !== 'main' && panel !== 'end' && ui.game && ui.game.contains(doc.activeElement)) { e.preventDefault(); showPanel(panel === 'list' && ui.list.dataset.from === 'end' ? 'end' : 'main'); return; }
+      if (panel && panel !== 'main' && panel !== 'end' && ui.game && ui.game.contains(doc.activeElement)) { e.preventDefault(); showPanel('main'); return; }
     }
     // arrows move through the menu that is open, when focus is inside the game
     if (panel && (k === 'arrowdown' || k === 'arrowup') && ui.game && ui.game.contains(doc.activeElement) && !(game && game.running && !paused)) {
