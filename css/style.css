@@ -1594,3 +1594,10 @@ html.glade-full .dock, html.glade-full .nav, html.glade-full .cursor { display: 
 .glade__look { position: absolute; left: 50%; bottom: 18px; z-index: 4; transform: translateX(-50%); margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(14, 10, 36, .72); color: #fff; font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .is-fp.is-playing:not(.is-paused):not(.is-locked):not(.is-touch) .glade__look { opacity: 1; }
 .is-fp.is-locked .glade__canvas { cursor: none; }
+/* centre the scaled scene exactly inside its frame */
+.tk__stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.74); }
+.tk__scene--dark .tk__stage { transform: translate(-50%, -50%) scale(.58); }
+@media (max-width: 760px) {
+  .tk__stage { transform: translate(-50%, -50%) scale(.52); }
+  .tk__scene--dark .tk__stage { transform: translate(-50%, -50%) scale(.42); }
+}
