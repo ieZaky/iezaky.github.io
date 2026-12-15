@@ -493,30 +493,63 @@
       kick();
     });
   }
+  /* inspect mode: real Playwright locators, worked out from the page itself (js/locator.js) */
+  let inspected = null, insCode = '';
   function placeInspector(el) {
     const r = el.getBoundingClientRect();
-    inspector.style.left = (r.left - 4) + 'px';
-    inspector.style.top = (r.top - 4) + 'px';
-    inspector.style.width = (r.width + 8) + 'px';
-    inspector.style.height = (r.height + 8) + 'px';
-    inspector.classList.toggle('below', r.top < 90);
-    insLabel.textContent = el.dataset.loc;
+    const bx = r.left - 4, by = r.top - 4, bw = r.width + 8, bh = r.height + 8;
+    inspector.style.left = bx + 'px'; inspector.style.top = by + 'px';
+    inspector.style.width = bw + 'px'; inspector.style.height = bh + 'px';
+    if (insLabel.textContent !== insCode) insLabel.textContent = insCode;
     inspector.classList.add('on');
+    // keep the whole label on screen: above the box, else below it, else inside it; never past either side
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 8, gap = 6;
+    insLabel.style.maxWidth = (vw - pad * 2) + 'px';
+    const lw = insLabel.offsetWidth, lh = insLabel.offsetHeight;
+    const x = Math.min(Math.max(bx, pad), vw - lw - pad);
+    let y = by - lh - gap;
+    if (y < pad) y = by + bh + gap;
+    if (y + lh > vh - pad) y = Math.min(Math.max(by + gap, pad), vh - lh - pad);
+    insLabel.style.left = (x - bx) + 'px';
+    insLabel.style.top = (y - by) + 'px';
   }
-  let inspected = null;
+  function inspectEl(el) {
+    if (!el) { inspected = null; inspector.classList.remove('on'); return; }
+    if (el !== inspected) {
+      inspected = el;
+      try { insCode = window.pwLocator ? window.pwLocator.locatorFor(el) : ''; } catch (err) { insCode = ''; }
+      if (!insCode) { inspected = null; inspector.classList.remove('on'); return; }
+    }
+    placeInspector(el);
+  }
   document.addEventListener('pointerover', e => {
-    if (!inspectOn) return;
-    const el = e.target.closest('[data-loc]');
-    if (el) { inspected = el; placeInspector(el); }
-    else { inspected = null; inspector.classList.remove('on'); }
+    if (!inspectOn || !window.pwLocator) return;
+    inspectEl(window.pwLocator.pick(e.target));
   });
-  window.addEventListener('scroll', () => { if (inspectOn && inspected) placeInspector(inspected); }, { passive: true });
-  inspectBtn.addEventListener('click', () => {
-    inspectOn = !inspectOn;
+  let insRaf = 0;
+  const reInspect = () => { if (insRaf) return; insRaf = requestAnimationFrame(() => { insRaf = 0; if (inspectOn && inspected && inspected.isConnected) placeInspector(inspected); }); };
+  window.addEventListener('scroll', reInspect, { passive: true });
+  window.addEventListener('resize', reInspect);
+  // in inspect mode a click copies the locator instead of acting, like Playwright's own picker
+  document.addEventListener('click', e => {
+    if (!inspectOn || e.target.closest('#inspectToggle')) return;
+    const el = window.pwLocator && window.pwLocator.pick(e.target);
+    if (!el) return;
+    e.preventDefault(); e.stopPropagation();
+    inspectEl(el);
+    if (!insCode) return;
+    const done = () => toast('Copied: ' + insCode);
+    if (navigator.clipboard) navigator.clipboard.writeText(insCode).then(done, () => toast(insCode));
+    else toast(insCode);
+  }, true);
+  function setInspect(on) {
+    inspectOn = on;
     inspectBtn.setAttribute('aria-pressed', String(inspectOn));
-    if (!inspectOn) inspector.classList.remove('on');
-    else toast('Inspect mode on: hover anything to see its Playwright locator');
-  });
+    if (!inspectOn) { inspected = null; inspector.classList.remove('on'); }
+    else toast('Inspect mode on: hover anything for its Playwright locator, click to copy it, Esc to stop');
+  }
+  inspectBtn.addEventListener('click', () => setInspect(!inspectOn));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && inspectOn) setInspect(false); });
 
   /* ---------------- magnetic buttons & tilt cards ---------------- */
   if (finePointer && !reduce) {

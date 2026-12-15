@@ -113,10 +113,10 @@ html:not(.js) .loader { display: none; }
 }
 .inspector.on { opacity: 1; }
 .inspector__label {
-  position: absolute; left: -2px; bottom: 100%; margin-bottom: 6px; white-space: nowrap;
+  position: absolute; left: 0; top: 0; width: max-content; white-space: normal; overflow-wrap: anywhere;
+  box-shadow: 0 6px 18px rgba(17, 18, 20, .22); line-height: 1.35 !important;
   background: var(--red); color: var(--white); font: 600 12px/1 var(--f-mono); padding: 6px 8px; border-radius: 5px;
 }
-.inspector.below .inspector__label { bottom: auto; top: 100%; margin: 6px 0 0; }
 
 /* ---------- nav ---------- */
 .nav {
