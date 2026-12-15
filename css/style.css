@@ -1096,3 +1096,16 @@ a.past__item:hover .arrow { display: inline-block; transform: translate(2px, -2p
 .card__title { font-size: clamp(26px, 2.1vw, 34px); overflow-wrap: break-word; hyphens: auto; }
 .toast { opacity: 0; visibility: hidden; transform: translate(-50%, calc(100% + 40px)); transition: transform .5s var(--ease), opacity .3s, visibility 0s .5s; }
 .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: transform .5s var(--ease), opacity .3s, visibility 0s; }
+
+/* tablet pass: nav fits, bento keeps even rows, titles clear the number */
+.nav .btn--small { white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 761px) {
+  .nav__inspect { display: none; }
+  .nav__links a { padding: 8px 10px; font-size: 14px; }
+}
+@media (max-width: 960px) and (min-width: 761px) {
+  .nav__bugs { display: none; }
+  .nav__links a { padding: 8px 8px; }
+}
+.bento .svc__item h3 { padding-right: 34px; }
+@media (max-width: 960px) and (min-width: 641px) { .bx--perf { grid-column: span 2; } }
