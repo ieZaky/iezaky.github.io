@@ -1911,7 +1911,7 @@ html.glade-full .dock, html.glade-full .nav, html.glade-full .cursor { display: 
 .nav, .nav.hide { transform: none; }
 .nav { transition: padding .45s var(--ease), inset .45s var(--ease), box-shadow .45s ease, background .45s ease; }
 .nav.scrolled { inset: 8px 14px auto; padding-top: 5px; padding-bottom: 5px; background: rgba(251, 251, 248, .97); box-shadow: 0 14px 34px -20px rgba(17, 18, 20, .45); }
-.nav__status { transition: opacity .35s ease, max-width .45s var(--ease); max-width: 260px; overflow: hidden; }
+.nav__status { transition: opacity .35s ease, max-width .45s var(--ease); max-width: 300px; overflow: hidden; }
 .nav.scrolled .nav__status { opacity: 0; max-width: 0; }
 .nav__links { position: relative; }
 .nav__links a { position: relative; z-index: 1; }
