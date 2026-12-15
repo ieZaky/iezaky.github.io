@@ -16,23 +16,26 @@
   const btn = document.getElementById('bookBtn');
   if (btn) btn.href = url;
   if (open) { open.href = url; open.hidden = false; }
+  // Calendly's booking page in a plain iframe: no third-party script, so blockers that stop widget.js don't break it
+  const host = location.hostname || 'iezaky.github.io';
+  const src = full + '&embed_type=Inline&embed_domain=' + encodeURIComponent(host);
   let started = false;
   function load() {
     if (started) return; started = true;
     const box = document.createElement('div');
     box.className = 'calendly-inline-widget';
+    const f = document.createElement('iframe');
+    f.src = src; f.title = 'Book a 30-minute call with Islam Zaky';
+    f.width = '100%'; f.height = '100%'; f.setAttribute('frameborder', '0');
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.appendChild(f);
     card.appendChild(box);
-    const s = document.createElement('script');
-    s.src = 'https://assets.calendly.com/assets/external/widget.js';
-    s.async = true;
-    s.onload = () => {
-      try {
-        window.Calendly.initInlineWidget({ url: full, parentElement: box });
-        card.classList.add('loaded');
-      } catch (e) { if (soon) soon.textContent = "the calendar can't load here, use the button"; }
-    };
-    s.onerror = () => { if (soon) soon.textContent = "the calendar can't load here, use the button"; box.remove(); };
-    document.head.appendChild(s);
+    const fail = setTimeout(() => {
+      if (card.classList.contains('loaded')) return;
+      if (soon) soon.textContent = "the calendar is taking a while, use the button";
+      box.remove();
+    }, 15000);
+    f.addEventListener('load', () => { clearTimeout(fail); card.classList.add('loaded'); });
   }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
