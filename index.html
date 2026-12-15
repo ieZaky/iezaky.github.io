@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215l" />
+  <link rel="stylesheet" href="css/style.css?v=20261215n" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
 </head>
@@ -284,14 +284,20 @@
         <div class="process__head container">
           <p class="eyebrow"><span class="eyebrow__n mono">04</span>How I work</p>
           <h2 class="section__title">My <em class="serif">pipeline.</em></h2>
+          <div class="process__ctrl">
+            <span class="process__hint mono">drag or swipe →</span>
+            <button class="process__btn" id="procPrev" type="button" aria-label="Previous step">←</button>
+            <button class="process__btn" id="procNext" type="button" aria-label="Next step">→</button>
+          </div>
         </div>
-        <div class="process__track" id="processTrack">
+        <div class="process__track" id="processTrack" tabindex="0" aria-label="Steps of my pipeline, scroll sideways">
           <article class="step"><span class="step__n mono">step 1</span><h3>Read the requirement</h3><p>Turn BRDs (Arabic or English) into traceable test cases, with boundaries, negative paths and roles mapped up front.</p><code class="mono">trace(BRD) → TC-001, TC-002, …</code></article>
           <article class="step step--hl"><span class="step__n mono">step 2</span><h3>Design with AI, review as a human</h3><p>Generate draft cases and test data with ChatGPT or Claude, then cut, fix and own every one.</p><code class="mono">ai.draft() → human.review()</code></article>
           <article class="step"><span class="step__n mono">step 3</span><h3>Automate the boring part</h3><p>Data-driven Java and TypeScript suites: REST Assured for APIs, Selenium, Playwright or Cypress for the UI.</p><code class="mono">expect(res).toMatchSchema(user)</code></article>
           <article class="step"><span class="step__n mono">step 4</span><h3>Run it on every build</h3><p>Regression in the CI/CD pipeline, so a build gets a verdict in minutes, not the next morning.</p><code class="mono">on: push → regression ✓ 20m</code></article>
           <article class="step"><span class="step__n mono">step 5</span><h3>Report what matters</h3><p>Clear defects with steps, evidence and root cause, so developers fix fast and nothing slips into production.</p><code class="mono">status: release approved</code></article>
         </div>
+        <div class="process__bar container" aria-hidden="true"><i id="procBar"></i></div>
       </div>
     </section>
 
@@ -302,8 +308,15 @@
           <p class="eyebrow"><span class="eyebrow__n mono">05</span>Skills and tools</p>
           <h2 class="section__title split-lines">What's in my <em class="serif">toolbox.</em></h2>
         </div>
-        <div class="tabs" role="tablist" aria-label="Skill groups" id="stackTabs"></div>
-        <div class="chips" id="stackChips" aria-live="polite"></div>
+        <div class="kit" id="stackKit">
+          <article class="kit__card kit__card--lead"><header class="kit__head"><span class="kit__n mono">01</span><h3 class="kit__name">Automation</h3><span class="kit__count mono">7</span></header><ul class="kit__list"><li>Java</li><li>Selenium WebDriver</li><li>REST Assured</li><li>TestNG</li><li>SHAFT Engine</li><li>Data-driven tests</li><li>Framework design</li></ul></article>
+          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">02</span><h3 class="kit__name">Web</h3><span class="kit__count mono">5</span></header><ul class="kit__list"><li>Playwright</li><li>Cypress</li><li>TypeScript</li><li>JavaScript</li><li>Cross-browser</li></ul></article>
+          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">03</span><h3 class="kit__name">API</h3><span class="kit__count mono">6</span></header><ul class="kit__list"><li>Postman</li><li>REST APIs</li><li>JSON schema</li><li>Contract testing</li><li>Negative paths</li><li>Backend data checks</li></ul></article>
+          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">04</span><h3 class="kit__name">AI-assisted</h3><span class="kit__count mono">5</span></header><ul class="kit__list"><li>ChatGPT</li><li>Claude</li><li>AI test design</li><li>AI test data</li><li>Failure triage</li></ul></article>
+          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">05</span><h3 class="kit__name">Perf &amp; security</h3><span class="kit__count mono">6</span></header><ul class="kit__list"><li>JMeter</li><li>Lighthouse</li><li>Load testing</li><li>JWT</li><li>OAuth</li><li>RBAC</li></ul></article>
+          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">06</span><h3 class="kit__name">CI/CD &amp; process</h3><span class="kit__count mono">6</span></header><ul class="kit__list"><li>Git</li><li>GitHub Actions</li><li>CI/CD pipelines</li><li>Jira</li><li>Agile / Scrum</li><li>Root cause analysis</li></ul></article>
+          <article class="kit__card"><header class="kit__head"><span class="kit__n mono">07</span><h3 class="kit__name">Mobile &amp; more</h3><span class="kit__count mono">7</span></header><ul class="kit__list"><li>Appium<small>working knowledge</small></li><li>Maestro<small>working knowledge</small></li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Temenos T24</li></ul></article>
+        </div>
         <p class="stack__langs mono">Arabic (native) · English (fluent) · French (basic) &nbsp;/&nbsp; B.Sc. Computer Science, Cairo University</p>
       </div>
     </section>
@@ -316,30 +329,35 @@
           <h2 class="section__title split-lines">What I can do <em class="serif">for you.</em></h2>
           <p class="services__lead reveal-up">Freelance and contract work alongside full-time roles: testing, automation, performance, and websites built to the same standard.</p>
         </div>
-        <div class="svc bento">
-          <article class="svc__item bx bx--auto spot" aria-label="Test automation">
-            <span class="svc__num mono">01</span>
-            <div class="bx__text">
-              <h3>Test automation</h3>
-              <p>A Java or TypeScript framework with Playwright, Selenium or Cypress: clean page objects, readable reports, and a suite your team can keep growing.</p>
-              <p class="bx__tools mono">Playwright · Selenium · Cypress · SHAFT · TestNG</p>
-            </div>
-            <div class="bx__demo demo-run mono" aria-hidden="true">
+        <div class="sx" id="svcList">
+          <article class="sx__item is-on" data-i="0">
+            <button class="sx__row" type="button" aria-expanded="true" aria-controls="sxp1">
+              <span class="sx__n mono">01</span><span class="sx__t">Test automation</span><span class="sx__tag mono">Playwright · Selenium · Cypress</span><span class="sx__go" aria-hidden="true">→</span>
+            </button>
+            <div class="sx__panel" id="sxp1" role="region" aria-label="Test automation">
+              <div class="sx__clip"><div class="sx__inner">
+                <span class="sx__ghost" aria-hidden="true">01</span>
+                <div class="sx__screen sx__screen--dark"><div class="bx__demo demo-run mono" aria-hidden="true">
               <span><i>✓</i> login.spec.ts <em>0.8s</em></span>
               <span><i>✓</i> checkout.spec.ts <em>2.1s</em></span>
               <span><i>✓</i> search.spec.ts <em>1.2s</em></span>
               <span><i>✓</i> profile.spec.ts <em>0.6s</em></span>
               <span class="demo-run__sum">4 passed</span>
+            </div></div>
+                <h3>Test automation</h3>
+                <p>A Java or TypeScript framework with Playwright, Selenium or Cypress: clean page objects, readable reports, and a suite your team can keep growing.</p>
+                <p class="sx__tools mono">Playwright · Selenium · Cypress · SHAFT · TestNG</p>
+              </div></div>
             </div>
           </article>
-          <article class="svc__item bx bx--perf spot" aria-label="Performance testing with JMeter">
-            <span class="svc__num mono">02</span>
-            <div class="bx__text">
-              <h3>Performance testing with JMeter</h3>
-              <p>Load, stress and soak tests that show how your product holds up when real traffic arrives, with the slow spots called out in plain words and a fix list your developers can act on.</p>
-              <p class="bx__tools mono">JMeter · Lighthouse · CI runs</p>
-            </div>
-            <div class="bx__demo demo-load" aria-hidden="true">
+          <article class="sx__item" data-i="1">
+            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp2">
+              <span class="sx__n mono">02</span><span class="sx__t">Performance testing with JMeter</span><span class="sx__tag mono">JMeter · load and stress</span><span class="sx__go" aria-hidden="true">→</span>
+            </button>
+            <div class="sx__panel" id="sxp2" role="region" aria-label="Performance testing with JMeter">
+              <div class="sx__clip"><div class="sx__inner">
+                <span class="sx__ghost" aria-hidden="true">02</span>
+                <div class="sx__screen sx__screen--dark"><div class="bx__demo demo-load" aria-hidden="true">
               <span class="demo-load__label mono">sample report · response time as users ramp up</span>
               <svg viewBox="0 0 300 120" preserveAspectRatio="none">
                 <path class="demo-load__users" d="M0 110 L60 90 L120 62 L180 40 L240 26 L300 22"/>
@@ -347,48 +365,73 @@
                 <line class="demo-load__sla" x1="0" y1="56" x2="300" y2="56"/>
               </svg>
               <span class="demo-load__keys mono"><b class="k1">response time</b><b class="k2">virtual users</b><b class="k3">your target</b></span>
+            </div></div>
+                <h3>Performance testing with JMeter</h3>
+                <p>Load, stress and soak tests that show how your product holds up when real traffic arrives, with the slow spots called out in plain words and a fix list your developers can act on.</p>
+                <p class="sx__tools mono">JMeter · Lighthouse · CI runs</p>
+              </div></div>
             </div>
           </article>
-          <article class="svc__item bx spot" aria-label="API testing">
-            <span class="svc__num mono">03</span>
-            <div class="bx__text">
-              <h3>API testing</h3>
-              <p>REST Assured and Postman checks for contracts, auth, roles and edge cases, running on every build.</p>
-            </div>
-            <div class="bx__demo demo-api mono" aria-hidden="true">
+          <article class="sx__item" data-i="2">
+            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp3">
+              <span class="sx__n mono">03</span><span class="sx__t">API testing</span><span class="sx__tag mono">REST Assured · Postman</span><span class="sx__go" aria-hidden="true">→</span>
+            </button>
+            <div class="sx__panel" id="sxp3" role="region" aria-label="API testing">
+              <div class="sx__clip"><div class="sx__inner">
+                <span class="sx__ghost" aria-hidden="true">03</span>
+                <div class="sx__screen"><div class="bx__demo demo-api mono" aria-hidden="true">
               <span><b class="get">GET</b> /users/42 <i>200</i></span>
               <span><b class="post">POST</b> /orders <i>201</i></span>
               <span><b class="del">DELETE</b> /orders/7 <i class="bad">403</i></span>
+            </div></div>
+                <h3>API testing</h3>
+                <p>REST Assured and Postman checks for contracts, auth, roles and edge cases, running on every build.</p>
+              </div></div>
             </div>
           </article>
-          <article class="svc__item bx spot" aria-label="Manual and mobile testing">
-            <span class="svc__num mono">04</span>
-            <div class="bx__text">
-              <h3>Manual, mobile and cross-browser</h3>
-              <p>Exploratory sessions and regression across browsers and real devices, with bugs reported so they get fixed fast.</p>
+          <article class="sx__item" data-i="3">
+            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp4">
+              <span class="sx__n mono">04</span><span class="sx__t">Manual, mobile and cross-browser</span><span class="sx__tag mono">Real devices · every browser</span><span class="sx__go" aria-hidden="true">→</span>
+            </button>
+            <div class="sx__panel" id="sxp4" role="region" aria-label="Manual and mobile testing">
+              <div class="sx__clip"><div class="sx__inner">
+                <span class="sx__ghost" aria-hidden="true">04</span>
+                <div class="sx__screen"><div class="bx__demo demo-dev" aria-hidden="true"><i></i><i></i><i></i></div></div>
+                <h3>Manual, mobile and cross-browser</h3>
+                <p>Exploratory sessions and regression across browsers and real devices, with bugs reported so they get fixed fast.</p>
+              </div></div>
             </div>
-            <div class="bx__demo demo-dev" aria-hidden="true"><i></i><i></i><i></i></div>
           </article>
-          <article class="svc__item bx bx--ci spot" aria-label="CI quality gates">
-            <span class="svc__num mono">05</span>
-            <div class="bx__text">
-              <h3>CI quality gates</h3>
-              <p>Tests wired into GitHub Actions or your pipeline, so a red build stops a bad release before users see it.</p>
+          <article class="sx__item" data-i="4">
+            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp5">
+              <span class="sx__n mono">05</span><span class="sx__t">CI quality gates</span><span class="sx__tag mono">GitHub Actions · release gates</span><span class="sx__go" aria-hidden="true">→</span>
+            </button>
+            <div class="sx__panel" id="sxp5" role="region" aria-label="CI quality gates">
+              <div class="sx__clip"><div class="sx__inner">
+                <span class="sx__ghost" aria-hidden="true">05</span>
+                <div class="sx__screen"><div class="bx__demo demo-ci mono" aria-hidden="true"><span>build</span><b></b><span>test</span><b></b><span>ship</span></div></div>
+                <h3>CI quality gates</h3>
+                <p>Tests wired into GitHub Actions or your pipeline, so a red build stops a bad release before users see it.</p>
+              </div></div>
             </div>
-            <div class="bx__demo demo-ci mono" aria-hidden="true"><span>build</span><b></b><span>test</span><b></b><span>ship</span></div>
           </article>
-          <article class="svc__item bx bx--web spot" aria-label="Website design and build">
-            <span class="svc__num mono">06</span>
-            <div class="bx__text">
-              <h3>Websites that feel alive</h3>
-              <p>I design and build fast, animated websites like the one you're exploring right now: portfolios, product pages and landing pages, tested before they ship.</p>
-              <p class="bx__tools mono">design · animation · responsive · tested</p>
-              <a class="bx__link" href="#top">You're looking at an example ↑</a>
-            </div>
-            <div class="bx__demo demo-web" aria-hidden="true">
+          <article class="sx__item" data-i="5">
+            <button class="sx__row" type="button" aria-expanded="false" aria-controls="sxp6">
+              <span class="sx__n mono">06</span><span class="sx__t">Websites that feel alive</span><span class="sx__tag mono">Design · build · test</span><span class="sx__go" aria-hidden="true">→</span>
+            </button>
+            <div class="sx__panel" id="sxp6" role="region" aria-label="Website design and build">
+              <div class="sx__clip"><div class="sx__inner">
+                <span class="sx__ghost" aria-hidden="true">06</span>
+                <div class="sx__screen"><div class="bx__demo demo-web" aria-hidden="true">
               <span class="demo-web__bar"><i></i><i></i><i></i></span>
               <span class="demo-web__h"></span><span class="demo-web__p"></span><span class="demo-web__p demo-web__p--s"></span>
               <span class="demo-web__row"><b></b><b></b><b></b></span>
+            </div></div>
+                <h3>Websites that feel alive</h3>
+                <p>I design and build fast, animated websites like the one you're exploring right now: portfolios, product pages and landing pages, tested before they ship.</p>
+                <p class="sx__tools mono">design · animation · responsive · tested</p>
+                <a class="sx__link" href="#top">You're looking at an example ↑</a>
+              </div></div>
             </div>
           </article>
         </div>
@@ -647,8 +690,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215l"></script>
-  <script src="js/book.js?v=20261215l" defer></script>
-  <script src="js/main.js?v=20261215l" defer></script>
+  <script type="module" src="js/glade.js?v=20261215n"></script>
+  <script src="js/book.js?v=20261215n" defer></script>
+  <script src="js/main.js?v=20261215n" defer></script>
 </body>
 </html>

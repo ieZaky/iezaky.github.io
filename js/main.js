@@ -140,7 +140,7 @@
       if (rvIO) rvIO.observe(el); else el.classList.add('in', 'lit');
     };
     $$('.reveal-up').forEach(el => { if (!el.closest('.hero')) reveal(el); });
-    [['.cards', '.card'], ['.showgrid', '.show__item'], ['.stats', '.stat'], ['.svc', '.svc__item'], ['.links', '.link']].forEach(([wrap, item]) => {
+    [['.cards', '.card'], ['.stats', '.stat'], ['.sx', '.sx__row'], ['.kit', '.kit__card'], ['.links', '.link']].forEach(([wrap, item]) => {
       const w = $(wrap); if (!w) return;
       w.querySelectorAll(item).forEach((el, i) => reveal(el, i % 3));
     });
@@ -169,20 +169,8 @@
       let shown = 1;
       gsap.ticker.add(() => { skew *= 0.9; if (Math.abs(skew) < 0.02) skew = 0; if (skew === shown) return; shown = skew; band.style.transform = `rotate(-2deg) scale(1.04) skewX(${skew.toFixed(2)}deg)`; });
     }
-    // horizontal pinned process (desktop)
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 761px)', () => {
-      const track = $('#processTrack');
-      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      const tween = gsap.to(track, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: '#process', start: 'top top', end: () => '+=' + dist(), pin: '.process__pin', scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 }
-      });
-      return () => tween.kill();
-    });
-    mm.add('(max-width: 760px)', () => {
-      $$('.step').forEach(st => reveal(st));
-    });
+    $$('.step').forEach(st => reveal(st));
     // hero parallax out
     mm.add('(min-width: 761px)', () => {
       const a = gsap.to('.hero__copy', { yPercent: -14, opacity: 0.35, ease: 'none', force3D: true, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.4 } });
@@ -399,40 +387,97 @@
     });
   }
 
-  /* ---------------- stack tabs ---------------- */
-  const STACK = {
-    'Automation': ['Java', 'Selenium WebDriver', 'REST Assured', 'TestNG', 'SHAFT Engine', 'Data-driven tests', 'Framework design'],
-    'Web': ['Playwright', 'Cypress', 'TypeScript', 'JavaScript', 'Cross-browser'],
-    'API': ['Postman', 'REST APIs', 'JSON schema', 'Contract testing', 'Negative paths', 'Backend data checks'],
-    'AI-assisted': ['ChatGPT', 'Claude', 'AI test design', 'AI test data', 'Failure triage'],
-    'Perf & security': ['JMeter', 'Lighthouse', 'Load testing', 'JWT', 'OAuth', 'RBAC'],
-    'CI/CD & process': ['Git', 'GitHub Actions', 'CI/CD pipelines', 'Jira', 'Agile / Scrum', 'Root cause analysis'],
-    'Mobile & more': [['Appium', 'working knowledge'], ['Maestro', 'working knowledge'], 'React', 'Node.js', 'Express', 'MongoDB', 'Temenos T24'],
-  };
-  const tabs = $('#stackTabs'), chips = $('#stackChips');
-  function showGroup(name, animate) {
-    $$('.tab', tabs).forEach(b => b.setAttribute('aria-selected', String(b.dataset.g === name)));
-    chips.innerHTML = '';
-    STACK[name].forEach(item => {
-      const c = document.createElement('span');
-      c.className = 'chip';
-      if (Array.isArray(item)) c.innerHTML = `${item[0]}<small>${item[1]}</small>`;
-      else c.textContent = item;
-      chips.appendChild(c);
+  /* ---------------- pipeline: swipe, drag, buttons ---------------- */
+  const pTrack = $('#processTrack');
+  if (pTrack) {
+    const pPrev = $('#procPrev'), pNext = $('#procNext'), pBar = $('#procBar');
+    const stepW = () => { const st = pTrack.querySelector('.step'); return st ? st.getBoundingClientRect().width + 20 : 320; };
+    const pUpd = () => {
+      const max = pTrack.scrollWidth - pTrack.clientWidth;
+      const p = max > 0 ? pTrack.scrollLeft / max : 1;
+      if (pBar) pBar.style.transform = `scaleX(${Math.max(0.1, p).toFixed(3)})`;
+      if (pPrev) pPrev.disabled = pTrack.scrollLeft < 4;
+      if (pNext) pNext.disabled = pTrack.scrollLeft > max - 4;
+    };
+    let pRaf = 0;
+    pTrack.addEventListener('scroll', () => { if (!pRaf) pRaf = requestAnimationFrame(() => { pRaf = 0; pUpd(); }); }, { passive: true });
+    window.addEventListener('resize', pUpd, { passive: true });
+    pUpd();
+    const go = d => pTrack.scrollBy({ left: d * stepW(), behavior: reduce ? 'auto' : 'smooth' });
+    pPrev && pPrev.addEventListener('click', () => go(-1));
+    pNext && pNext.addEventListener('click', () => go(1));
+    pTrack.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     });
-    if (animate && window.gsap && !reduce) window.gsap.from(chips.children, { y: 30, opacity: 0, scale: 0.92, duration: 0.6, ease: 'back.out(1.7)', stagger: 0.04 });
+    // mouse drag (touch and trackpads scroll natively)
+    let dragOn = false, dragX = 0, dragL = 0, dragMoved = false, lastX = 0, lastT = 0, vel = 0;
+    pTrack.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragOn = true; dragMoved = false; dragX = lastX = e.clientX; lastT = performance.now(); vel = 0; dragL = pTrack.scrollLeft;
+      pTrack.classList.add('is-drag');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!dragOn) return;
+      const dx = e.clientX - dragX;
+      if (Math.abs(dx) > 4) dragMoved = true;
+      const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+      pTrack.scrollLeft = dragL - dx;
+    }, { passive: true });
+    window.addEventListener('pointerup', () => {
+      if (!dragOn) return;
+      dragOn = false;
+      const w = stepW();
+      const target = Math.round((pTrack.scrollLeft - vel * 220) / w) * w;
+      pTrack.classList.remove('is-drag');
+      pTrack.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    pTrack.addEventListener('click', e => { if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; } }, true);
+    pTrack.addEventListener('dragstart', e => e.preventDefault());
   }
-  Object.keys(STACK).forEach((name, i) => {
-    const b = document.createElement('button');
-    b.className = 'tab'; b.type = 'button'; b.role = 'tab'; b.dataset.g = name; b.textContent = name;
-    b.setAttribute('data-loc', `getByRole('tab', { name: '${name}' })`);
-    b.addEventListener('click', () => showGroup(name, true));
-    tabs.appendChild(b);
-  });
-  showGroup('Automation', false);
-  if ('IntersectionObserver' in window) {
-    const o = new IntersectionObserver(([en]) => { if (en.isIntersecting) { showGroup($('.tab[aria-selected="true"]', tabs).dataset.g, true); o.disconnect(); } }, { threshold: 0.3 });
-    o.observe(chips);
+
+  /* ---------------- services: interactive list ---------------- */
+  const sxList = $('#svcList');
+  if (sxList) {
+    const sxItems = $$('.sx__item', sxList);
+    const wide = window.matchMedia('(min-width: 901px)');
+    const canHover = window.matchMedia('(hover: hover)');
+    let sxCur = 0, sxTimer = 0, sxUser = false, sxSeen = false, sxVisible = false, sxHover = false;
+    const TICK = 6000;
+    const sxRestart = () => {
+      clearTimeout(sxTimer);
+      sxList.classList.remove('is-ticking');
+      if (sxUser || !sxVisible || !wide.matches || sxHover || reduce) return;
+      void sxList.offsetWidth;
+      sxList.classList.add('is-ticking');
+      sxTimer = setTimeout(() => sxSet((sxCur + 1) % sxItems.length), TICK);
+    };
+    function sxSet(i, fromUser) {
+      if (fromUser) sxUser = true;
+      const closing = !wide.matches && fromUser && i === sxCur && sxItems[i].classList.contains('is-on');
+      sxCur = i;
+      sxItems.forEach((it, k) => {
+        const on = k === i && !closing;
+        it.classList.toggle('is-on', on);
+        $('.sx__row', it).setAttribute('aria-expanded', String(on));
+        $('.sx__panel', it).classList.toggle('in', on && sxSeen);
+      });
+      sxRestart();
+    }
+    sxItems.forEach((it, k) => {
+      const row = $('.sx__row', it);
+      row.addEventListener('click', () => sxSet(k, true));
+      row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && wide.matches && canHover.matches && k !== sxCur) sxSet(k, true); });
+    });
+    sxList.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { sxHover = true; sxRestart(); } });
+    sxList.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { sxHover = false; sxRestart(); } });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => {
+        sxVisible = en.isIntersecting;
+        if (sxVisible && !sxSeen) { sxSeen = true; sxSet(sxCur); } else sxRestart();
+      }, { threshold: 0.25 }).observe(sxList);
+    } else { sxSeen = true; sxSet(0); }
+    if (wide.addEventListener) wide.addEventListener('change', sxRestart);
   }
 
   /* ---------------- hidden bugs easter egg ---------------- */
