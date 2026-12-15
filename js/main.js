@@ -112,7 +112,7 @@
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.from('.hero__title .char', { yPercent: 120, rotate: 8, duration: 1.1, stagger: 0.028 }, 0.05)
       .to('.hero .reveal-up', { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.45)
-      .from('.nav', { y: -80, opacity: 0, duration: 1 }, 0.2)
+      .from('.nav', { opacity: 0, duration: 0.8, ease: 'power2.out', clearProps: 'opacity' }, 0.2)
       .add(() => { const g = $('.glitch'); g && g.classList.add('zap'); setTimeout(() => g && g.classList.remove('zap'), 450); }, 1.2);
     setupScroll();
   }
