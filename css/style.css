@@ -1014,10 +1014,10 @@ a.past__item:hover .arrow { display: inline-block; transform: translate(2px, -2p
 .showcase__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
 .showcase__head .eyebrow { margin: 0; }
 .showcase__filter { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .12); }
-.show__chip { font: 600 13px var(--f-sans, inherit); color: var(--white); background: transparent; border: 0; padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background .3s, color .3s; }
+.show__chip { font: 600 13px var(--f-display); color: var(--white); background: transparent; border: 0; padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background .3s, color .3s; }
 .show__chip:hover { background: rgba(255, 255, 255, .14); }
 .show__chip.is-on { background: var(--white); color: var(--blue); }
-.show { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.showgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
 .show__item { --c: hsl(var(--h) 85% 58%); --c2: hsl(calc(var(--h) + 40) 90% 66%); position: relative; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--white); color: var(--ink); box-shadow: 0 26px 50px -30px rgba(5, 10, 80, .7); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .show__item:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -30px rgba(5, 10, 80, .85); }
 .show__item[hidden] { display: none; }
@@ -1093,3 +1093,6 @@ a.past__item:hover .arrow { display: inline-block; transform: translate(2px, -2p
 
 /* game loads on demand */
 .is-loading .menu__item--main { animation: coinBlink .6s steps(1) infinite; }
+.card__title { font-size: clamp(26px, 2.1vw, 34px); overflow-wrap: break-word; hyphens: auto; }
+.toast { opacity: 0; visibility: hidden; transform: translate(-50%, calc(100% + 40px)); transition: transform .5s var(--ease), opacity .3s, visibility 0s .5s; }
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: transform .5s var(--ease), opacity .3s, visibility 0s; }

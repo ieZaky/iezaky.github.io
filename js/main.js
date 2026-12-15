@@ -140,7 +140,7 @@
       if (rvIO) rvIO.observe(el); else el.classList.add('in', 'lit');
     };
     $$('.reveal-up').forEach(el => { if (!el.closest('.hero')) reveal(el); });
-    [['.cards', '.card'], ['.show', '.show__item'], ['.stats', '.stat'], ['.svc', '.svc__item'], ['.links', '.link']].forEach(([wrap, item]) => {
+    [['.cards', '.card'], ['.showgrid', '.show__item'], ['.stats', '.stat'], ['.svc', '.svc__item'], ['.links', '.link']].forEach(([wrap, item]) => {
       const w = $(wrap); if (!w) return;
       w.querySelectorAll(item).forEach((el, i) => reveal(el, i % 3));
     });
@@ -216,7 +216,7 @@
         if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['work', 'experience', 'stack', 'play'].forEach(id => { const s = document.getElementById(id); s && io.observe(s); });
+    ['about', 'work', 'experience', 'stack', 'services', 'play'].forEach(id => { const s = document.getElementById(id); s && io.observe(s); });
   }
 
   /* ---------------- test runner ---------------- */
