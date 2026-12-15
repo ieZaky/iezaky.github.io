@@ -772,8 +772,13 @@ export function createGlade(THREE, o) {
   function say(b, text, life) { hooks.label({ text, cls: 'say', life, pos: () => b.m.g.position.clone().add(new V3(0, 0.75, 0)), alive: () => bugs.includes(b) && b.state !== 'caught' }); }
   const lerpAngle = (a, b, k) => { let d = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI; if (d < -Math.PI) d += Math.PI * 2; return a + d * k; };
 
+  // when the wizard takes to the sky, the swarm rises with them (each bug a little differently)
+  let skyLift = 0;
+  const liftOf = b => b.type === 'gold' ? 0.45 : b.type === 'feature' ? 0.85 : 0.82 + ((b.seed * 7.13) % 1) * 0.2;
   function updateBugs(dt) {
     const pp = P.pos;
+    const liftT = P.fly ? Math.max(0, Math.min(7.5, pp.y - H(pp.x, pp.z) - 1.2)) : 0;
+    skyLift += (liftT - skyLift) * (1 - Math.exp(-dt * (liftT > skyLift ? 1.5 : 0.9)));
     for (let i = bugs.length - 1; i >= 0; i--) {
       const b = bugs[i], T = TYPES[b.type], g = b.m.g;
       b.age += dt; b.ph += dt; b.cool -= dt;
@@ -805,7 +810,7 @@ export function createGlade(THREE, o) {
       let speed = T.speed * (S.running ? 1 + S.t / 150 : 0.7);
       const dx = b.p.x - pp.x, dz = b.p.z - pp.z, dist = Math.hypot(dx, dz);
       if (b.state === 'roam' && S.running && b.age > b.life) {
-        b.state = 'leave'; const a = Math.atan2(b.p.z, b.p.x); b.t.set(Math.cos(a) * 2.5, 0, Math.sin(a) * 2.5); continue;
+        b.p.y += skyLift * liftOf(b); b.state = 'leave'; const a = Math.atan2(b.p.z, b.p.x); b.t.set(Math.cos(a) * 2.5, 0, Math.sin(a) * 2.5); continue;
       }
       if ((b.state === 'roam' || b.state === 'enter') && S.running) {
         if (b.type === 'fast' && dist < 5.5) {
@@ -830,7 +835,7 @@ export function createGlade(THREE, o) {
           g.rotation.y = lerpAngle(g.rotation.y, Math.atan2(v.x, v.z), Math.min(1, dt * 6));
         }
       }
-      g.position.set(b.p.x, b.p.y + Math.sin(b.ph * 3) * 0.12, b.p.z);
+      g.position.set(b.p.x, b.p.y + skyLift * liftOf(b) + Math.sin(b.ph * 3) * 0.12, b.p.z);
       b.m.glow.material.opacity = (b.type === 'gold' ? 0.75 : 0.45) + Math.sin(b.ph * 5) * 0.15;
       if (b.type === 'gold' && rand() < dt * 10) emit(g.position, 0xffe27a, 1, { speed: 0.6, life: 0.7, size: 0.16, g: -1 });
     }
@@ -866,7 +871,7 @@ export function createGlade(THREE, o) {
     for (const b of hits) {
       const T = TYPES[b.type], at = b.m.g.position.clone();
       if (b.type === 'feature') {
-        S.score += T.pts; S.netted++; S.combo = 0; P.dizzy = 1.1; b.state = 'freed'; b.k = 0;
+        S.score += T.pts; S.netted++; S.combo = 0; P.dizzy = 1.1; b.p.copy(b.m.g.position); b.state = 'freed'; b.k = 0;
         emit(at, 0xff8fd0, 16, { speed: 3 }); hooks.sound('bad'); hooks.shake(); shake = 0.35;
         hooks.label({ text: "−20 · that's a feature", cls: 'pop bad', life: 1.2, pos: () => at.clone().add(new V3(0, 0.6, 0)), rise: true });
         continue;

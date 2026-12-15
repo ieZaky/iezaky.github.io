@@ -305,19 +305,37 @@
   if (finePointer && !reduce) {
     document.documentElement.classList.add('has-cursor');
     const cur = $('.cursor'), dot = $('.cursor__dot'), ring = $('.cursor__ring');
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-    window.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
-    const loop = () => {
-      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-      dot.style.transform = `translate(${x}px, ${y}px) translate(-50%,-50%)`;
-      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
-      requestAnimationFrame(loop);
+    // the dot sits exactly on the pointer; the lens eases after it at a steady, frame-rate independent pace
+    let x = -100, y = -100, rx = x, ry = y, sc = 1, seen = false, last = performance.now(), raf = 0, down = false;
+    const target = () => (cur.classList.contains('is-link') ? 1.75 : cur.classList.contains('is-game') ? 0.4 : 1) * (down ? 0.82 : 1);
+    const frame = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const k = 1 - Math.exp(-dt * 16), ks = 1 - Math.exp(-dt * 12);
+      rx += (x - rx) * k; ry += (y - ry) * k; sc += (target() - sc) * ks;
+      dot.style.transform = `translate3d(${x - 3}px, ${y - 3}px, 0)`;
+      ring.style.transform = `translate3d(${rx - 18}px, ${ry - 18}px, 0) scale(${sc.toFixed(3)})`;
+      // stop the loop once everything has settled, so an idle page costs nothing
+      if (Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(target() - sc) > 0.05) raf = requestAnimationFrame(frame);
+      else raf = 0;
     };
-    loop();
+    const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      if (!seen) { seen = true; rx = x; ry = y; cur.classList.add('on'); }
+      kick();
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+    document.addEventListener('mouseenter', () => { if (seen) cur.classList.add('on'); });
+    window.addEventListener('blur', () => cur.classList.remove('on'));
+    window.addEventListener('pointerdown', () => { down = true; kick(); }, { passive: true });
+    window.addEventListener('pointerup', () => { down = false; kick(); }, { passive: true });
     document.addEventListener('pointerover', e => {
       const t = e.target;
-      cur.classList.toggle('is-link', !!t.closest('a, button, .chip, .tab, .hidden-bug'));
+      cur.classList.toggle('is-link', !!t.closest('a, button, .chip, .tab, .hidden-bug, .link, [role="button"]'));
       cur.classList.toggle('is-game', !!t.closest('#gCanvas'));
+      cur.classList.toggle('is-text', !!t.closest('input, textarea, [contenteditable]'));
+      kick();
     });
   }
   function placeInspector(el) {

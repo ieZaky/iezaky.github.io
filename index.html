@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Islam Zaky · Senior QA Automation Engineer (SDET)</title>
+  <title>Islam Zaky · Portfolio · Senior QA Automation Engineer (SDET)</title>
   <meta name="description" content="Islam Zaky, Senior QA Automation Engineer (SDET) in Riyadh. Six years automating web, API and mobile testing with Java, Selenium, REST Assured, Playwright and Cypress." />
   <meta name="theme-color" content="#2b3cff" />
   <link rel="canonical" href="https://iezaky.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Islam Zaky · Senior QA Automation Engineer" />
+  <meta property="og:title" content="Islam Zaky · Portfolio · Senior QA Automation Engineer" />
   <meta property="og:description" content="I break things on purpose, so your users never do. Test automation for web, API and mobile." />
   <meta property="og:url" content="https://iezaky.github.io/" />
   <meta property="og:image" content="https://iezaky.github.io/assets/og.png" />
@@ -16,8 +16,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215b" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261215c" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
 </head>
@@ -41,14 +41,15 @@
 
   <header class="nav" id="nav">
     <a href="#top" class="nav__logo" data-loc="getByRole('link', { name: 'Home' })" aria-label="Islam Zaky, home">
-      <span class="nav__mark mono" aria-hidden="true">IZ</span><span class="nav__name">Islam Zaky</span><span class="nav__status"><i></i>all tests passing</span>
+      <span class="nav__mark mono" aria-hidden="true">IZ</span><span class="nav__name">Islam Zaky</span><span class="nav__status"><i></i>portfolio · open to work</span>
     </a>
     <nav class="nav__links" aria-label="Main">
+      <a href="#about" data-loc="getByRole('link', { name: 'About' })">About</a>
       <a href="#work" data-loc="getByRole('link', { name: 'Work' })">Work</a>
       <a href="#experience" data-loc="getByRole('link', { name: 'Experience' })">Experience</a>
-      <a href="#stack" data-loc="getByRole('link', { name: 'Stack' })">Stack</a>
+      <a href="#stack" data-loc="getByRole('link', { name: 'Skills' })">Skills</a>
       <a href="#services" data-loc="getByRole('link', { name: 'Services' })">Services</a>
-      <a href="#play" data-loc="getByRole('link', { name: 'Play' })">Play</a>
+      <a href="#play" data-loc="getByRole('link', { name: 'Game' })">Game</a>
     </nav>
     <div class="nav__right">
       <button class="nav__bugs" id="bugCounter" type="button" title="Hidden bugs on this page" data-loc="getByTestId('bug-counter')">
@@ -64,18 +65,19 @@
     <section class="hero" id="hero">
       <div class="hero__inner">
         <div class="hero__copy">
-          <p class="hero__name reveal-up"><span class="hero__hi mono">hello, I'm</span> <span class="hero__who">Islam Zaky</span></p>
+          <p class="hero__name reveal-up"><span class="hero__hi mono">the portfolio of</span> <span class="hero__who">Islam Zaky</span></p>
           <p class="eyebrow reveal-up">Senior QA Automation Engineer · SDET · Riyadh</p>
           <h1 class="hero__title" data-loc="getByRole('heading', { level: 1 })">
             <span class="line"><span class="word split">I</span> <span class="word split glitch" data-text="break">break</span></span>
             <span class="line"><span class="word split">things</span></span>
             <span class="line"><em class="serif word split">on purpose.</em></span>
           </h1>
-          <p class="hero__lead reveal-up">So your users never do. I'm <strong>Islam Zaky</strong>, and for six years I've built test automation for government, telecom, mobility and banking products: web, API and mobile.</p>
+          <p class="hero__lead reveal-up">So your users never do. I'm <strong>Islam Zaky</strong>, a QA automation engineer with six years of testing government, telecom, mobility and banking products. Below you'll find my work, my experience, my skills and how to hire me.</p>
           <div class="hero__ctas reveal-up">
             <a href="#work" class="btn magnetic" data-loc="getByRole('link', { name: 'See my work' })">See my work <span class="arrow">↘</span></a>
-            <a href="#play" class="btn btn--ghost magnetic" data-loc="getByRole('link', { name: 'Play Bug Hunt' })">Play Bug Hunt <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#bug"/></svg></a>
+            <a href="#contact" class="btn btn--ghost magnetic" data-loc="getByRole('link', { name: 'Hire me' })">Hire me <span class="arrow">→</span></a>
           </div>
+          <p class="hero__game reveal-up"><a href="#play"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#bug"/></svg>Just for fun: a short bug-hunt game about me is further down</a></p>
         </div>
 
         <div class="hero__panel">
@@ -106,6 +108,7 @@
     <!-- ============ ABOUT / NUMBERS ============ -->
     <section class="about section" id="about">
       <div class="container">
+        <p class="eyebrow"><span class="eyebrow__n mono">01</span>About me</p>
         <div class="about__grid">
           <h2 class="section__title split-lines" data-loc="getByRole('heading', { name: 'About' })">Slow manual regression in,<br /><em class="serif">fast, trusted releases</em> out.</h2>
           <div class="about__text reveal-up">
@@ -140,7 +143,7 @@
     <section class="work section" id="work">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">Selected work</p>
+          <p class="eyebrow"><span class="eyebrow__n mono">02</span>Selected work</p>
           <h2 class="section__title split-lines">Products I keep <em class="serif">green.</em></h2>
         </div>
 
@@ -199,7 +202,7 @@
     <section class="exp section" id="experience">
       <div class="container exp__grid">
         <div class="exp__aside">
-          <p class="eyebrow">Experience</p>
+          <p class="eyebrow"><span class="eyebrow__n mono">03</span>Experience</p>
           <h2 class="section__title split-lines">Where I've been <em class="serif">catching bugs.</em></h2>
           <p class="exp__note">Six years across government, telecom, mobility and core banking.</p>
         </div>
@@ -255,7 +258,7 @@
     <section class="process" id="process">
       <div class="process__pin">
         <div class="process__head container">
-          <p class="eyebrow">How a release gets to green</p>
+          <p class="eyebrow"><span class="eyebrow__n mono">04</span>How I work</p>
           <h2 class="section__title">My <em class="serif">pipeline.</em></h2>
         </div>
         <div class="process__track" id="processTrack">
@@ -272,7 +275,7 @@
     <section class="stack section" id="stack">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">Toolbox</p>
+          <p class="eyebrow"><span class="eyebrow__n mono">05</span>Skills and tools</p>
           <h2 class="section__title split-lines">What's in my <em class="serif">toolbox.</em></h2>
         </div>
         <div class="tabs" role="tablist" aria-label="Skill groups" id="stackTabs"></div>
@@ -285,7 +288,7 @@
     <section class="services section" id="services">
       <div class="container">
         <div class="section__head services__head">
-          <p class="eyebrow">Services · freelance and contract</p>
+          <p class="eyebrow"><span class="eyebrow__n mono">06</span>Services · freelance and contract</p>
           <h2 class="section__title split-lines">Need a tester who <em class="serif">ships?</em></h2>
           <p class="services__lead reveal-up">I take on freelance and contract QA work alongside full-time roles. Bring me a product that keeps breaking, a release you're nervous about, or a team that wants automation it can actually maintain.</p>
         </div>
@@ -331,9 +334,9 @@
           <div class="hire__copy">
             <p class="hire__kicker mono">how we'd work</p>
             <ol class="hire__steps">
-              <li><b>A free 30-minute call.</b> You tell me what's breaking and what a good release looks like.</li>
-              <li><b>A short written plan.</b> Scope, tools and a timeline, before any work starts.</li>
-              <li><b>Weekly progress you can see.</b> Then a handover your team can own.</li>
+              <li><span><b>A free 30-minute call.</b> You tell me what's breaking and what a good release looks like.</span></li>
+              <li><span><b>A short written plan.</b> Scope, tools and a timeline, before any work starts.</span></li>
+              <li><span><b>Weekly progress you can see.</b> Then a handover your team can own.</span></li>
             </ol>
           </div>
           <div class="hire__cta">
@@ -350,7 +353,7 @@
       <div class="container">
         <div class="section__head play__head">
           <div>
-            <p class="eyebrow">Take a break</p>
+            <p class="eyebrow"><span class="eyebrow__n mono">07</span>Just for fun · a game about me</p>
             <h2 class="section__title split-lines">Bug hunt in the glade. <em class="serif">Catch a bug, learn a fact.</em></h2>
           </div>
           <p class="play__rules">Guide a little wizard through a twilight glade and net the bugs. Every catch unlocks a fact about me: tech, work or games. Leave the <b>butterflies</b> alone, they're features. <b>Golden bugs</b> fly high, so jump twice and take the broom.</p>
@@ -386,7 +389,8 @@
             <div class="game__overlay menu" id="gStart" data-panel="main">
               <div class="menu__title">
                 <p class="hunt__kicker mono">90 seconds · one net · a glade full of bugs</p>
-                <h3 class="menu__logo"><span class="menu__logo-top">Bug Hunt</span><span class="menu__logo-sub serif">in the glade</span></h3>
+                <h3 class="menu__logo"><span class="menu__logo-top" data-text="Bug Hunt">Bug Hunt</span><span class="menu__logo-sub">in the glade</span></h3>
+                <p class="menu__coin" aria-hidden="true">press start</p>
               </div>
               <nav class="menu__list" aria-label="Game menu">
                 <button class="menu__item menu__item--main" id="gPlay" type="button" disabled>Growing the glade…</button>
@@ -463,7 +467,7 @@
     <section class="book section" id="book">
       <div class="container book__grid">
         <div class="book__copy">
-          <p class="eyebrow">Book a call</p>
+          <p class="eyebrow"><span class="eyebrow__n mono">08</span>Book a call</p>
           <h2 class="section__title split-lines">Pick a time. <em class="serif">I'll bring the questions.</em></h2>
           <p class="book__lead reveal-up">A role, a project, or a release that keeps breaking: grab a slot that suits you and we'll talk it through.</p>
           <a class="book__open" id="bookOpen" href="#book" target="_blank" rel="noopener" hidden>Open my calendar in a new tab ↗</a>
@@ -482,7 +486,7 @@
     <section class="contact section" id="contact">
       <div class="contact__aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container contact__inner">
-        <p class="eyebrow">Open to full-time roles, freelance work and relocation</p>
+        <p class="eyebrow"><span class="eyebrow__n mono">09</span>Contact · open to full-time roles, freelance work and relocation</p>
         <h2 class="contact__title split-lines">Let's ship <em class="serif">quality</em><br />together.</h2>
         <div class="contact__grid">
           <div class="links" id="contactLinks">
@@ -536,7 +540,7 @@
 
   <footer class="footer">
     <div class="container footer__row mono">
-      <span>© <span id="year">2026</span> Islam Zaky · Riyadh</span>
+      <span>© <span id="year">2026</span> Islam Zaky · portfolio · Riyadh</span>
       <span>Built by hand, tested before shipping. Known bugs: <span id="footBugs">5 hiding on this page</span></span>
       <a href="#top" data-loc="getByRole('link', { name: 'Back to top' })">back to top ↑</a>
     </div>
@@ -581,8 +585,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215b"></script>
-  <script src="js/book.js?v=20261215b" defer></script>
-  <script src="js/main.js?v=20261215b" defer></script>
+  <script type="module" src="js/glade.js?v=20261215c"></script>
+  <script src="js/book.js?v=20261215c" defer></script>
+  <script src="js/main.js?v=20261215c" defer></script>
 </body>
 </html>
