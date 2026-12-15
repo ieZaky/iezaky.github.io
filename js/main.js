@@ -145,7 +145,59 @@
       w.querySelectorAll(item).forEach((el, i) => reveal(el, i % 3));
     });
     $$('.job').forEach(j => reveal(j, 0, true));
-    $$('.tk__row').forEach((r, i) => reveal(r, i % 3, true));
+    // toolbox deck: one area in the middle, its tools below
+    const dk = $('#stackKit');
+    if (dk && dk.classList.contains('dk')) {
+      reveal(dk);
+      const slides = [...dk.querySelectorAll('.dk__slide')], lists = [...dk.querySelectorAll('.dk__list')];
+      const tabs = [...dk.querySelectorAll('.dk__tab')], tabsEl = dk.querySelector('.dk__tabs'), view = dk.querySelector('.dk__view');
+      const N = slides.length; let cur = 0;
+      const place = () => {
+        const mob = innerWidth <= 760;
+        slides.forEach((s, i) => {
+          let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+          const a = Math.abs(d);
+          const x = d * (mob ? 84 : 62), sc = a === 0 ? 1 : a === 1 ? (mob ? .84 : .78) : .6, ry = mob ? 0 : -d * 16, z = -a * 140;
+          s.style.transform = `translateX(calc(-50% + ${x}%)) translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;
+          s.style.opacity = a === 0 ? 1 : a === 1 ? .78 : 0;
+          s.style.zIndex = 10 - a;
+          s.style.pointerEvents = a > 1 ? 'none' : '';
+          s.setAttribute('aria-hidden', a ? 'true' : 'false');
+        });
+      };
+      const set = (i) => {
+        cur = (i + N) % N;
+        place();
+        slides.forEach((s, k) => s.classList.toggle('is-on', k === cur));
+        lists.forEach((l, k) => l.classList.toggle('is-on', k === cur));
+        tabs.forEach((t, k) => { t.classList.toggle('is-on', k === cur); t.classList.remove('is-run'); t.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
+        const t = tabs[cur];
+        if (!reduce) { void t.offsetWidth; t.classList.add('is-run'); }
+        if (tabsEl.scrollWidth > tabsEl.clientWidth + 2) tabsEl.scrollTo({ left: t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      };
+      tabs.forEach((t, k) => { t.setAttribute('role', 'tab'); t.addEventListener('click', () => set(k)); });
+      dk.querySelector('.dk__arrow--prev').addEventListener('click', () => set(cur - 1));
+      dk.querySelector('.dk__arrow--next').addEventListener('click', () => set(cur + 1));
+      dk.addEventListener('animationend', e => { if (e.animationName === 'dkProg') set(cur + 1); });
+      view.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); set(cur + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); set(cur - 1); }
+      });
+      let sx = null, sy = 0, st = 0;
+      view.addEventListener('pointerdown', e => { if (e.target.closest('.dk__arrow')) return; sx = e.clientX; sy = e.clientY; st = performance.now(); });
+      view.addEventListener('pointerup', e => {
+        if (sx === null) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { set(cur + (dx < 0 ? 1 : -1)); return; }
+        if (Math.abs(dx) < 8 && performance.now() - st < 600) {
+          const s = e.target.closest('.dk__slide');
+          if (s && !s.classList.contains('is-on')) set(+s.dataset.i);
+        }
+      });
+      view.addEventListener('pointercancel', () => { sx = null; });
+      let rz = 0; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(place); }, { passive: true });
+      set(0);
+    }
     // toolbox scenes only animate while the toolbox is on screen
     const kitEl = $('#stackKit');
     if (kitEl) {
