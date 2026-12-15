@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261215c" />
+  <link rel="stylesheet" href="css/style.css?v=20261215e" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done');},4500);</script>
 </head>
@@ -66,13 +66,19 @@
       <div class="hero__inner">
         <div class="hero__copy">
           <p class="hero__name reveal-up"><span class="hero__hi mono">the portfolio of</span> <span class="hero__who">Islam Zaky</span></p>
-          <p class="eyebrow reveal-up">Senior QA Automation Engineer · SDET · Riyadh</p>
           <h1 class="hero__title" data-loc="getByRole('heading', { level: 1 })">
             <span class="line"><span class="word split">I</span> <span class="word split glitch" data-text="break">break</span></span>
             <span class="line"><span class="word split">things</span></span>
             <span class="line"><em class="serif word split">on purpose.</em></span>
           </h1>
-          <p class="hero__lead reveal-up">So your users never do. I'm <strong>Islam Zaky</strong>, a QA automation engineer with six years of testing government, telecom, mobility and banking products. Below you'll find my work, my experience, my skills and how to hire me.</p>
+          <p class="hero__lead reveal-up">So your users never do.</p>
+          <dl class="facts reveal-up" aria-label="Islam Zaky at a glance">
+            <div class="facts__row"><dt class="mono">who I am</dt><dd>Senior QA Automation Engineer (SDET), based in Riyadh</dd></div>
+            <div class="facts__row"><dt class="mono">experience</dt><dd><b>6 years</b> · NHC, _VOIS (Vodafone), Nacita, ADCB</dd></div>
+            <div class="facts__row"><dt class="mono">what I do</dt><dd>Test automation, API testing, CI/CD quality gates</dd></div>
+            <div class="facts__row"><dt class="mono">main tools</dt><dd>Playwright · Selenium · Cypress · REST Assured · Java · TypeScript</dd></div>
+            <div class="facts__row"><dt class="mono">open to</dt><dd><span class="facts__live"></span>Full-time roles, freelance work, relocation</dd></div>
+          </dl>
           <div class="hero__ctas reveal-up">
             <a href="#work" class="btn magnetic" data-loc="getByRole('link', { name: 'See my work' })">See my work <span class="arrow">↘</span></a>
             <a href="#contact" class="btn btn--ghost magnetic" data-loc="getByRole('link', { name: 'Hire me' })">Hire me <span class="arrow">→</span></a>
@@ -172,26 +178,146 @@
             <ul class="tags"><li>Mobile</li><li>API</li><li>Release</li></ul>
             <div class="card__glow" aria-hidden="true"></div>
           </article>
+          <article class="card tilt" aria-label="NHC Technician app">
+            <div class="card__top"><span class="badge badge--pass mono">● passing</span><span class="mono card__date">now</span></div>
+            <h3 class="card__title">Technician app</h3>
+            <p class="card__kind mono">NHC · compound maintenance</p>
+            <p>Testing of NHC's technician app for handling maintenance in residential compounds: work orders from request to close, status updates and the APIs behind them.</p>
+            <ul class="tags"><li>Mobile</li><li>Workflows</li><li>API</li></ul>
+            <div class="card__glow" aria-hidden="true"></div>
+          </article>
         </div>
 
-        <div class="side">
-          <p class="eyebrow">After hours</p>
-          <div class="side__list">
-            <a class="side__item" href="https://github.com/ieZaky/Jarvis" target="_blank" rel="noopener" data-loc="getByRole('link', { name: 'Jarvis' })">
-              <span class="side__name">Jarvis</span>
-              <span class="side__desc">A local Windows assistant with a browser UI, English/Arabic voice input, memory, tasks and reminders.</span>
-              <span class="side__meta mono">Python · open source <span class="arrow">↗</span></span>
+        <div class="past">
+          <p class="eyebrow">Before NHC</p>
+          <div class="past__grid">
+            <a class="past__item" href="https://www.vodafone.de/" target="_blank" rel="noopener">
+              <span class="past__co mono">_VOIS · 2023 – 2024</span>
+              <span class="past__name">vodafone.de</span>
+              <span class="past__desc">Vodafone Germany's main website: shop, tariff and account journeys, automated with Selenium on SHAFT.</span>
+              <span class="past__go mono">visit <span class="arrow">↗</span></span>
             </a>
-            <div class="side__item" data-loc="getByText('TILT')">
-              <span class="side__name">TILT</span>
-              <span class="side__desc">A browser strategy board game: build on a floating island, and every building's weight tips the world.</span>
-              <span class="side__meta mono">Browser game · in development</span>
+            <div class="past__item">
+              <span class="past__co mono">_VOIS · 2023 – 2024</span>
+              <span class="past__name">Vodafone app (Germany)</span>
+              <span class="past__desc">The German Vodafone customer app: account, usage and plan journeys, plus the APIs behind them.</span>
+              <span class="past__go mono">mobile · API</span>
             </div>
-            <div class="side__item" data-loc="getByText('Deepcrown')">
-              <span class="side__name">Deepcrown</span>
-              <span class="side__desc">An underwater co-op adventure: defend your kingdom from rival raids and sea monsters with friends.</span>
-              <span class="side__meta mono">Browser game · in development</span>
+            <a class="past__item" href="https://nacitadrive.com/ar/home" target="_blank" rel="noopener">
+              <span class="past__co mono">Nacita · 2022 – 2023</span>
+              <span class="past__name">Nacita Drive</span>
+              <span class="past__desc">A rent-to-own car program for ride-hailing drivers in Egypt: the website and the customer app.</span>
+              <span class="past__go mono">visit <span class="arrow">↗</span></span>
+            </a>
+            <a class="past__item" href="https://nacitaautocare.com/" target="_blank" rel="noopener">
+              <span class="past__co mono">Nacita · 2022 – 2023</span>
+              <span class="past__name">Nacita Autocare</span>
+              <span class="past__desc">Car care online: tyres, batteries, service booking and vehicle inspection across Egypt.</span>
+              <span class="past__go mono">visit <span class="arrow">↗</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase">
+          <div class="showcase__head">
+            <p class="eyebrow">After hours · personal projects I build and test</p>
+            <div class="showcase__filter" role="group" aria-label="Filter projects">
+              <button type="button" class="show__chip is-on" data-filter="all">All</button>
+              <button type="button" class="show__chip" data-filter="game">Games</button>
+              <button type="button" class="show__chip" data-filter="tool">Tools</button>
             </div>
+          </div>
+          <div class="show">
+            <a class="show__item show__item--wide" data-kind="tool" style="--h:158" href="https://github.com/ieZaky/Jarvis" target="_blank" rel="noopener">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">J</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Tool · Python</span>
+                <span class="show__name">Jarvis</span>
+                <span class="show__desc">A local Windows assistant with a browser UI, English and Arabic voice input, memory, tasks and reminders.</span>
+                <span class="show__test"><b>What I test</b> voice commands in two languages, reminders that fire on time, memory that survives a restart.</span>
+                <span class="show__status mono">open source <span class="arrow">↗</span></span>
+              </span>
+            </a>
+            <a class="show__item" data-kind="game" style="--h:268" href="#play">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">✦</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Game · three.js</span>
+                <span class="show__name">Bug Hunt</span>
+                <span class="show__desc">The 3D wizard game further down this page: run, fly, net bugs and unlock facts about me.</span>
+                <span class="show__test"><b>What I test</b> headless runs of flying, catching and scoring before every release of this site.</span>
+                <span class="show__status mono">play it on this page <span class="arrow">↓</span></span>
+              </span>
+            </a>
+            <article class="show__item" data-kind="game" style="--h:300">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">◉</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Game · browser puzzle</span>
+                <span class="show__name">Peek Pals</span>
+                <span class="show__desc">An arcade logic puzzle: turn cute critters until every pal looks at a friend. 48 stages in 8 chapters.</span>
+                <span class="show__test"><b>What I test</b> puzzle logic, daily goals and streaks, touch controls on phones.</span>
+                <span class="show__status mono">prototype</span>
+              </span>
+            </article>
+            <article class="show__item" data-kind="game" style="--h:38">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">◭</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Game · browser strategy</span>
+                <span class="show__name">TILT</span>
+                <span class="show__desc">A strategy board game on a floating island, where every building's weight tips the world.</span>
+                <span class="show__test"><b>What I test</b> balance rules, turn order and edge cases when the island tips too far.</span>
+                <span class="show__status mono">in development</span>
+              </span>
+            </article>
+            <article class="show__item" data-kind="game" style="--h:196">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">♛</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Game · co-op</span>
+                <span class="show__name">Deepcrown</span>
+                <span class="show__desc">An underwater co-op adventure: defend your kingdom from rival raids and sea monsters with friends.</span>
+                <span class="show__test"><b>What I test</b> co-op sync between players, raid waves and save data.</span>
+                <span class="show__status mono">in development</span>
+              </span>
+            </article>
+            <article class="show__item" data-kind="game" style="--h:350">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">☂</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Game · Steam co-op</span>
+                <span class="show__name">Follow the Umbrella</span>
+                <span class="show__desc">A co-op game about tour guides and the tourists they try to keep together.</span>
+                <span class="show__test"><b>What I test</b> co-op sessions, voice lines and audio cues.</span>
+                <span class="show__status mono">in development</span>
+              </span>
+            </article>
+            <article class="show__item" data-kind="game" style="--h:14">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">☠</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Game · Steam co-op</span>
+                <span class="show__name">Fright Night Shift</span>
+                <span class="show__desc">A horror comedy where friends work as scare actors in a haunted house.</span>
+                <span class="show__test"><b>What I test</b> scare timing and co-op roles.</span>
+                <span class="show__status mono">planned</span>
+              </span>
+            </article>
+            <article class="show__item" data-kind="game" style="--h:90">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">⚙</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Game · Unity</span>
+                <span class="show__name">Second Hand</span>
+                <span class="show__desc">A story-driven, first-person repair-shop sim.</span>
+                <span class="show__test"><b>What I test</b> repair logic that is data-driven, so each item can be checked on its own.</span>
+                <span class="show__status mono">in development</span>
+              </span>
+            </article>
+            <article class="show__item" data-kind="game" style="--h:230">
+              <span class="show__cover" aria-hidden="true"><span class="show__glyph">◐</span></span>
+              <span class="show__body">
+                <span class="show__kind mono">Game · Unity</span>
+                <span class="show__name">Darkroom</span>
+                <span class="show__desc">A single-player horror game: a photographer develops photos and finds a ghost in them.</span>
+                <span class="show__test"><b>What I test</b> ghost behaviour that adapts to the player, and jump scares that stay unpredictable.</span>
+                <span class="show__status mono">in design</span>
+              </span>
+            </article>
           </div>
         </div>
       </div>
@@ -289,45 +415,83 @@
       <div class="container">
         <div class="section__head services__head">
           <p class="eyebrow"><span class="eyebrow__n mono">06</span>Services · freelance and contract</p>
-          <h2 class="section__title split-lines">Need a tester who <em class="serif">ships?</em></h2>
-          <p class="services__lead reveal-up">I take on freelance and contract QA work alongside full-time roles. Bring me a product that keeps breaking, a release you're nervous about, or a team that wants automation it can actually maintain.</p>
+          <h2 class="section__title split-lines">What I can do <em class="serif">for you.</em></h2>
+          <p class="services__lead reveal-up">Freelance and contract work alongside full-time roles: testing, automation, performance, and websites built to the same standard.</p>
         </div>
-        <div class="svc">
-          <article class="svc__item spot" data-loc="getByRole('article', { name: 'Test automation from scratch' })">
+        <div class="svc bento">
+          <article class="svc__item bx bx--auto spot" aria-label="Test automation">
             <span class="svc__num mono">01</span>
-            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H4z M8 20h8 M12 16v4"/><path d="m9 10 2 2 4-4"/></svg></span>
-            <h3>Test automation from scratch</h3>
-            <p>A Java or TypeScript framework with Playwright, Selenium or Cypress, clean page objects and readable reports that your team can keep growing.</p>
+            <div class="bx__text">
+              <h3>Test automation</h3>
+              <p>A Java or TypeScript framework with Playwright, Selenium or Cypress: clean page objects, readable reports, and a suite your team can keep growing.</p>
+              <p class="bx__tools mono">Playwright · Selenium · Cypress · SHAFT · TestNG</p>
+            </div>
+            <div class="bx__demo demo-run mono" aria-hidden="true">
+              <span><i>✓</i> login.spec.ts <em>0.8s</em></span>
+              <span><i>✓</i> checkout.spec.ts <em>2.1s</em></span>
+              <span><i>✓</i> search.spec.ts <em>1.2s</em></span>
+              <span><i>✓</i> profile.spec.ts <em>0.6s</em></span>
+              <span class="demo-run__sum">4 passed</span>
+            </div>
           </article>
-          <article class="svc__item spot" data-loc="getByRole('article', { name: 'API test suites' })">
+          <article class="svc__item bx bx--perf spot" aria-label="Performance testing with JMeter">
             <span class="svc__num mono">02</span>
-            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
-            <h3>API test suites</h3>
-            <p>REST Assured and Postman checks for contracts, auth, edge cases and data, running on every build instead of once before release.</p>
+            <div class="bx__text">
+              <h3>Performance testing with JMeter</h3>
+              <p>Load, stress and soak tests that show how your product holds up when real traffic arrives, with the slow spots called out in plain words and a fix list your developers can act on.</p>
+              <p class="bx__tools mono">JMeter · Lighthouse · CI runs</p>
+            </div>
+            <div class="bx__demo demo-load" aria-hidden="true">
+              <span class="demo-load__label mono">sample report · response time as users ramp up</span>
+              <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+                <path class="demo-load__users" d="M0 110 L60 90 L120 62 L180 40 L240 26 L300 22"/>
+                <path class="demo-load__line" d="M0 100 L30 98 L60 96 L90 95 L120 92 L150 90 L180 84 L210 70 L240 48 L270 30 L300 26"/>
+                <line class="demo-load__sla" x1="0" y1="56" x2="300" y2="56"/>
+              </svg>
+              <span class="demo-load__keys mono"><b class="k1">response time</b><b class="k2">virtual users</b><b class="k3">your target</b></span>
+            </div>
           </article>
-          <article class="svc__item spot" data-loc="getByRole('article', { name: 'CI quality gates' })">
+          <article class="svc__item bx spot" aria-label="API testing">
             <span class="svc__num mono">03</span>
-            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.3 7.2c4 .6 6.6 2 7.7 3.6M8.3 16.8c4-.6 6.6-2 7.7-3.6"/></svg></span>
-            <h3>CI quality gates</h3>
-            <p>Tests wired into GitHub Actions or your pipeline, so a red build stops a bad release before your users ever see it.</p>
+            <div class="bx__text">
+              <h3>API testing</h3>
+              <p>REST Assured and Postman checks for contracts, auth, roles and edge cases, running on every build.</p>
+            </div>
+            <div class="bx__demo demo-api mono" aria-hidden="true">
+              <span><b class="get">GET</b> /users/42 <i>200</i></span>
+              <span><b class="post">POST</b> /orders <i>201</i></span>
+              <span><b class="del">DELETE</b> /orders/7 <i class="bad">403</i></span>
+            </div>
           </article>
-          <article class="svc__item spot" data-loc="getByRole('article', { name: 'QA audit and test strategy' })">
+          <article class="svc__item bx spot" aria-label="Manual and mobile testing">
             <span class="svc__num mono">04</span>
-            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.5 11l1.8 1.8 3.4-3.6"/></svg></span>
-            <h3>QA audit and test strategy</h3>
-            <p>A clear look at how you test today, where the real risk sits, and a plan for what to automate first and what to leave manual.</p>
+            <div class="bx__text">
+              <h3>Manual, mobile and cross-browser</h3>
+              <p>Exploratory sessions and regression across browsers and real devices, with bugs reported so they get fixed fast.</p>
+            </div>
+            <div class="bx__demo demo-dev" aria-hidden="true"><i></i><i></i><i></i></div>
           </article>
-          <article class="svc__item spot" data-loc="getByRole('article', { name: 'Mobile and cross-browser checks' })">
+          <article class="svc__item bx spot" aria-label="CI quality gates">
             <span class="svc__num mono">05</span>
-            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-            <h3>Mobile and cross-browser checks</h3>
-            <p>Smoke and regression runs across browsers and devices, so “works on my machine” stops being the release rule.</p>
+            <div class="bx__text">
+              <h3>CI quality gates</h3>
+              <p>Tests wired into GitHub Actions or your pipeline, so a red build stops a bad release before users see it.</p>
+            </div>
+            <div class="bx__demo demo-ci mono" aria-hidden="true"><span>build</span><b></b><span>test</span><b></b><span>ship</span></div>
           </article>
-          <article class="svc__item spot" data-loc="getByRole('article', { name: 'Load and speed checks' })">
+          <article class="svc__item bx bx--web spot" aria-label="Website design and build">
             <span class="svc__num mono">06</span>
-            <span class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4.5-6"/><path d="M4 21h16"/></svg></span>
-            <h3>Load and speed checks</h3>
-            <p>JMeter and Lighthouse runs that show how your product holds up under traffic, with the slow spots called out in plain words.</p>
+            <div class="bx__text">
+              <h3>Websites that feel alive</h3>
+              <p>I design and build fast, animated websites like the one you're exploring right now: portfolios, product pages and landing pages, tested before they ship.</p>
+              <p class="bx__tools mono">design · animation · responsive · tested</p>
+              <a class="bx__link" href="#top">You're looking at an example ↑</a>
+            </div>
+            <div class="bx__demo demo-web" aria-hidden="true">
+              <span class="demo-web__bar"><i></i><i></i><i></i></span>
+              <span class="demo-web__h"></span><span class="demo-web__p"></span><span class="demo-web__p demo-web__p--s"></span>
+              <span class="demo-web__row"><b></b><b></b><b></b></span>
+            </div>
           </article>
         </div>
         <div class="hire spot reveal-up" data-loc="getByTestId('freelance')">
@@ -393,7 +557,7 @@
                 <p class="menu__coin" aria-hidden="true">press start</p>
               </div>
               <nav class="menu__list" aria-label="Game menu">
-                <button class="menu__item menu__item--main" id="gPlay" type="button" disabled>Growing the glade…</button>
+                <button class="menu__item menu__item--main" id="gPlay" type="button">Start game</button>
                 <button class="menu__item" type="button" data-go="how">How to play</button>
                 <button class="menu__item" type="button" data-go="settings">Settings</button>
                 <button class="menu__item" id="gSkip" type="button">Every fact, no game</button>
@@ -585,8 +749,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/glade.js?v=20261215c"></script>
-  <script src="js/book.js?v=20261215c" defer></script>
-  <script src="js/main.js?v=20261215c" defer></script>
+  <script type="module" src="js/glade.js?v=20261215e"></script>
+  <script src="js/book.js?v=20261215e" defer></script>
+  <script src="js/main.js?v=20261215e" defer></script>
 </body>
 </html>

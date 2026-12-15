@@ -1449,16 +1449,16 @@ export function boot(env = {}) {
   }
   function load() {
     if (loading) return loading;
-    ui.play.disabled = true; ui.play.textContent = 'Growing the glade…';
+    ui.play.disabled = true; ui.play.textContent = 'Loading…'; field.classList.add('is-loading');
     loading = (async () => {
       try {
         const { THREE, addons } = await (env.loadThree || defaultLoad)();
         measure();
         game = createGlade(THREE, { canvas: ui.canvas, context: env.context, width: W, height: Hh, pixelRatio: env.context ? 1 : pr(), quality: lowQ ? 'low' : 'high', addons, hooks });
-        ui.play.disabled = false; ui.play.textContent = 'Play';
-        field.classList.add('ready');
+        ui.play.disabled = false; ui.play.textContent = 'Start game';
+        field.classList.remove('is-loading'); field.classList.add('ready');
         kick();
-      } catch (e) { if (win.console) win.console.warn('glade:', e); fail(); }
+      } catch (e) { if (win.console) win.console.warn('glade:', e); field.classList.remove('is-loading'); fail(); }
     })();
     return loading;
   }
@@ -1477,8 +1477,8 @@ export function boot(env = {}) {
   function stop() { if (rafId) caf(rafId); rafId = 0; }
   if ('IntersectionObserver' in win) {
     new win.IntersectionObserver(([e]) => { inView = e.isIntersecting; if (!inView) pause(); if (inView) kick(); else stop(); syncMusic(); }, { threshold: 0.12 }).observe(field);
-    new win.IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: '900px 0px' }).observe(field);
-  } else { inView = true; load(); }
+    // the 3D glade (three.js, models, bloom) loads only when the visitor asks to play
+  } else { inView = true; }
   doc.addEventListener('visibilitychange', () => { if (doc.hidden) { pause(); stop(); } else kick(); syncMusic(); });
   if ('ResizeObserver' in win) new win.ResizeObserver(() => { measure(); if (game) game.resize(W, Hh, env.context ? 1 : pr()); }).observe(field);
 

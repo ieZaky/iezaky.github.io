@@ -49,7 +49,7 @@
 
   /* ---------------- smooth scroll ---------------- */
   if (!reduce && typeof window.Lenis !== 'undefined') {
-    try { lenis = new window.Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    try { lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1, syncTouch: false });
     if (hasGSAP) {
       lenis.on('scroll', window.ScrollTrigger.update);
       window.gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -61,7 +61,7 @@
     } catch (err) { lenis = null; }
   }
   function scrollToTarget(target) {
-    if (lenis) lenis.scrollTo(target, { offset: -70 });
+    if (lenis) lenis.scrollTo(target, { offset: -70, duration: 1.2, easing: t => 1 - Math.pow(1 - t, 4) });
     else {
       const y = (typeof target === 'number') ? target : target.getBoundingClientRect().top + window.scrollY - 70;
       window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
@@ -128,26 +128,29 @@
         scrollTrigger: { trigger: el, start: 'top 85%' }
       });
     });
-    $$('.reveal-up').forEach(el => {
-      if (el.closest('.hero')) return;
-      gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
-    });
-    // cards / items stagger in
-    [['.cards', '.card'], ['.side__list', '.side__item'], ['.stats', '.stat'], ['.svc', '.svc__item'], ['.links', '.link']].forEach(([wrap, item]) => {
+    // scroll reveals: one IntersectionObserver and a CSS animation on the `translate` property,
+    // so they never fight hover transforms (that fight left cards hanging over the next block)
+    const rvIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); if (e.target.classList.contains('job')) e.target.classList.add('lit');
+      rvIO.unobserve(e.target);
+    }), { rootMargin: '0px 0px -10% 0px' }) : null;
+    const reveal = (el, i = 0, x = false) => {
+      el.classList.add('rv'); if (x) el.classList.add('rv--x'); el.style.setProperty('--i', i);
+      if (rvIO) rvIO.observe(el); else el.classList.add('in', 'lit');
+    };
+    $$('.reveal-up').forEach(el => { if (!el.closest('.hero')) reveal(el); });
+    [['.cards', '.card'], ['.show', '.show__item'], ['.stats', '.stat'], ['.svc', '.svc__item'], ['.links', '.link']].forEach(([wrap, item]) => {
       const w = $(wrap); if (!w) return;
-      gsap.from(w.querySelectorAll(item), {
-        y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08,
-        scrollTrigger: { trigger: w, start: 'top 85%' }
-      });
+      w.querySelectorAll(item).forEach((el, i) => reveal(el, i % 3));
     });
-    $$('.job').forEach(j => {
-      gsap.from(j, { x: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: j, start: 'top 85%', onEnter: () => j.classList.add('lit') } });
-    });
+    $$('.job').forEach(j => reveal(j, 0, true));
     // timeline line drawing
     const tl = $('#timeline');
     if (tl) {
+      const tlSpan = tl.querySelector('.timeline__line span'); let tlLast = '';
       ST.create({ trigger: tl, start: 'top 70%', end: 'bottom 60%', scrub: true,
-        onUpdate: s => tl.querySelector('.timeline__line span').style.setProperty('--p', s.progress.toFixed(3)) });
+        onUpdate: s => { const v = s.progress.toFixed(3); if (v !== tlLast) { tlLast = v; tlSpan.style.setProperty('--p', v); } } });
       tl.querySelector('.timeline__line span').style.setProperty('--p', 0);
     }
     // count up
@@ -163,7 +166,8 @@
       let skew = 0;
       lenis.on('scroll', e => { skew = Math.max(-10, Math.min(10, e.velocity * 0.6)); });
       const band = mq.parentElement;
-      gsap.ticker.add(() => { skew *= 0.9; band.style.transform = `rotate(-2deg) scale(1.04) skewX(${skew.toFixed(2)}deg)`; });
+      let shown = 1;
+      gsap.ticker.add(() => { skew *= 0.9; if (Math.abs(skew) < 0.02) skew = 0; if (skew === shown) return; shown = skew; band.style.transform = `rotate(-2deg) scale(1.04) skewX(${skew.toFixed(2)}deg)`; });
     }
     // horizontal pinned process (desktop)
     const mm = gsap.matchMedia();
@@ -177,27 +181,34 @@
       return () => tween.kill();
     });
     mm.add('(max-width: 760px)', () => {
-      $$('.step').forEach(s => gsap.from(s, { y: 50, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 88%' } }));
+      $$('.step').forEach(st => reveal(st));
     });
     // hero parallax out
-    gsap.to('.hero__copy', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.runner', { yPercent: -30, rotate: -2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    // contact title gentle drift
-    gsap.from('.contact__title', { xPercent: -6, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    mm.add('(min-width: 761px)', () => {
+      const a = gsap.to('.hero__copy', { yPercent: -14, opacity: 0.35, ease: 'none', force3D: true, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.4 } });
+      const b = gsap.to('.runner', { yPercent: -24, ease: 'none', force3D: true, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.4 } });
+      const c = gsap.from('.contact__title', { xPercent: -5, ease: 'none', force3D: true, scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.4 } });
+      return () => { a.kill(); b.kill(); c.kill(); };
+    });
 
     window.addEventListener('load', () => ST.refresh());
+    let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => ST.refresh(), 200); }, { passive: true });
   }
 
   /* ---------------- nav: hide on scroll down, active link ---------------- */
   const nav = $('#nav');
-  let lastY = 0;
-  const onScroll = () => {
-    const y = window.scrollY;
-    nav.classList.toggle('hide', y > 300 && y > lastY + 4);
-    if (y < lastY - 4 || y < 300) nav.classList.remove('hide');
-    lastY = y;
+  let lastY = window.scrollY, navHidden = false, navScrolled = null, navTick = false;
+  const navUpdate = () => {
+    navTick = false;
+    const y = window.scrollY, d = y - lastY;
+    let hide = navHidden;
+    if (y < 300) hide = false; else if (d > 6) hide = true; else if (d < -6) hide = false;
+    if (Math.abs(d) > 6 || y < 300) lastY = y;
+    if (hide !== navHidden) { navHidden = hide; nav.classList.toggle('hide', hide); }
+    const sc = y > 20; if (sc !== navScrolled) { navScrolled = sc; nav.classList.toggle('scrolled', sc); }
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(navUpdate); } }, { passive: true });
+  navUpdate();
   const links = $$('.nav__links a');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
@@ -273,9 +284,11 @@
     hero.addEventListener('pointerleave', () => { mx = my = -9999; });
     if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(hero);
     const R = 150;
+    let lastDraw = 0;
     const draw = now => {
       requestAnimationFrame(draw);
-      if (!visible) return;
+      if (!visible || document.hidden || now - lastDraw < 32) return; // ~30 fps is plenty for a soft dot wave
+      lastDraw = now;
       const t = (now - t0) / 1000;
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < dots.length; i += 2) {
@@ -304,25 +317,25 @@
   let inspectOn = false;
   if (finePointer && !reduce) {
     document.documentElement.classList.add('has-cursor');
-    const cur = $('.cursor'), dot = $('.cursor__dot'), ring = $('.cursor__ring');
-    // the dot sits exactly on the pointer; the lens eases after it at a steady, frame-rate independent pace
-    let x = -100, y = -100, rx = x, ry = y, sc = 1, seen = false, last = performance.now(), raf = 0, down = false;
-    const target = () => (cur.classList.contains('is-link') ? 1.75 : cur.classList.contains('is-game') ? 0.4 : 1) * (down ? 0.82 : 1);
+    const cur = $('.cursor'), ring = $('.cursor__ring');
+    // the real pointer stays visible; a soft halo follows it on a critically damped spring
+    let x = -100, y = -100, rx = x, ry = y, vx = 0, vy = 0, sc = 1, seen = false, last = performance.now(), raf = 0, down = false;
+    const target = () => (cur.classList.contains('is-link') ? 1.6 : 1) * (down ? 0.8 : 1);
     const frame = now => {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      const k = 1 - Math.exp(-dt * 16), ks = 1 - Math.exp(-dt * 12);
-      rx += (x - rx) * k; ry += (y - ry) * k; sc += (target() - sc) * ks;
-      dot.style.transform = `translate3d(${x - 3}px, ${y - 3}px, 0)`;
-      ring.style.transform = `translate3d(${rx - 18}px, ${ry - 18}px, 0) scale(${sc.toFixed(3)})`;
-      // stop the loop once everything has settled, so an idle page costs nothing
-      if (Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(target() - sc) > 0.05) raf = requestAnimationFrame(frame);
-      else raf = 0;
+      const dt = Math.min(0.032, (now - last) / 1000); last = now;
+      const w = 26, ks = 1 - Math.exp(-dt * 14);           // spring stiffness, smooth but quick
+      vx += ((x - rx) * w * w - 2 * w * vx) * dt; vy += ((y - ry) * w * w - 2 * w * vy) * dt;
+      rx += vx * dt; ry += vy * dt; sc += (target() - sc) * ks;
+      ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0) scale(${sc.toFixed(3)})`;
+      // stop once settled, so an idle page costs nothing
+      if (Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(vx) + Math.abs(vy) + Math.abs(target() - sc) > 0.08) raf = requestAnimationFrame(frame);
+      else { rx = x; ry = y; raf = 0; }
     };
     const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
     window.addEventListener('pointermove', e => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
       x = e.clientX; y = e.clientY;
-      if (!seen) { seen = true; rx = x; ry = y; cur.classList.add('on'); }
+      if (!seen) { seen = true; rx = x; ry = y; vx = vy = 0; cur.classList.add('on'); }
       kick();
     }, { passive: true });
     document.addEventListener('mouseleave', () => cur.classList.remove('on'));
@@ -335,6 +348,7 @@
       cur.classList.toggle('is-link', !!t.closest('a, button, .chip, .tab, .hidden-bug, .link, [role="button"]'));
       cur.classList.toggle('is-game', !!t.closest('#gCanvas'));
       cur.classList.toggle('is-text', !!t.closest('input, textarea, [contenteditable]'));
+      cur.classList.toggle('is-dark', !!t.closest('.work, .play, .contact, .hire, .hunt, .hero__panel, .process, .palette, .dock, .footer, .marquee'));
       kick();
     });
   }
@@ -497,7 +511,7 @@
     brief: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></svg>',
   };
   const linkBy = k => cLinks.find(l => l.dataset.key === k);
-  const goTo = id => { pal.hidden || closePal(); const t = $(id); if (!t) return; if (lenis) lenis.scrollTo(t, { offset: -20 }); else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  const goTo = id => { pal.hidden || closePal(); const t = $(id); if (!t) return; if (lenis) lenis.scrollTo(t, { offset: -20, duration: 1.2, easing: t => 1 - Math.pow(1 - t, 4) }); else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
   const hireMail = $('.hire .btn');
   const ACTIONS = [
     { t: 'Copy email address', d: 'McEslam58@gmail.com', i: 'copy', k: 'E', run: () => copyLink(linkBy('e')) },
@@ -556,10 +570,23 @@
   if (dock) {
     const contactSec = $('#contact');
     let pastHero = false, atContact = false;
-    const sync = () => dock.classList.toggle('show', pastHero && !atContact);
-    window.addEventListener('scroll', () => { pastHero = window.scrollY > window.innerHeight * 0.8; sync(); }, { passive: true });
+    let shownDock = null, dockTick = false;
+    const sync = () => { const v = pastHero && !atContact; if (v !== shownDock) { shownDock = v; dock.classList.toggle('show', v); } };
+    window.addEventListener('scroll', () => { if (dockTick) return; dockTick = true; requestAnimationFrame(() => { dockTick = false; pastHero = window.scrollY > window.innerHeight * 0.8; sync(); }); }, { passive: true });
     if ('IntersectionObserver' in window && contactSec) new IntersectionObserver(([en]) => { atContact = en.isIntersecting; sync(); }, { threshold: 0.15 }).observe(contactSec);
   }
+
+  /* after-hours showcase filter */
+  const showChips = document.querySelectorAll('.show__chip');
+  showChips.forEach(ch => ch.addEventListener('click', () => {
+    const f = ch.dataset.filter;
+    showChips.forEach(c => { const on = c === ch; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('.show__item').forEach(it => {
+      const show = f === 'all' || it.dataset.kind === f;
+      it.hidden = !show;
+      if (show) it.classList.add('in');
+    });
+  }));
 
   /* expose for the game */
   window.__site = { toast, reduce, finePointer };
