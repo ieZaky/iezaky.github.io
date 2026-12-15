@@ -851,3 +851,10 @@ kbd {
   .menu__logo-top { animation: none; }
   .menu:not(.hidden) .menu__title, .menu:not(.hidden) > h3, .menu:not(.hidden) .menu__item, .menu:not(.hidden) .credits li { animation: none; }
 }
+
+/* ---------- hero headline: size to its column so "on purpose." never breaks mid-word ---------- */
+.hero__title .word { white-space: nowrap; }
+@supports (font-size: 1cqi) {
+  .hero__copy { container-type: inline-size; }
+  .hero__title { font-size: min(clamp(56px, 8.4vw, 140px), 20cqi); }
+}
