@@ -151,6 +151,13 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => kitEl.classList.toggle('is-live', e.isIntersecting)), { rootMargin: '80px 0px' }).observe(kitEl);
       else kitEl.classList.add('is-live');
     }
+    // Agilora card: bars fill when it comes into view
+    const agEl = $('#agilora');
+    if (agEl && !reduce && 'IntersectionObserver' in window) {
+      agEl.classList.add('ag--wait');
+      const agIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { agEl.classList.add('is-in'); agIo.disconnect(); } }), { threshold: 0.3 });
+      agIo.observe(agEl);
+    }
     // timeline line drawing
     const tl = $('#timeline');
     if (tl) {
