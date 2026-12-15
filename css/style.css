@@ -1395,3 +1395,12 @@ a.past__item:hover .arrow { display: inline-block; transform: translate(2px, -2p
   .kit__card--lead .kit__scene { order: 0; min-height: 190px; }
   .kit__scene { height: 128px; }
 }
+/* toolbox scenes: reveal lines with one mask so they always appear in order */
+.sc-run p, .sc-ai li { opacity: 1; animation: none; }
+.sc-run__lines { animation: scMask6 7s steps(6, end) infinite; }
+.sc-ai ul { animation: scMask3 6s steps(3, end) infinite; }
+@keyframes scMask6 { 0% { clip-path: inset(0 0 100% 0); opacity: 1; } 50%, 88% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+@keyframes scMask3 { 0% { clip-path: inset(0 0 100% 0); opacity: 1; } 30%, 90% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+.sc-ai__me { animation: scMe 6s infinite; animation-delay: 0s; }
+@keyframes scMe { 0%, 48% { opacity: 0; } 54%, 90% { opacity: 1; } 100% { opacity: 0; } }
+.kit__card:not(.kit__card--lead) .kit__list { margin-top: 2px; }
