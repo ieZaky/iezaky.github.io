@@ -1854,3 +1854,4 @@ html.glade-full .dock, html.glade-full .nav, html.glade-full .cursor { display: 
 @media (prefers-reduced-motion: reduce) {
   .pm, .pc__chip, .pm__row em, .wb__grid span, .wb__hero b, .wb__search b, .ah__toast, .tc__bar i, .tc__steps li, .tc__steps li::before, .wb__lang > i { transition: none !important; }
 }
+@media (min-width: 1100px) { .pm--phone { scale: 1.12; transform-origin: 50% 100%; } }
